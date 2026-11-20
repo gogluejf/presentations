@@ -1,0 +1,3 @@
+talks/*/deck/
+**/__pycache__/
+*.pyc
