@@ -201,8 +201,10 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 .cols { position: absolute; left: 154px; right: 154px; top: 0; bottom: 0; display: flex; align-items: center; gap: 80px; }
 .cols .col { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
 /* Each column spans the SAME three parent rows. Independent grids do not align. */
-.reveal .column-grid { top: 173px; bottom: 97px; display: grid; grid-template-rows: auto auto auto; align-content: center; align-items: stretch; column-gap: 80px; row-gap: 0; }
+.reveal .column-grid { top: 173px; bottom: 97px; left: 50%; transform: translateX(-50%); display: grid; grid-template-rows: auto auto auto; align-content: center; align-items: stretch; column-gap: 80px; row-gap: 0; }
 .reveal .column-grid > .col { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; min-width: 0; align-items: stretch; text-align: var(--col-align, left); }
+.reveal .column-grid:not([style*="--cols-width:auto"]) { width: var(--cols-width, 100%); max-width: 100%; }
+.reveal .column-grid[style*="--cols-width:auto"] { width: fit-content; max-width: 100%; }
 .reveal .column-grid .col-title { margin: 0; padding: 0; text-align: inherit; }
 .reveal .column-grid .col-title:not(:empty) { padding-bottom: 12px; }
 .reveal .column-grid .col-content { display: flex; flex-direction: column; align-items: var(--col-items, flex-start); justify-content: flex-start; min-width: 0; min-height: 0; text-align: inherit; }
@@ -210,7 +212,8 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 .reveal .column-grid .col-subzone:not(:empty) { padding-top: 16px; }
 .reveal .column-grid .kicker, .reveal .column-grid .col-sub, .reveal .column-grid .col-para { text-align: inherit; margin: 0; }
 .reveal .column-grid .col-content > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; margin: 0; object-fit: contain; flex-shrink: 0; }
-.cols .col ul { list-style: disc; margin: 0; padding-left: 1.2em; text-align: left; }
+.cols .col ul { list-style: disc; margin: 0; padding-left: 1.2em; text-align: inherit; }
+.reveal .column-grid .col-content[style*="center"] ul, .reveal .column-grid .col[style*="--col-align:center"] ul { padding-left: 0; list-style-position: inside; }
 .cols .col li { font-size: 30px; line-height: 1.5; margin-bottom: 0.5em; }
 .cols .col li::marker { color: var(--orange); }
 .cols .col img { max-height: 100%; max-width: 100%; object-fit: contain; }

@@ -129,23 +129,15 @@
             },
             "title": "Agenda"
           }
-        ]
+        ],
+        "width": "66%"
       },
       "title": "My Motivation for Local AI",
       "notes": [
         "Love OSS, hate vendor lock-in",
         "Find labs irresponsible (data, pricing, availability)",
         "Agenda: My Journey → Why Local AI → Superpowerize your OS"
-      ],
-      "style_overrides": {
-        ".col:last-child": {
-          "align-items": "flex-start"
-        },
-        ".col:last-child p": {
-          "text-align": "left",
-          "margin": "0"
-        }
-      }
+      ]
     },
     {
       "id": 5,
@@ -464,7 +456,7 @@
                 "Models",
                 "Concurrency",
                 "Context window",
-                "Hardware $$"
+                "Hardware 3340550"
               ]
             },
             "title": "Local"

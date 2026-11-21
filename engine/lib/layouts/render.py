@@ -68,7 +68,9 @@ def render_single_image(slide, data):
 
 # ------------------------------------------------------------- columns
 def render_columns(slide, data):
-    """Shared grid rows: every column uses the same title/content/subtitle tracks —
+    """
+    Shared grid rows: every column uses the same title/content/subtitle tracks.
+    content.width controls the centered container width (default 100%).
       .col-title   (kicker; empty slot keeps rows aligned when a col lacks one)
       .col-content (zone, top-aligned across columns = matches tallest)
       .col-sub     (subtitle; bottom-aligned so it sits under the zone)
@@ -112,8 +114,9 @@ def render_columns(slide, data):
             f'          <div class="col-content">{block}\n          </div>\n'
             f'          <div class="col-subzone">{sub}</div>\n'
             f'        </div>')
-    tracks = " ".join(f"minmax(0, {col.get("weight", 1)}fr)" for col in c["columns"])
-    body = f'      <div class="cols column-grid" style="grid-template-columns:{tracks}">\n' + "\n".join(cols_html) + '\n      </div>\n'
+    tracks = " ".join(f"minmax(0, {col.get('weight', 1)}fr)" for col in c["columns"])
+    width = c.get("width", "66%")
+    body = f'      <div class="cols column-grid" style="grid-template-columns:{tracks}; width:{width}; max-width:100%; margin-inline:auto;">\n' + "\n".join(cols_html) + '\n      </div>\n'
     t = slide.get("title", "")
     head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
     return (f'    <section id="s{slide["id"]}">\n{head}{body}'

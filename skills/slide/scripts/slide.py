@@ -52,6 +52,7 @@ _LAYOUT_ARGS = {
     "full-screen":  {"image"},
     "code-steps":   {"chunk"},
     "row-groups":   {"line", "new_group"},
+    "columns":      {"col", "weight", "width"},
     "custom":       set(),
 }
 _COMMON_ARGS = {"reveal", "ai_notes"}
@@ -200,7 +201,7 @@ def _check_args(args):
     """Reject layout-irrelevant content args instead of silently ignoring them."""
     allowed = _LAYOUT_ARGS[args.layout] | _COMMON_ARGS
     provided = {a for a in ("name", "item", "image", "qr", "col", "row",
-                            "chunk", "line", "new_group", "weight")
+                            "chunk", "line", "new_group", "weight", "width")
                 if getattr(args, a, None)}
     bad = provided - allowed
     if bad:
@@ -239,6 +240,8 @@ def _build_content(args):
             for col, w in zip(cols, weights):
                 col["weight"] = float(w)
         c = {"columns": cols}
+        if getattr(args, "width", None):
+            c["width"] = args.width
         if reveal:
             c["reveal"] = reveal
     elif layout == "title-rows":
@@ -307,7 +310,8 @@ def _add_layout_args(parser):
     parser.add_argument("--col", action="append",
                         help='Column spec (repeatable; align=left|center applies to all zones): "type=list;title=X;items=a|b|c"')
     parser.add_argument("--weight", action="append", type=float,
-                        help="Per-column flex weight, same order as --col (e.g. 4 then 1.5)")
+                        help="Per-column relative weight, same order as --col (e.g. 4 then 1.5)")
+    parser.add_argument("--width", default=None, help="Columns container width: auto or N%% (default 100%%)")
     parser.add_argument("--row", action="append", help="Title row (repeatable)")
     parser.add_argument("--chunk", action="append", help="Code chunk (repeatable)")
     # row-groups: one --line flag = one visible text row; repeat for more lines

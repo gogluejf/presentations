@@ -382,6 +382,11 @@
     },
     "reveal": {
      "$ref": "#/definitions/reveal"
+    },
+    "width": {
+     "type": "string",
+     "pattern": "^(auto|(\\d{1,2}|100)%)$",
+     "description": "Centered container width; defaults to 66% of the slide body."
     }
    },
    "additionalProperties": false
