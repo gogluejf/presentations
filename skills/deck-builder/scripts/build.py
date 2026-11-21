@@ -197,15 +197,25 @@ section > h2.tl-title { position: absolute; top: 76px; left: 0; right: 0; margin
 section .slide-body { position: absolute; inset: 173px 96px 97px 96px; display: flex; align-items: center; justify-content: center; }
 section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit: contain; }
 
-/* columns: match original .l3 — group centered vertically, cols center their content */
+/* Bio retains its original flex layout. Column slides use shared grid rows. */
 .cols { position: absolute; left: 154px; right: 154px; top: 0; bottom: 0; display: flex; align-items: center; gap: 80px; }
-.cols .col { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.cols .col { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+/* Each column spans the SAME three parent rows. Independent grids do not align. */
+.reveal .column-grid { top: 173px; bottom: 97px; display: grid; grid-template-rows: auto auto auto; align-content: center; align-items: stretch; column-gap: 80px; row-gap: 0; }
+.reveal .column-grid > .col { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; min-width: 0; align-items: stretch; text-align: var(--col-align, left); }
+.reveal .column-grid .col-title { margin: 0; padding: 0; text-align: inherit; }
+.reveal .column-grid .col-title:not(:empty) { padding-bottom: 12px; }
+.reveal .column-grid .col-content { display: flex; flex-direction: column; align-items: var(--col-items, flex-start); justify-content: flex-start; min-width: 0; min-height: 0; text-align: inherit; }
+.reveal .column-grid .col-subzone { margin: 0; text-align: inherit; }
+.reveal .column-grid .col-subzone:not(:empty) { padding-top: 16px; }
+.reveal .column-grid .kicker, .reveal .column-grid .col-sub, .reveal .column-grid .col-para { text-align: inherit; margin: 0; }
+.reveal .column-grid .col-content > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; margin: 0; object-fit: contain; flex-shrink: 0; }
 .cols .col ul { list-style: disc; margin: 0; padding-left: 1.2em; text-align: left; }
 .cols .col li { font-size: 30px; line-height: 1.5; margin-bottom: 0.5em; }
 .cols .col li::marker { color: var(--orange); }
 .cols .col img { max-height: 100%; max-width: 100%; object-fit: contain; }
-.cols .kicker { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--orange); display: block; margin-bottom: 0.6em; }
-.cols .col-sub { font-size: 26px; color: var(--dim); margin-top: 1em; text-align: left; }
+.cols .kicker { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--orange); display: block; }
+.cols .col-sub { font-size: 26px; color: var(--dim); margin: 0; text-align: center; }
 .cols .col-para { font-size: 30px; line-height: 1.5; margin: 0; text-align: left; max-width: 90%; }
 .cols .col-specs { list-style: none; margin: 0.8em 0 0; padding: 0; }
 .cols .col-specs li { font-size: 26px; line-height: 1.5; margin-bottom: 0.35em; }

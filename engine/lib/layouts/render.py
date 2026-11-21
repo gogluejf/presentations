@@ -68,15 +68,27 @@ def render_single_image(slide, data):
 
 # ------------------------------------------------------------- columns
 def render_columns(slide, data):
+    """Shared grid rows: every column uses the same title/content/subtitle tracks —
+      .col-title   (kicker; empty slot keeps rows aligned when a col lacks one)
+      .col-content (zone, top-aligned across columns = matches tallest)
+      .col-sub     (subtitle; bottom-aligned so it sits under the zone)
+    .cols is vertically centered on the page as a whole."""
     c = slide["content"]
     cols_html = []
     step = c.get("reveal") == "step"
     for ci, col in enumerate(c["columns"]):
         w = col.get("weight")
-        style = f' style="flex:{w};"' if w else ""
+        style = f' style="grid-column:{ci + 1}; --col-align:{col.get("align", "left")}; --col-items:{"center" if col.get("align") == "center" else "flex-start"};"'
         frag = ' fragment' if (step and ci > 0) else ""
         ct = col["content"]
         ctype = ct.get("type", "list")
+        # ---- title zone (always emitted; empty span keeps the grid row)
+        title = f'          <span class="kicker">{markers(col["title"])}</span>\n' if col.get("title") else ""
+        # ---- subtitle zone (only image subtext lives here)
+        sub = ""
+        if ctype == "image" and ct.get("subtext"):
+            sub = f'          <p class="col-sub">{markers(ct["subtext"])}</p>\n'
+        # ---- content zone
         if ctype == "code":
             # verbatim code panel (e.g. s36 agent YAML)
             text = esc(ct["text"]).replace("\n", "<br>")
@@ -87,8 +99,6 @@ def render_columns(slide, data):
         elif ctype == "image":
             img = _img(ct["image"])
             parts = [f'          <img src="images/{img}" alt="">']
-            if ct.get("subtext"):
-                parts.append(f'          <p class="col-sub">{markers(ct["subtext"])}</p>')
             if ct.get("items"):
                 lis = "\n".join(f'            <li>{markers(i)}</li>' for i in ct["items"])
                 parts.append(f'          <ul class="col-specs">\n{lis}\n          </ul>')
@@ -96,9 +106,14 @@ def render_columns(slide, data):
         else:  # list
             lis = "\n".join(f"            <li>{markers(i)}</li>" for i in ct["items"])
             block = f'          <ul>\n{lis}\n          </ul>'
-        title = f'          <span class="kicker">{markers(col["title"])}</span>\n' if col.get("title") else ""
-        cols_html.append(f'        <div class="col{frag}"{style}>\n{title}{block}\n        </div>')
-    body = f'      <div class="cols">\n' + "\n".join(cols_html) + '\n      </div>\n'
+        cols_html.append(
+            f'        <div class="col{frag}"{style}>\n'
+            f'          <div class="col-title">{title}</div>\n'
+            f'          <div class="col-content">{block}\n          </div>\n'
+            f'          <div class="col-subzone">{sub}</div>\n'
+            f'        </div>')
+    tracks = " ".join(f"minmax(0, {col.get("weight", 1)}fr)" for col in c["columns"])
+    body = f'      <div class="cols column-grid" style="grid-template-columns:{tracks}">\n' + "\n".join(cols_html) + '\n      </div>\n'
     t = slide.get("title", "")
     head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
     return (f'    <section id="s{slide["id"]}">\n{head}{body}'

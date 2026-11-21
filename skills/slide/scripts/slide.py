@@ -72,24 +72,26 @@ def _parse_kv(spec, what):
 
 
 def _parse_col(spec):
-    """Parse a column spec: type=list;title=X;items=a|b|c"""
+    """Column: type=...;align=left|center;title=... plus type-specific content."""
     parts = _parse_kv(spec, "column spec")
     ctype = parts.pop("type", None)
+    col = {"content": {"type": ctype}}
+    for key in ("title", "align"):
+        if key in parts:
+            col[key] = parts.pop(key)
+    if col.get("align", "left") not in ("left", "center"):
+        raise ValueError("column align must be left or center")
+    content = col["content"]
     if ctype == "list":
-        if "items" not in parts:
-            raise ValueError("column list needs items=a|b|c")
-        col = {"content": {"type": "list", "items": parts.pop("items").split("|")}}
-        if "title" in parts:
-            col["title"] = parts.pop("title")
+        content["items"] = parts.pop("items").split("|")
     elif ctype == "image":
-        if "image" not in parts:
-            raise ValueError("column image needs image=path")
-        col_content = {"type": "image", "image": parts.pop("image")}
-        if "title" in parts:
-            col_content["title"] = parts.pop("title")
+        content["image"] = parts.pop("image")
         if "subtext" in parts:
-            col_content["subtext"] = parts.pop("subtext")
-        col = {"content": col_content}
+            content["subtext"] = parts.pop("subtext")
+        if "items" in parts:
+            content["items"] = parts.pop("items").split("|")
+    elif ctype in ("code", "paragraph"):
+        content["text"] = parts.pop("text")
     else:
         raise ValueError(f"Unknown column type: {ctype!r}")
     if parts:
@@ -303,7 +305,7 @@ def _add_layout_args(parser):
     parser.add_argument("--qr", default=None, help="QR image path")
     parser.add_argument("--reveal", choices=["all", "step"], default=None)
     parser.add_argument("--col", action="append",
-                        help='Column spec (repeatable): "type=list;title=X;items=a|b|c"')
+                        help='Column spec (repeatable; align=left|center applies to all zones): "type=list;title=X;items=a|b|c"')
     parser.add_argument("--weight", action="append", type=float,
                         help="Per-column flex weight, same order as --col (e.g. 4 then 1.5)")
     parser.add_argument("--row", action="append", help="Title row (repeatable)")

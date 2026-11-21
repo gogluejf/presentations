@@ -486,6 +486,15 @@
        "additionalProperties": false
       }
      ]
+    },
+    "align": {
+     "type": "string",
+     "enum": [
+      "left",
+      "center"
+     ],
+     "default": "left",
+     "description": "Horizontal alignment of title, content and subtitle; vertical tracks are shared across all columns."
     }
    },
    "additionalProperties": false

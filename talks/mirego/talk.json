@@ -1041,14 +1041,16 @@
               "type": "image",
               "image": "images/squid-coding-logo.png",
               "subtext": "Let's alter squid-os"
-            }
+            },
+            "align": "center"
           },
           {
             "content": {
               "type": "image",
               "image": "images/super-mario-plan.png",
               "subtext": "But complex apps require more planning?"
-            }
+            },
+            "align": "center"
           }
         ],
         "reveal": "step"
