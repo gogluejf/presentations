@@ -242,7 +242,7 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 /* full-screen */
 section img.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 section .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(20, 12, 18, 0.82) 100%); }
-.fs-title { position: absolute; left: 0; right: 0; bottom: 130px; margin: 0 auto; max-width: 85%; z-index: 5; text-align: center; }
+.fs-title { position: absolute; left: 96px; bottom: 130px; margin: 0; max-width: 85%; z-index: 5; text-align: left; }
 
 /* code-steps: single panel matching original s14 geometry */
 .code-body { position: absolute; left: 96px; right: 96px; top: 145px; height: 815px; display: flex; align-items: center; justify-content: center; }
