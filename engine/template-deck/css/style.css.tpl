@@ -131,18 +131,7 @@ section.bg-c { background: linear-gradient(180deg, var(--bg-c-top), var(--bg-c-b
 .l3 .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .l3 .col img { max-height: 594px; max-width: 100%; object-fit: contain; }
 
-/* Slide 2: equal before / between / after thirds.
-   Columns size to content; outer margins from col padding,
-   middle gap falls out of remaining space via space-between. */
-#s2 .cols { gap: 0; justify-content: space-between; }
-#s2 .col { flex: none; }
-#s2 .col:first-child { align-items: flex-start; padding-left: 154px; }
-#s2 .col:last-child  { align-items: center;     padding-right: 154px; }
 .s2-name { font-size: 28px; font-weight: 600; color: var(--title); }
-
-/* Slide 4: agenda block left-aligned, pinned to the left of col2's zone */
-#s4 .col:last-child { align-items: flex-start; }
-#s4 .col:last-child p { text-align: left; margin: 0; }
 
 /* L4: full-bleed image, title bottom-left */
 .l4 { position: relative; }
@@ -199,6 +188,10 @@ section.bg-c { background: linear-gradient(180deg, var(--bg-c-top), var(--bg-c-b
 .auto-fade { opacity: 0; transition: opacity 0.8s ease 0.3s; }
 .reveal .slides section.present .auto-fade { opacity: 1; }
 
+/* root layout fix — MUST stay before the per-slide cut point (build.py drops everything after it) */
+/* Reveal.js v5 with center:false leaves sections at height:0 — force canvas height */
+.reveal .slides > section { height: 1080px; box-sizing: border-box; }
+
 /* ---------- per-slide tweaks ---------- */
 #s0 img { max-height: 259px !important; }        /* cover logo: don't dominate */
 #s1 .slide-body { inset: 0; flex-direction: column; gap: 40px; }
@@ -249,10 +242,6 @@ img.avatar { border-radius: 50%; object-fit: cover; }
 
 .qr-row { display: flex; gap: 58px; justify-content: center; align-items: center; }
 .qr-row img { height: 281px; }
-
-/* ---------- root layout fixes ---------- */
-/* Reveal.js v5 with center:false leaves sections at height:0 — force canvas height */
-.reveal .slides > section { height: 1080px; box-sizing: border-box; }
 
 /* ---------- batch 2 tweaks ---------- */
 
