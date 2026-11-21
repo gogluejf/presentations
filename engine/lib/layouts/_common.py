@@ -14,12 +14,14 @@ def esc(text):
 def markers(text):
     """Convert talk text markers to deck HTML spans.
 
-    Order matters: [word|color] first (its payload may contain backticks),
-    then ==gold==, then `code`.
+    Unified syntax: [word|color] for all colors (gold, orange, dim, green, red).
+    Order: [word|color] first (payload may contain backticks), then `code`.
     """
     t = esc(text)
+    # [word|color] — unified color syntax
     t = re.sub(r'\[([^\]]+)\|(\w+)\]', r'<span class="\2">\1</span>', t)
-    t = re.sub(r'==([^=]+)==', r'<span class="gold">\1</span>', t)
+
+    # `code` inline
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     return t
 

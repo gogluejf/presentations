@@ -469,6 +469,11 @@
         "text": {
          "type": "string",
          "minLength": 1
+        },
+        "language": {
+         "type": "string",
+         "default": "text",
+         "description": "highlight.js language for syntax highlighting"
         }
        },
        "additionalProperties": false
@@ -554,6 +559,11 @@
     },
     "reveal": {
      "$ref": "#/definitions/reveal"
+    },
+    "language": {
+     "type": "string",
+     "default": "text",
+     "description": "highlight.js language for syntax highlighting (e.g. yaml, python, bash)"
     }
    },
    "additionalProperties": false

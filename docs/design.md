@@ -420,12 +420,13 @@ skill that converts markers → HTML spans; one global CSS block renders them.
 
 | Marker | Renders as | Color |
 |--------|-----------|-------|
-| `==word==` | gold span (default highlight, the 90% case — shortest form) | `#f0c040` |
+| `[word\|gold]` | gold span (unified syntax, same as other colors) | `#f0c040` |
 | `[word\|color]` | named palette color | gold / orange / green / red / dim |
 | `` `word` `` | code styling (mono font + code color) | `#f0c040` mono |
 
 Rules:
 - One marker per span, no nesting. Keep it simple.
+- **Unified syntax:** all colors use `[word|color]`. No aliases.
 - Unknown/misspelled marker (`[x|göld]`) → builder fails loudly at build time.
 - **Demos skill never touches prompt text** — markers inside a prompt would
   corrupt it. Prompts are verbatim, always.

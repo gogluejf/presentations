@@ -129,9 +129,7 @@ def _get_footer():
     controls: false, progress: false, center: false,
     plugins: [ RevealNotes ]
   });
-  // code-step blocks are plain text (no syntax highlighting)
   window.addEventListener('load', function () {
-    document.querySelectorAll('pre.code-step code').forEach(function (b) { b.classList.add('language-text'); });
     hljs.highlightAll();
   });
 </script>
