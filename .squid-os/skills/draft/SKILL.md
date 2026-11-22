@@ -34,9 +34,9 @@ notes:             ← 2-5 bullets, plain speech → becomes speaker notes
 |-----|---------|-------------------|
 | `story` | narrative beat | talk only, maybe no slide |
 | `claim` | needs proof | demo candidate + visual evidence |
-| `question` | rhetorical beat | often a section break (title-rows) |
+| `question` | rhetorical beat | statement slide (title-rows) — felt, not read |
 | `personal` | bio/anecdote | image + short text |
-| `transition` | section break | title-rows layout, bg-B |
+| `transition` | section break | title-rows layout, bg-B (statements → title-rows; structured detail → row-groups) |
 
 Keep the tag set small. If a beat doesn't fit these five, it's `story` or `claim` with different notes — don't proliferate tags for things that don't change what slide/assets skills do.
 

@@ -15,9 +15,11 @@ Section break or 1-3 big centered lines. No slide title of its own — the lines
 | content | `reveal` | `all` \| `step` | `all` | step = rows 2+ appear as gold fragments |
 
 ## Best at
-- Section breaks ("PART 2 · WHY LOCAL AI")
-- A 2-3 line thesis statement between sections
+- ANY statement the audience should FEEL, not read: section breaks ("PART 2 · WHY LOCAL AI"), punchlines, single big statements (this layout replaced the old `title` layout)
+- A 2-3 line thesis between sections
 - Before/after pairs shown one at a time (`step`)
+
+**vs row-groups:** feels → here; reads/scans with grouping or hierarchy → `row-groups`.
 
 ## Avoid for
 - More than 3 lines → wall of text; use `row-groups`

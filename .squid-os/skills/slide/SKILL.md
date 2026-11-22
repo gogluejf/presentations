@@ -28,10 +28,10 @@ If the answer is fuzzy, say so and ask — do not guess a layout for a slide who
 | `bio` | Speaker intro: name, credential list, avatar, QR | Any other use of a person's photo |
 | `single-image` | ONE image carries the slide; optional title above | Two+ images (use columns) or image is just decoration |
 | `columns` | 2-4 parallel things: lists, images (+subtext), code panels, paragraphs; per-column weight/align | Things that must be read in strict sequence (use row-groups/code-steps) |
-| `title-rows` | Section break or 1-3 big centered lines (no h2 title) | More than 3 lines (it becomes a wall of text) |
+| `title-rows` | STATEMENT slides: 1-3 big centered lines the audience FEELS — section breaks, punchlines, single statements (no h2 title) | Content the audience must READ/SCAN with grouping or hierarchy → `row-groups`; more than 3 lines |
 | `full-screen` | Full-bleed image with bottom-left title overlaid | When the image needs to be studied pixel-by-pixel (use single-image) |
 | `code-steps` | A conversation/command sequence revealed chunk by chunk in one dark panel | Static code the audience reads all at once (row-groups) |
-| `row-groups` | Lines grouped into visual clusters; 5 line styles; per-group reveal | Flat lists with no grouping logic (use columns) |
+| `row-groups` | STRUCTURED content the audience reads/scans: lines in visual clusters, 5 line styles, per-group reveal | Statements the audience should feel, not read → `title-rows`; flat lists with no grouping logic (use columns) |
 
 **Every layout has an options reference** — read `<skill-folder>/references/layouts-<name>.md` BEFORE building. It documents every content key, its default, what it renders, and the CLI mapping. If a property you need isn't documented there, check the renderer in `engine/lib/layouts/render.py` — and then UPDATE the reference doc.
 

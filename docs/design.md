@@ -112,6 +112,12 @@ schema per layout.
 | 6 | `code-steps` | ✅ | s14, 42 |
 | 7 | `row-groups` | ✅ (per group) | s34, 35, 41 |
 
+**Statement vs structure:** `title-rows` is for lines the audience *feels*
+(section breaks, punchlines, single statements — big, centered, minimal).
+`row-groups` is for content the audience *reads/scans* (grouped detail lines,
+specs, environment dumps — clustered, styled, hierarchical). If a slide needs
+both a statement and structured detail, that's two slides.
+
 **Per-layout content schemas:**
 
 ```jsonc

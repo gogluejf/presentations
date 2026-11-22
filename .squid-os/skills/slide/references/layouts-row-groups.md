@@ -25,9 +25,10 @@ Lines grouped into visual clusters. Tight spacing inside a group, big gap betwee
 | line | `text` | text | required | supports markup markers |
 
 ## Best at
-- Spec sheets / environment dumps: header line + related detail lines as one cluster
-- Escalating statements where each cluster is a beat
+- Content the audience READS/SCANS: spec sheets, environment dumps — header line + related detail lines as one cluster
 - Anything with natural grouping logic (OS info, skills list, projects…)
+
+**vs title-rows:** reads/scans with grouping → here; statements the audience should feel → `title-rows`.
 
 ## Avoid for
 - Flat lists with no grouping → `columns` or `title-rows`
