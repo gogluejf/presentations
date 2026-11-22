@@ -1333,147 +1333,183 @@
   "assets": {
     "squid-logo": {
       "file": "assets/images/squid-logo.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "jf-avatar-crop": {
       "file": "assets/images/jf-avatar-crop.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "qr-linkedin": {
       "file": "assets/images/qr-linkedin.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "token-maximalist-cycle-bg": {
       "file": "assets/images/token-maximalist-cycle-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "dopamine-code-bg": {
       "file": "assets/images/dopamine-code-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "dopamine-prompt-super-bg": {
       "file": "assets/images/dopamine-prompt-super-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "dopamine-prompt-ferrari-bg": {
       "file": "assets/images/dopamine-prompt-ferrari-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "rabbit-hole-bg": {
       "file": "assets/images/rabbit-hole-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "workstation-setup-bg": {
       "file": "assets/images/workstation-setup-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "claude-builds-rigstack-bg": {
       "file": "assets/images/claude-builds-rigstack-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "rigstack-components-bg": {
       "file": "assets/images/rigstack-components-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "tui-chat-build-bg": {
       "file": "assets/images/tui-chat-build-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "squid-operates-os-bg": {
       "file": "assets/images/squid-operates-os-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "squid-maintains-rigstack-bg": {
       "file": "assets/images/squid-maintains-rigstack-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "ai-arch-inference-server-bg": {
       "file": "assets/images/ai-arch-inference-server-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "ai-arch-harness-runtime-bg": {
       "file": "assets/images/ai-arch-harness-runtime-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "ai-arch-business-data-bg": {
       "file": "assets/images/ai-arch-business-data-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "vram-distribution-bg": {
       "file": "assets/images/vram-distribution-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "quantization-bf16-nvfp4-bg": {
       "file": "assets/images/quantization-bf16-nvfp4-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "intelligence-vs-model-size-bg": {
       "file": "assets/images/intelligence-vs-model-size-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "inference-performance-tokens-ttft-bg": {
       "file": "assets/images/inference-performance-tokens-ttft-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "qr-code-generation-time-bg": {
       "file": "assets/images/qr-code-generation-time-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "waiting-vs-execution-time-bg": {
       "file": "assets/images/waiting-vs-execution-time-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "rtx-5090-price-trajectory": {
       "file": "assets/images/rtx-5090-price-trajectory.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "mac-m5": {
       "file": "assets/images/mac-m5.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "rtx-5090": {
       "file": "assets/images/rtx-5090.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "rtx-6000-pro": {
       "file": "assets/images/rtx-6000-pro.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "initial-token-count-bg": {
       "file": "assets/images/initial-token-count-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "system-builder-flow": {
       "file": "assets/images/system-builder-flow.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "tetris-blocks-bg": {
       "file": "assets/images/tetris-blocks-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "squid-coding-logo": {
       "file": "assets/images/squid-coding-logo.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "super-mario-plan": {
       "file": "assets/images/super-mario-plan.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "context-distribution-bg": {
       "file": "assets/images/context-distribution-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "file-compaction-bg": {
       "file": "assets/images/file-compaction-bg.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "qr-squid-os": {
       "file": "assets/images/qr-squid-os.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     },
     "qr-rig-stack": {
       "file": "assets/images/qr-rig-stack.png",
-      "prompt": ""
+      "prompt": "",
+      "type": "provided"
     }
   }
 }
