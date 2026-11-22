@@ -3,10 +3,10 @@
  "slides": [
   {
    "id": 1,
-   "layout": "custom",
+   "layout": "cover",
    "content": {
-    "logo": "squid-logo",
-    "headline": "Going down the Local AI Rabbit Hole"
+    "title": "Going down the Local AI Rabbit Hole",
+    "image": "squid-logo"
    },
    "title": "Going down the Local AI Rabbit Hole",
    "notes": [

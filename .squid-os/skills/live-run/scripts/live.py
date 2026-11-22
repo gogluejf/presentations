@@ -15,10 +15,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent / "engine" / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.parent / "engine" / "lib"))
 import talk_json as tj
 
-ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent / "engine"
+ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent / "engine"
 OS_VISION = Path.home() / ".config/squid-os/skills/os-vision/scripts/os_vision.py"
 
 

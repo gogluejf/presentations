@@ -13,12 +13,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent / "engine" / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.parent / "engine" / "lib"))
 import talk_json as tj
 
-ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent / "engine"
+ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent / "engine"
 TEMPLATE_DIR = ENGINE_DIR / "template-deck"
-LAYOUTS_DIR = Path(__file__).resolve().parent.parent.parent.parent / "engine" / "lib" / "layouts"
+LAYOUTS_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent / "engine" / "lib" / "layouts"
 
 
 def cmd_build(args):
@@ -238,6 +238,7 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 
 /* bio: list left, media right */
 .bio-cols { align-items: center; }
+.bio-cols .list-col ul { text-align: left; }
 .bio-cols .list-col ul { font-size: 32px; }
 .bio-cols .media-col { align-items: center; }
 .s2-media { display: flex; gap: 48px; align-items: center; }
@@ -276,6 +277,12 @@ section .overlay { position: absolute; inset: 0; background: linear-gradient(180
 .reveal .row-line code { font-family: ui-monospace, monospace; font-size: inherit; background: none; padding: 0; color: var(--title); }
 .reveal .row-line .dim { font-family: ui-monospace, monospace; font-size: inherit; color: var(--dim); }
 .reveal .row-title { font-weight: 700; }
+
+/* cover: small logo centered, title below — matches original s1 exactly */
+.cover-body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.cover-logo { max-height: 260px !important; max-width: none !important; width: auto !important; height: auto !important; object-fit: contain; }
+.cover-title { font-size: 44px; font-weight: 400; text-align: center; margin: 0; color: var(--title); }
+.cover-subtext { font-size: 24px; color: var(--dim); text-align: center; margin: 0; }
 
 /* custom */
 .custom-body { position: absolute; inset: 173px 96px 97px 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4em; }

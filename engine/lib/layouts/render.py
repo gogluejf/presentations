@@ -11,6 +11,7 @@ Geometry follows the template design language (1920x1080 canvas):
 Reveals use Reveal.js fragments; a print/static fallback shows everything.
 """
 import re
+from pathlib import Path
 import importlib.util
 import os
 import sys
@@ -20,18 +21,23 @@ from _common import esc, markers, footer, notes_block
 
 
 def _img(path, data=None):
-    """Resolve asset reference: short ID → file path, or pass through if already a path."""
+    """Resolve asset reference to a filename for deck/images/.
+    
+    - Short ID (e.g. 'squid-logo') → look up in registry → return basename
+    - Full path (e.g. 'assets/images/squid-logo.png') → return basename
+    - Already a filename (e.g. 'squid-logo.png') → return as-is
+    """
     if not path:
         return ""
-    # If it looks like a path (contains /), strip images/ prefix
-    if "/" in path:
-        return re.sub(r"^images/", "", path)
-    # Otherwise it's an asset ID — look up in registry
-    if data and "assets" in data:
+    # If it's an asset ID (no slash), look up in registry
+    if "/" not in path and data and "assets" in data:
         asset = data["assets"].get(path)
         if asset:
-            return re.sub(r"^images/", "", asset["file"])
-    # Fallback: assume it's a filename in images/
+            return Path(asset["file"]).name
+    # If it's a path, just return the basename
+    if "/" in path:
+        return Path(path).name
+    # Fallback: assume it's already a filename
     return path
 
 
@@ -237,6 +243,23 @@ def render_row_groups(slide, data):
     return (f'    <section class="rows-slide" id="s{slide["id"]}">\n{head}{body}'
             f'{footer(slide, data)}\n{notes_block(slide)}    </section>')
 
+
+
+# ---------------------------------------------------------------- cover
+def render_cover(slide, data):
+    """Cover/title slide: optional logo image + title + optional subtext, centered."""
+    c = slide["content"]
+    parts = []
+    if c.get("image"):
+        img = _img(c["image"], data)
+        parts.append(f'        <img class="cover-logo" src="images/{img}" alt="">')
+    if c.get("title", "").strip():
+        parts.append(f'        <h2 class="cover-title">{markers(c["title"])}</h2>')
+    if c.get("subtext"):
+        parts.append(f'        <p class="cover-subtext">{markers(c["subtext"])}</p>')
+    body = f'      <div class="slide-body cover-body">\n' + "\n".join(parts) + '\n      </div>\n'
+    return (f'    <section id="s{slide["id"]}">\n{body}'
+            f'{footer(slide, data)}\n{notes_block(slide)}    </section>')
 
 # --------------------------------------------------------------- custom
 def render_custom(slide, data):
