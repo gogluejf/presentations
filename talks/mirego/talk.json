@@ -352,7 +352,8 @@
             }
           }
         ],
-        "reveal": "step"
+        "reveal": "step",
+        "width": "92%"
       },
       "title": "Software AI Architecture Vision",
       "notes": [
@@ -361,23 +362,7 @@
         "Conclusion of my journey — this is the vision I'm building toward"
       ],
       "ai_notes": "Three equal-width columns, each one architecture diagram panel (inference server / harness runtime / business data), revealed one column at a time. Closing vision statement lives in the notes.",
-      "bg": "B",
-      "style_overrides": {
-        ".cols": {
-          "align-items": "center",
-          "gap": "48px"
-        },
-        ".col": {
-          "justify-content": "center",
-          "align-items": "center"
-        },
-        ".col img": {
-          "max-height": "62vh",
-          "max-width": "none",
-          "width": "auto",
-          "object-fit": "contain"
-        }
-      }
+      "bg": "B"
     },
     {
       "id": 19,
@@ -474,7 +459,7 @@
             "style": "text"
           },
           {
-            "text": "[\\1|gold]",
+            "text": "[just a little bit behind Fable 5 ♘♞|gold]",
             "style": "text"
           }
         ]

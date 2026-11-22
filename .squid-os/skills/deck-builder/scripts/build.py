@@ -254,7 +254,7 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 .reveal .column-grid .col-subzone { margin: 0; text-align: inherit; }
 .reveal .column-grid .col-subzone:not(:empty) { padding-top: 16px; }
 .reveal .column-grid .kicker, .reveal .column-grid .col-sub, .reveal .column-grid .col-para { text-align: inherit; margin: 0; }
-.reveal .column-grid .col-content > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; margin: 0; object-fit: contain; flex-shrink: 0; }
+.reveal .column-grid .col-content > img { display: block; width: auto; height: 100%; max-width: 100%; margin: 0; object-fit: contain; flex-shrink: 0; }
 .cols .col ul { list-style: disc; margin: 0; padding-left: 1.2em; text-align: inherit; }
 .reveal .column-grid .col-content[style*="center"] ul, .reveal .column-grid .col[style*="--col-align:center"] ul { padding-left: 0; list-style-position: inside; }
 .cols .col li { font-size: 30px; line-height: 1.5; margin-bottom: 0.5em; }
