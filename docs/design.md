@@ -22,8 +22,9 @@ Principles:
   AI pass guided by per-slide notes.
 - **Verbatim prompts:** demo prompts are stored exactly as tested. No cleanup,
   no rewording — what was rehearsed is what fires.
-- **Escape hatch in the schema:** a `custom` layout absorbs anything the
-  standard layouts can't express. Data never routes around the JSON.
+- **No escape hatch:** if a slide doesn't fit the 8 layouts, a property is
+  missing — add it to the renderer + generic CSS + layout reference doc.
+  Data never routes around the JSON, and there is no freeform layout.
 
 ---
 
@@ -53,7 +54,7 @@ live assistant.
     {
       "id": 1,
       "title": "...",
-      "layout": "l1 | l2 | l3 | l4 | custom",     // TBD details (§3)
+      "layout": "<one of the 8 layouts>",         // see §3
       "content": { },                              // shape owned by the layout (§3, TBD)
       "ai_notes": "...",                           // freeform instructions to the AI
                                                    // generator for this slide (§3.3)
@@ -111,7 +112,6 @@ schema per layout.
 | 6 | `full-screen` | — | s10 |
 | 7 | `code-steps` | ✅ | s14, 42 |
 | 8 | `row-groups` | ✅ (per group) | s34, 35, 41 |
-| 9 | `custom` | AI decides | escape hatch (absorbs outliers: s18 multi-diagram, s24/s26 data rows, s43/s46 title-less) |
 
 **Per-layout content schemas:**
 
@@ -174,10 +174,6 @@ schema per layout.
     "reveal": "all | step" } }                    // step = per GROUP
     // line style: "title" | "text" | "subtle" | "code"
 
-// 9. CUSTOM — freeform content + AI notes drive generation
-{ "layout": "custom",
-  "content": { /* freeform */ },
-  "ai_notes": "instructions to the AI generator" }
 ```
 
 **Rules derived from dictation:**
@@ -190,8 +186,9 @@ schema per layout.
   code-steps, row-groups).
 - ✅ **Highlight markup is inline in any text field** (see §5.4) — no separate
   highlight list/field anywhere.
-- ✅ **Outliers go to custom** — multi-diagram stacks (s18), data/benchmark
-  rows (s24, s26), title-less slides (s43, s46). Not new layouts.
+- ✅ **Outliers get a new PROPERTY, not a new layout** — if a slide needs
+  something the 8 layouts can't express, extend the closest layout's renderer
+  + generic CSS + its reference doc. No freeform layout exists.
 
 **Theme:** constant across talks (squid logo, colors/fonts/gradients from
 `engine/build/design-system.md`). Persistent elements every slide:
@@ -241,8 +238,7 @@ engine/lib/
 │   ├── title_rows.py
 │   ├── full_screen.py
 │   ├── code_steps.py
-│   ├── row_groups.py
-│   └── custom.py
+│   └── row_groups.py
 └── assets/               ← asset operations (assets skill imports)
     ├── generate.py
     ├── modify.py         ← seamless-bg (elliptical alpha), resize
@@ -489,8 +485,7 @@ presentations/
 │   │   │   ├── title_rows.py
 │   │   │   ├── full_screen.py
 │   │   │   ├── code_steps.py
-│   │   │   ├── row_groups.py
-│   │   │   └── custom.py
+│   │   │   └── row_groups.py
 │   │   └── assets/              ← asset operations
 │   │       ├── generate.py
 │   │       ├── modify.py        ← seamless-bg, resize
