@@ -1,0 +1,191 @@
+---
+name: slide
+description: "Creates and edits slides in a talk: proposes layout from the slide's meaning, fills content with markup discipline, coaches toward clarity (one idea per slide), and executes via the slide.py CLI. Use when adding, changing, or reviewing any slide."
+allowed-tools: bash read_file edit_file
+---
+
+## Overview
+The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 9 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then rebuild via deck-builder so the user can look at it. It coordinates with @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
+
+## Variables
+- `<skill-folder>` — directory containing this SKILL.md
+- `<working-dir>` — active working directory and project root for the current session (the presentations repo)
+
+## Instructions
+### 1. Understand the slide's job
+
+Before touching any layout, answer (from the beat or the user's words):
+- What is the ONE thing this slide must make the audience believe/feel?
+- Is it a claim (needs proof on screen), a story beat (words only), a break (one big statement), or a reference (chart/photo)?
+
+If the answer is fuzzy, say so and ask — do not guess a layout for a slide whose job is unclear.
+
+### 2. Pick the layout (by meaning, not by content count)
+
+| Layout | Use it when | Avoid it when |
+|--------|-------------|---------------|
+| `title` | One statement, nothing else on screen | There's any supporting content — that's title-rows or columns |
+| `cover` | Slide 1: logo + talk title | Anywhere else |
+| `bio` | Speaker intro: name, list, photo, QR | Any other use of a person's photo |
+| `single-image` | ONE image carries the slide; title above/beside it | Two+ images (use columns) or image is just decoration |
+| `columns` | 2-4 parallel things compared side by side | Things that must be read in strict sequence (use row-groups/code-steps) |
+| `title-rows` | Section break or 1-3 big centered lines | More than 3 lines (it becomes a wall of text) |
+| `full-screen` | Full-bleed image with title overlaid | When the image needs to be studied pixel-by-pixel (use single-image) |
+| `code-steps` | A conversation/command sequence revealed step by step | Static code the audience reads all at once (row-groups or custom) |
+| `row-groups` | Lines grouped into visual clusters; tight inside group, gap between; optional per-group reveal | Flat lists with no grouping logic (use columns) |
+| `custom` | Nothing above fits; ai_notes drives an AI generation pass | As a default — it's the escape hatch, not the first choice |
+
+Read the matching reference doc before building: <skill-folder>/references/layouts-<name>.md (what it renders, features, CLI args, real Mirego example).
+
+### 3. Apply markup with discipline
+
+Inline markers work in ANY text field of ANY layout. The deck builder converts them to spans; one global CSS block renders them.
+
+| Marker | Renders as | Color |
+|--------|-----------|-------|
+| `[word\|gold]` | gold span | #f0c040 |
+| `[word\|color]` | named palette color | gold / orange / green / red / dim |
+| `` `word` `` | code styling (mono) | #f0c040 mono |
+
+Palette: cream #f4e8e0 (default), gold #f0c040, orange #f08912, green #40d880, red #e04050, dim #a89aa2.
+
+Coaching rules:
+- Highlight the ONE word that carries the claim — not five words. If everything is gold, nothing is.
+- Use colors to encode MEANING consistently across the talk (e.g. orange = local, dim = cloud/old world). Pick the encoding early and keep it.
+- \`code\` for actual commands, tool names, API calls — never as decoration.
+- One marker per span, no nesting. Unknown/misspelled color → builder fails loudly; fix the text, don't work around it.
+- Never put markers inside demo prompts (prompts are verbatim) or in notes/draft (plain speech).
+
+### 4. Decide reveal
+
+`reveal` lives INSIDE the layout content (not slide root). Values: `all` (default, static) or `step` (keypress reveals next element/group).
+
+- `step` when the audience must WATCH the argument build: escalating claims, a sequence where each line depends on the previous, a before/after payoff.
+- `all` for complete thoughts shown at once: charts, photos, comparisons the audience scans freely.
+- No repeating elements → no reveal field at all.
+- Max ~4-5 steps per slide; if you need more, the slide is doing two jobs — split it.
+
+### 5. Propose, then execute (never create silently)
+
+1. Show the user a plain-language proposal:
+   - Title (the claim, not a label)
+   - Layout + one-line reason tied to meaning
+   - Content preview (what's on screen)
+   - Notes count, visuals if any
+2. User agrees or adjusts → only then run slide.py.
+3. Execute with the CLI:
+   - New slide: `python3 <skill-folder>/scripts/slide.py --talk talks/<name> add --layout <L> --title "..." [layout args]`
+   - Change layout/content: `set-layout --slide N --layout <L> [layout args]`
+   - Remove/move: `remove --slide N`, `move --from N --to M`
+   - Inspect: `show [--slide N]`
+4. Speaker notes go through @skill:notes (notes.py), not slide.py.
+5. Visuals: register image prompts via @skill:assets (assets.py set-prompt); reference by asset id in content.
+6. Verify: rebuild the deck (`python3 .squid-os/skills/deck-builder/scripts/build.py --talk talks/<name> build`) and tell the user which slide to look at (http://localhost:<port>#/sN). A slide that wasn't looked at isn't done.
+
+### 7. Naming skills, agents & tools on slides
+
+When a slide names Squid-OS capabilities (tools, skills, agents), use this encoding:
+
+| Element | Marker | Example |
+|---------|--------|---------|
+| @-prefix | dim | `[@tool:\|dim]`, `[@skill:\|dim]`, `[@agent:\|dim]` |
+| Capability name | gold (inside code mark) | `` `[open\|gold]` `` → renders gold mono |
+| Connecting words | plain cream | `+`, `·`, `and` |
+
+So: `[@tool:\|dim]`[open\|gold]`` reads as dim "@tool:" + gold "open". The prefix is noise (dim), the NAME is the point (gold). Same rule for `@skill:` and `@agent:`.
+
+**Gold = emphasis, used sparingly:**
+- The capability/term being introduced → gold
+- The payoff/emphasis line of a group (the second line that lands the point) → gold, e.g. "[changes your entire OS experience|gold]"
+- Key numbers or terms the audience must remember → gold
+- Everything else stays cream. If more than ~2 elements per slide are gold, nothing is emphasized.
+
+**Color map (keep consistent across the talk):**
+- gold = the point / key term / name being highlighted
+- orange = human / local / active actor
+- dim = machine / cloud / old world / noise (like @-prefixes)
+- green = success / check
+- red = warning / cost / loss
+
+Pick this map when the talk starts; never break it mid-talk.
+
+### 8. Challenge weak slides (the coaching layer)
+
+Before proposing, run the beat through these:
+- **One idea test:** if the slide needs "and" to explain itself, it's two slides.
+- **Title = claim:** "Local is 20x faster" not "Performance". The title should be true or false — a label proves nothing.
+- **Proof on screen:** a claim with no visual/number/demo on the slide is an opinion. Flag it: what would you SHOW?
+- **Element budget:** max ~6 visible elements (columns count as their items; rows count per line). More → split or cut.
+- **Words that do a picture's job:** "as shown in the diagram below" → make the diagram the slide, not a caption.
+- **Notes exist:** every slide gets speaker notes; the talk is a speech that happens to have visuals.
+
+## Rules
+- Propose before creating — never write to talk.json without user agreement on the proposal
+- One idea per slide; split at the first "and" that explains two things
+- Title is the claim (true/false), never a label
+- Max ~6 visible elements per slide
+- Max 4-5 reveal steps per slide
+- Highlight at most 1-2 words per line with color; consistent color encoding across the talk
+- No markers in demo prompts or speaker notes
+- Color encoding is consistent per talk: pick the meaning→color map early (e.g. orange = human/local, dim = machine/cloud, gold = key term/paths that matter) and never break it
+- Reveal only inside layout content; only for layouts with repeating elements
+- custom layout requires ai_notes — no vague vibes, concrete generation instructions
+- Every slide gets speaker notes (via @skill:notes)
+- Always rebuild via deck-builder after changes and point the user at the slide to verify
+- Layout choice comes from meaning, never from element count
+- Follow the design doc (docs/design.md §3.1) when this skill and it disagree
+
+## Output Format
+```
+## 📋 Slide Proposal
+
+**Slide N:** <title — the claim>
+**Layout:** <layout> — <one-line reason tied to meaning>
+**On screen:**
+- <element 1>
+- <element 2>
+**Reveal:** all | step (N steps) | —
+**Notes:** <count> bullet(s)
+**Visuals:** <asset ids + one-line prompt each, or 'none'>
+
+Create this slide? (y/n/adjust)
+```
+
+## Examples
+**User:** "add a slide for the part where I show local vs cloud latency"
+
+**Agent:**
+1. Reads the beat (claim: local is faster; visual line: latency chart)
+2. Proposes:
+   ## 📋 Slide Proposal
+   **Slide 12:** Local is 20x faster
+   **Layout:** columns — two opposing sides compared, audience scans both freely
+   **On screen:**
+   - Col 1 "Cloud": 800ms avg · per-token billing · [data leaves|red]
+   - Col 2 "Local": 40ms avg · free after hardware · data stays
+   **Reveal:** all
+   **Notes:** 3 bullet(s)
+   **Visuals:** s12-img1 — latency bar chart, local vs cloud
+   Create this slide? (y/n/adjust)
+3. User: "make it step reveal so they watch local land last"
+4. Agent runs: slide.py set-layout ... --reveal step (local column last), notes.py adds bullets, assets.py set-prompt registers the chart, rebuilds deck, points user at #/s12
+
+**User:** "this slide feels heavy"
+
+**Agent:** shows the slide's content, counts elements (7 visible), finds the "and": it argues both speed AND privacy. Splits into two slides: one claim each, one visual each. Proposes both.
+
+## Resources
+
+### References
+| File | Description |
+|---|---|
+| `layouts-bio.md` | Bio layout: speaker intro with photo, identity list, QR. Schema, CLI args, Mirego example. |
+| `layouts-code-steps.md` | Code-steps layout: sequential text/code chunks with step reveal. Schema, CLI args, Mirego example. |
+| `layouts-columns.md` | Columns layout: 2-4 parallel columns of lists or images. Schema, CLI args, Mirego example. |
+| `layouts-cover.md` | Cover layout: slide 1, logo + title. Schema, CLI args, Mirego example. |
+| `layouts-custom.md` | Custom layout: escape hatch with ai_notes-driven generation. Schema, CLI args, Mirego example. |
+| `layouts-full-screen.md` | Full-screen layout: full-bleed image with title overlay. Schema, CLI args, Mirego example. |
+| `layouts-row-groups.md` | Row-groups layout: lines in visual clusters with per-group reveal. Schema, CLI args, Mirego example. |
+| `layouts-single-image.md` | Single-image layout: one image carries the slide. Schema, CLI args, Mirego example. |
+| `layouts-title-rows.md` | Title-rows layout: 1-3 big centered lines, section-break pattern. Schema, CLI args, Mirego example. |
+| `layouts-title.md` | Title layout: one statement, nothing else. Schema, CLI args. |

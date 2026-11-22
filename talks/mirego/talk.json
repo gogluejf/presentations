@@ -1,1479 +1,1479 @@
 {
- "title": "Squid-OS Mirego Presentation",
- "slides": [
-  {
-   "id": 1,
-   "layout": "cover",
-   "content": {
-    "title": "Going down the Local AI Rabbit Hole",
-    "image": "squid-logo"
-   },
-   "title": "Going down the Local AI Rabbit Hole",
-   "notes": [
-    "Welcome, I'm [name]",
-    "Today: how I went from cloud-dependent to running frontier-level AI on my desk",
-    "\u25b6 1. mouse-paint \"hello\" \u2014 the OS paints with your cursor"
-   ],
-   "demos": [
+  "title": "Squid-OS Mirego Presentation",
+  "slides": [
     {
-     "name": "Mouse paint hello",
-     "prompts": [
-      "use the mouse and write \"Hello\" \"Gen AI\" \"MTL\" on 3 lines with the squid logo after"
-     ]
-    }
-   ],
-   "bg": "C",
-   "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline. Everything else is spoken (see notes).",
-   "style_overrides": {
-    ".custom-body": {
-     "inset": "0",
-     "gap": "40px",
-     "padding": "0 96px"
-    },
-    ".open-logo": {
-     "max-height": "260px",
-     "max-width": "none",
-     "width": "auto"
-    },
-    ".open-headline": {
-     "font-size": "44px"
-    }
-   }
-  },
-  {
-   "id": 2,
-   "layout": "bio",
-   "content": {
-    "name": "JF Ren\u00e9",
-    "items": [
-     "Tech Advisor",
-     "Former CTO",
-     "Builder",
-     "Entrepreneur",
-     "OSS Enthusiast",
-     "UX OCD"
-    ],
-    "image": "jf-avatar-crop",
-    "qr": "qr-linkedin"
-   },
-   "title": "My Background",
-   "notes": [
-    "Tech Advisor, Former CTO, Builder, Entrepreneur, OSS Enthusiast",
-    "QR \u2192 LinkedIn if you want to connect after"
-   ],
-   "style_overrides": {
-    ".cols": {
-     "gap": "0",
-     "justify-content": "space-between"
-    },
-    ".col": {
-     "flex": "none"
-    },
-    ".col:first-child": {
-     "align-items": "flex-start",
-     "padding-left": "154px"
-    },
-    ".col:last-child": {
-     "align-items": "center",
-     "padding-right": "154px"
-    }
-   }
-  },
-  {
-   "id": 3,
-   "layout": "title-rows",
-   "content": {
-    "rows": [
-     "I left my CTO role",
-     "[\u2026to explore AI full time|gold]"
-    ],
-    "reveal": "step"
-   },
-   "title": "I left my CTO role \u2026to explore AI full time",
-   "notes": [
-    "Left to explore AI full time",
-    "Not a hobby \u2014 this is the job now"
-   ]
-  },
-  {
-   "id": 4,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
+      "id": 1,
+      "layout": "cover",
       "content": {
-       "type": "list",
-       "items": [
-        "Love OSS",
-        "Hate vendor lock-in",
-        "Find labs irresponsible"
-       ]
+        "title": "Going down the Local AI Rabbit Hole",
+        "image": "squid-logo"
       },
-      "title": "Why local"
-     },
-     {
-      "content": {
-       "type": "list",
-       "items": [
-        "1 \u00b7 My Journey",
-        "2 \u00b7 Why Local AI",
-        "3 \u00b7 Superpowerize your OS"
-       ]
-      },
-      "title": "Agenda"
-     }
-    ],
-    "width": "66%"
-   },
-   "title": "My Motivation for Local AI",
-   "notes": [
-    "Love OSS, hate vendor lock-in",
-    "Find labs irresponsible (data, pricing, availability)",
-    "Agenda: My Journey \u2192 Why Local AI \u2192 Superpowerize your OS"
-   ]
-  },
-  {
-   "id": 5,
-   "layout": "single-image",
-   "content": {
-    "image": "token-maximalist-cycle-bg"
-   },
-   "title": "Token Inflation",
-   "notes": [
-    "Vibe Code generate Slop Code, context keeps growing",
-    "Models keep growing, Labs buy more hardware",
-    "The cycle: bigger model \u2192 more tokens \u2192 more cost \u2192 need bigger GPU",
-    "This chart shows the spiral"
-   ]
-  },
-  {
-   "id": 6,
-   "layout": "single-image",
-   "content": {
-    "image": "dopamine-code-bg",
-    "reveal": "step"
-   },
-   "title": "Why We Love Coding So Much",
-   "notes": [
-    "Dopamine hit every time code works",
-    "It's tangible feedback \u2014 instant reward loop"
-   ]
-  },
-  {
-   "id": 7,
-   "layout": "single-image",
-   "content": {
-    "image": "dopamine-prompt-super-bg"
-   },
-   "title": "Why Vibe Coding Is Addictive",
-   "notes": [
-    "You prompt, it builds, you feel like a wizard",
-    "But... you're waiting 40 seconds per response",
-    "That wait kills the flow state"
-   ]
-  },
-  {
-   "id": 8,
-   "layout": "single-image",
-   "content": {
-    "image": "dopamine-prompt-ferrari-bg"
-   },
-   "title": "Once Local, There Is No Way Back",
-   "notes": [
-    "Ferrari vs bus analogy",
-    "~200 tok/s local vs 70 tok/s cloud",
-    "The dopamine loop only works if the car is fast"
-   ]
-  },
-  {
-   "id": 9,
-   "layout": "single-image",
-   "content": {
-    "image": "rabbit-hole-bg"
-   },
-   "title": "Down the AI Rabbit Hole",
-   "notes": [
-    "Once you go local, you can't go back",
-    "Every layer becomes interesting: quantization, scheduling, VRAM"
-   ],
-   "bg": "B"
-  },
-  {
-   "id": 10,
-   "layout": "full-screen",
-   "content": {
-    "image": "workstation-setup-bg"
-   },
-   "title": "I Bought an RTX 5090",
-   "notes": [
-    "$2k card, 32GB VRAM",
-    "Photo of the actual setup on my desk"
-   ]
-  },
-  {
-   "id": 11,
-   "layout": "single-image",
-   "content": {
-    "image": "claude-builds-rigstack-bg"
-   },
-   "title": "I Let Claude Build My AI Server",
-   "notes": [
-    "I didn't write this by hand \u2014 Claude did",
-    "Meta: using cloud AI to build the tool that runs local AI"
-   ]
-  },
-  {
-   "id": 12,
-   "layout": "single-image",
-   "content": {
-    "image": "rigstack-components-bg"
-   },
-   "title": "So I Built Rig-Stack",
-   "notes": [
-    "Diagram: scheduler + inference server + model manager",
-    "\u25b6 1. rig-stack status",
-    "\u25b6 2. rig-stack help"
-   ],
-   "demos": [
-    {
-     "name": "Rig status",
-     "prompts": [
-      "open a new terminal window and run this command in it: cd ~/src/rig-stack && ./cli/rig status",
-      "in the same terminal window, run this command: ./cli/rig status --ninfer"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 13,
-   "layout": "single-image",
-   "content": {
-    "image": "tui-chat-build-bg"
-   },
-   "title": "I Cut the Cloud, Wired My Rig In",
-   "notes": [
-    "Goal: observe the inference",
-    "Qwen was not so good in claude."
-   ]
-  },
-  {
-   "id": 14,
-   "layout": "code-steps",
-   "content": {
-    "chunks": [
-     "[Me|orange]: do you see the file in your root folder?",
-     "[>AI|dim]: Let me check the root of the working directory.",
-     "\u21b3 [\u2713|green] [bash|orange] \u00b7 ls -la ~/src/squid-os/ | head -30",
-     "[>AI|dim]: Yes \u2014 I can see the contents of ~/src/squid-os/. It's the root of your squid-os project with:\n\u2022 Source: main.go, internal/, cmd/, vendor/\n\u2022 Build artifacts: squid-os (23MB), squid-os-stable, two test binaries\n\u2022 Docs: README.md, ARCHITECTURE.md"
-    ],
-    "reveal": "step",
-    "language": "text"
-   },
-   "title": "I Gave Tools, It Became Self-Aware",
-   "notes": [
-    "The agent can see its own file system",
-    "It listed its own root folder \u2014 no prompt engineering, just tools"
-   ]
-  },
-  {
-   "id": 15,
-   "layout": "title-rows",
-   "content": {
-    "rows": [
-     "I started experimenting",
-     "[Observability is the foundation to scale your system|gold]"
-    ],
-    "reveal": "step"
-   },
-   "title": "I started experimenting",
-   "notes": [
-    "start to experiment what it could do at os level"
-   ],
-   "demos": [
-    {
-     "name": "Find ski cat image",
-     "prompts": [
-      "find the ski cat image in my download folder and open it"
-     ]
-    },
-    {
-     "name": "Open Galaga game",
-     "prompts": [
-      "open my galaga game"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 16,
-   "layout": "single-image",
-   "content": {
-    "image": "squid-operates-os-bg"
-   },
-   "title": "I Replaced the Harness",
-   "notes": [
-    "The OS fixes its own config, restarts services",
-    "Closed loop: AI operates the machine it runs on"
-   ]
-  },
-  {
-   "id": 17,
-   "layout": "single-image",
-   "content": {
-    "image": "squid-maintains-rigstack-bg"
-   },
-   "title": "My AI Maintains My AI",
-   "notes": [
-    "Monitors GPU temp, restarts inference if it dies",
-    "No human in the loop for routine ops"
-   ]
-  },
-  {
-   "id": 18,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
-      "content": {
-       "type": "image",
-       "image": "ai-arch-inference-server-bg"
-      },
-      "weight": 1
-     },
-     {
-      "content": {
-       "type": "image",
-       "image": "ai-arch-harness-runtime-bg"
-      },
-      "weight": 1
-     },
-     {
-      "content": {
-       "type": "image",
-       "image": "ai-arch-business-data-bg"
-      },
-      "weight": 1
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "Software AI Architecture Vision",
-   "notes": [
-    "Where this is heading: AI as OS citizen, not app",
-    "Every process visible, every action auditable",
-    "Conclusion of my journey \u2014 this is the vision I'm building toward"
-   ],
-   "ai_notes": "Three equal-width columns, each one architecture diagram panel (inference server / harness runtime / business data), revealed one column at a time. Closing vision statement lives in the notes.",
-   "bg": "B",
-   "style_overrides": {
-    ".cols": {
-     "align-items": "center",
-     "gap": "48px"
-    },
-    ".col": {
-     "justify-content": "center",
-     "align-items": "center"
-    },
-    ".col img": {
-     "max-height": "62vh",
-     "max-width": "none",
-     "width": "auto",
-     "object-fit": "contain"
-    }
-   }
-  },
-  {
-   "id": 19,
-   "layout": "title-rows",
-   "content": {
-    "rows": [
-     "I stopped renting my intelligence.",
-     "[\u2026Started owning it.|gold]"
-    ],
-    "reveal": "step"
-   },
-   "title": "I stopped renting my intelligence.",
-   "notes": [
-    "Transition into Why Local AI",
-    "Cloud is leasing your brain \u2014 behavior changes, subscription $$, black box",
-    "Local means you own the model, the hardware, the data",
-    "The next section proves it's viable"
-   ]
-  },
-  {
-   "id": 20,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
-      "content": {
-       "type": "list",
-       "items": [
-        "Models",
-        "Concurrency",
-        "Context window",
-        "Hardware 3340550"
-       ]
-      },
-      "title": "Local"
-     },
-     {
-      "content": {
-       "type": "list",
-       "items": [
-        "Behavior changes",
-        "Subscription $$",
-        "Slow",
-        "Unavailability",
-        "Black box"
-       ]
-      },
-      "title": "Cloud"
-     }
-    ]
-   },
-   "title": "Local vs Cloud Trade-Offs",
-   "notes": [
-    "Local wins: models, concurrency, context, hardware $$",
-    "Cloud wins: behavior changes, subscription $$, speed (sometimes), availability",
-    "Honest comparison, not fanboy"
-   ]
-  },
-  {
-   "id": 21,
-   "layout": "single-image",
-   "content": {
-    "image": "vram-distribution-bg"
-   },
-   "title": "Limited by RAM and VRAM",
-   "notes": [
-    "Your model must fit in memory",
-    "This chart shows how VRAM splits between weights + KV cache"
-   ]
-  },
-  {
-   "id": 22,
-   "layout": "single-image",
-   "content": {
-    "image": "quantization-bf16-nvfp4-bg"
-   },
-   "title": "Quantization Makes It Fit",
-   "notes": [
-    "BF16 \u2192 NVFP4: half the size, minimal quality loss",
-    "This is how 27B fits in 32GB alongside system RAM"
-   ]
-  },
-  {
-   "id": 23,
-   "layout": "custom",
-   "content": {
-    "lines": [
-     {
-      "text": "\ud83c\udf81 Aug 14 \ud83c\udf81",
-      "style": "subtle"
-     },
-     {
-      "text": "Alibaba shipped Qwen 3.8 27B",
-      "style": "text"
-     },
-     {
-      "text": "[\\1|gold]",
-      "style": "text"
-     }
-    ]
-   },
-   "title": "The Myth: \u201cLocal AI Is a Toy\u201d",
-   "notes": [
-    "\"Aug 14: Qwen 3.8 27B released \u2014 approximately as good as Fable 5\"",
-    "WebDev: Fable 5 = 1629, GPT 5.6 = 1617, Qwen 27B = 1594",
-    "35 elo apart is a coin flip \u2014 same skill tier",
-    "\u25b6 1. open lmarena leaderboard live"
-   ],
-   "demos": [
-    {
-     "name": "Open LM Arena website",
-     "prompts": [
-      "open a browser and go to https://lmarena.ai"
-     ]
-    }
-   ],
-   "bg": "B",
-   "ai_notes": "Centered stacked lines: dim gift-banner date on top, then the reveal \u2014 'Alibaba shipped Qwen 3.8 27B', then the gold punchline 'just a little bit behind Fable 5 \u2658\u265e'. Lines 2-3 are fragments (step reveal)."
-  },
-  {
-   "id": 24,
-   "layout": "single-image",
-   "content": {
-    "image": "intelligence-vs-model-size-bg"
-   },
-   "title": "Qwen 3.8 27B vs Large Models",
-   "notes": [
-    "Intelligence vs model size chart",
-    "The curve flattens \u2014 27B gets you 90% of the way"
-   ]
-  },
-  {
-   "id": 25,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
-      "content": {
-       "type": "image",
-       "image": "inference-performance-tokens-ttft-bg"
-      },
-      "weight": 4
-     },
-     {
-      "content": {
-       "type": "list",
-       "items": [
-        "[Tokens/sec|orange]",
-        "GPT 5.6: ==~70==",
-        "Qwen 27B: ==~200==",
-        "[Time to First Token|orange]",
-        "GPT 5.6: ==~8s==",
-        "Qwen 27B: ==~150ms=="
-       ]
-      },
-      "weight": 1.5
-     }
-    ],
-    "reveal": "all"
-   },
-   "title": "Performance and Latency",
-   "notes": [
-    "GPT 5.6: ~70 tok/s, ~8s TTFT",
-    "Qwen 27B local: ~200 tok/s, ~150ms TTFT",
-    "\u25b6 1. open skill-scope session"
-   ],
-   "demos": [
-    {
-     "name": "Inspect chat analytics session",
-     "prompts": [
-      "open chat-analytics to the skill-scope session"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 26,
-   "layout": "single-image",
-   "content": {
-    "image": "qr-code-generation-time-bg",
-    "reveal": "step"
-   },
-   "title": "How Long to Generate a QR Code?",
-   "notes": [
-    "\u25b6 1. QR with GPT 5.6 (wait...)",
-    "\u25b6 2. QR with Qwen (instant)",
-    "\u25b6 3. show stats"
-   ],
-   "demos": [
-    {
-     "name": "QR code in squid",
-     "prompts": [
-      "generate a qr code for https://github.com/gogluejf/squid-os"
-     ]
-    },
-    {
-     "name": "Compare with cloud generation",
-     "prompts": [
-      "open a new terminal window and run this command in it: cd ~/src/rig-stack && claude --resume"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 27,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
-      "content": {
-       "type": "paragraph",
-       "text": "A from-scratch C++/CUDA inference engine. One RTX 5090, no cluster, no cloud. Built for speed on consumer hardware."
+      "title": "Going down the Local AI Rabbit Hole",
+      "notes": [
+        "Welcome, I'm [name]",
+        "Today: how I went from cloud-dependent to running frontier-level AI on my desk",
+        "▶ 1. mouse-paint \"hello\" — the OS paints with your cursor"
+      ],
+      "demos": [
+        {
+          "name": "Mouse paint hello",
+          "prompts": [
+            "use the mouse and write \"Hello\" \"Gen AI\" \"MTL\" on 3 lines with the squid logo after"
+          ]
+        }
+      ],
+      "bg": "C",
+      "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline. Everything else is spoken (see notes).",
+      "style_overrides": {
+        ".custom-body": {
+          "inset": "0",
+          "gap": "40px",
+          "padding": "0 96px"
+        },
+        ".open-logo": {
+          "max-height": "260px",
+          "max-width": "none",
+          "width": "auto"
+        },
+        ".open-headline": {
+          "font-size": "44px"
+        }
       }
-     },
-     {
-      "content": {
-       "type": "list",
-       "items": [
-        "==~200== tok/s",
-        "==240k== context",
-        "==2== max concurrency",
-        "==~150ms== time to first token"
-       ]
-      }
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "\u26a1 Ninfer is a Beast!",
-   "notes": [
-    "From-scratch C++/CUDA inference engine, one RTX 5090",
-    "~200 tok/s, 240k context, 2 max concurrency, ~150ms TTFT"
-   ]
-  },
-  {
-   "id": 28,
-   "layout": "single-image",
-   "content": {
-    "image": "waiting-vs-execution-time-bg",
-    "reveal": "step"
-   },
-   "title": "\ud83d\udca4 Where Hours Go",
-   "notes": [
-    "Chart: ChatGPT 5.6 = 1h 20m total (52% waiting!) vs Qwen 27B = 16m 34s (9% waiting)",
-    "The killer stat: 42 minutes in queue vs 1.5 minutes",
-    "For repetitive workloads, local eliminates the tax entirely"
-   ]
-  },
-  {
-   "id": 29,
-   "layout": "single-image",
-   "content": {
-    "image": "rtx-5090-price-trajectory"
-   },
-   "title": "RTX 5090 Price Trajectory",
-   "notes": [
-    "Price is inflating",
-    "Sharp bust with the release of Qwen in August"
-   ]
-  },
-  {
-   "id": 30,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
-      "content": {
-       "type": "image",
-       "image": "mac-m5",
-       "items": [
-        "==512GB== unified memory",
-        "Slower, larger models"
-       ],
-       "subtext": "Mac M5"
-      }
-     },
-     {
-      "content": {
-       "type": "image",
-       "image": "rtx-5090",
-       "items": [
-        "==32GB== VRAM",
-        "Dense + fast"
-       ],
-       "subtext": "RTX 5090"
-      }
-     },
-     {
-      "content": {
-       "type": "image",
-       "image": "rtx-6000-pro",
-       "items": [
-        "==96GB== VRAM",
-        "Very large context + 15% speed"
-       ],
-       "subtext": "RTX 6000 Pro"
-      }
-     }
-    ]
-   },
-   "title": "Alternatives to the RTX 5090",
-   "notes": [
-    "Mac M5: slower but larger unified memory",
-    "RTX 5090: dense + fast (my pick)",
-    "RTX 6000: very large context + 15% more speed"
-   ]
-  },
-  {
-   "id": 31,
-   "layout": "title-rows",
-   "content": {
-    "rows": [
-     "Stop Prompting.",
-     "[Start Operating.|gold]"
-    ],
-    "reveal": "step"
-   },
-   "title": "Stop Prompting. Start Operating.",
-   "notes": [
-    "Transition into Batch 3",
-    "We've shown why local AI is fast and powerful",
-    "Now: what can you actually DO with it? Your OS becomes a superpower"
-   ]
-  },
-  {
-   "id": 32,
-   "layout": "code-steps",
-   "content": {
-    "chunks": [
-     "## You are a login filler page expert\n\u2022 Open `https://foo.bar` and wait for full page load.\n\u2022 Navigate to `https://foo.bar/login` and wait for the form to render.\n\u2022 Focus the username field, clear it, type `jf`, verify value equals `jf`.\n\u2022 Focus the password field, clear it, type `*****`, verify length is 5.\n\u2022 Click the submit button (`button[type=\"submit\"]`).\n\u2022 Wait up to 10s for URL to change away from `/login` or a success element to appear.\n\u2022 Verify no error message is visible; report final URL and outcome.",
-     "## You are a foo.bar expert\n\u2022 Run `~/login.go` to open a session on foo.bar.\n\u2022 Report success or the error output."
-    ],
-    "reveal": "step",
-    "language": "markdown"
-   },
-   "title": "Sometimes Less Is More",
-   "notes": [
-    "Login filler expert vs foobar expert",
-    "Smaller focused model beats generalist for narrow tasks"
-   ]
-  },
-  {
-   "id": 33,
-   "layout": "single-image",
-   "content": {
-    "image": "initial-token-count-bg"
-   },
-   "title": "Keeping the System Prompt Basic",
-   "notes": [
-    "Initial token count matters \u2014 every token is latency",
-    "Lean prompt = faster first response"
-   ]
-  },
-  {
-   "id": 34,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "code",
-        "text": "[@tool:|dim]`bash` \u00b7 [@tool:|dim]`read` \u00b7 [@tool:|dim]`write` \u00b7 [@tool:|dim]`edit`"
-       },
-       {
-        "style": "subtle",
-        "text": "all it needs to code"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "code",
-        "text": "[@tool:|dim]`[open|gold]`"
-       },
-       {
-        "style": "text",
-        "text": "[changes your entire OS experience|gold]"
-       }
-      ]
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "Fewer Tools Are Better",
-   "notes": [
-    "5 tools: bash, read, write, edit, open",
-    "\u25b6 1. open galaga with minimal toolset"
-   ],
-   "demos": [
+    },
     {
-     "name": "Inspect Squid OS Open Tool source code",
-     "prompts": [
-      "open the file ~/src/squid-os/internal/tools/os.go in VS Code at line 29 (the Execute function of the open tool)"
-     ]
-    }
-   ],
-   "style_overrides": {
-    ".row-code": {
-     "font-size": "36px"
-    },
-    ".row-subtle": {
-     "font-size": "32px",
-     "color": "var(--dim)"
-    },
-    ".row-text": {
-     "font-size": "32px"
-    },
-    ".row-group .row-code code.gold, .row-group .row-code .gold": {
-     "color": "var(--gold)"
-    },
-    ".row-group .row-text": {
-     "color": "var(--gold)"
-    }
-   }
-  },
-  {
-   "id": 35,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "title",
-        "text": "Plan \u2192 Code Tasks"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "subtle",
-        "text": "2 skills replace the whole harness"
-       },
-       {
-        "style": "code",
-        "text": "[@skill:|dim]`[plan-generator|gold]` \u00b7 [@skill:|dim]`[task-executor|gold]`"
-       }
-      ]
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "Everything Is a Skill",
-   "notes": [
-    "Why Limiting to Plan \u2192 Code | Task ?",
-    "Skill unload your prompt",
-    "\u25b6 1. plan fibonacci with @skill:plan-generator + @skill:task-executor"
-   ],
-   "demos": [
-    {
-     "name": "Build a plan for a fibonacci",
-     "prompts": [
-      "do a plan for coding a fibbonaci in javascript, do it in tmp"
-     ]
-    }
-   ],
-   "style_overrides": {
-    ".row-title": {
-     "font-size": "40px",
-     "font-weight": "700"
-    },
-    ".row-subtle": {
-     "font-size": "32px",
-     "color": "var(--dim)"
-    },
-    ".row-code": {
-     "font-size": "36px"
-    }
-   }
-  },
-  {
-   "id": 36,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
+      "id": 2,
+      "layout": "bio",
       "content": {
-       "type": "list",
-       "items": [
-        "1. [@skill:|dim]`[skill-builder|gold]`",
-        "2. [@skill:|dim]`[agent-builder|gold]`",
-        "3. [@skill:|dim]`[system-builder|gold]`"
-       ]
+        "name": "JF René",
+        "items": [
+          "Tech Advisor",
+          "Former CTO",
+          "Builder",
+          "Entrepreneur",
+          "OSS Enthusiast",
+          "UX OCD"
+        ],
+        "image": "jf-avatar-crop",
+        "qr": "qr-linkedin"
       },
-      "title": "Meta-skills",
-      "weight": 1
-     },
-     {
+      "title": "My Background",
+      "notes": [
+        "Tech Advisor, Former CTO, Builder, Entrepreneur, OSS Enthusiast",
+        "QR → LinkedIn if you want to connect after"
+      ],
+      "style_overrides": {
+        ".cols": {
+          "gap": "0",
+          "justify-content": "space-between"
+        },
+        ".col": {
+          "flex": "none"
+        },
+        ".col:first-child": {
+          "align-items": "flex-start",
+          "padding-left": "154px"
+        },
+        ".col:last-child": {
+          "align-items": "center",
+          "padding-right": "154px"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "layout": "title-rows",
       "content": {
-       "type": "code",
-       "text": "name: trader\ndescription: Researches markets, evaluates setups, and proposes risk-aware trades.\nmodel: ninfer/qwen3.8-27b\nthinking: false\nmode: final_message\nsystem: |\n  You are a careful trading research agent.\n  Separate verified facts from assumptions.\n  Define entry, invalidation, targets, position sizing.\ntools:\n  - read_file\n  - bash\nskills:\n  - browser-use\nmemory:\n  namespace: agent\n  instructions: |\n    Remember risk limits, time horizon, watchlist,\n    open positions, entry thesis, mistakes, lessons learned.\nlimits:\n  steps: 60\n  time: 30m",
-       "language": "yaml"
+        "rows": [
+          "I left my CTO role",
+          "[…to explore AI full time|gold]"
+        ],
+        "reveal": "step"
       },
-      "title": "Example agent",
-      "weight": 1.4
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "Your Dream Harness with 3 Skills",
-   "ai_notes": "Two columns, top-aligned: left = three numbered meta-skill lines (@skill: prefix dim, skill name gold monospace); right = full agent YAML rendered as a code panel (the list items above are the verbatim lines). Right column reveals after left.",
-   "notes": [
-    "skill-builder, agent-builder, system-builder",
-    "The meta-skills that build your entire harness",
-    "\u25b6 1. hello-world skill",
-    "\u25b6 2. trader agent YAML"
-   ],
-   "demos": [
-    {
-     "name": "Build hello skill",
-     "prompts": [
-      "do a skill that say hello gen ai mtl"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 37,
-   "layout": "single-image",
-   "content": {
-    "image": "system-builder-flow"
-   },
-   "title": "System-Builder",
-   "notes": [
-    "Flow diagram: spec \u2192 scaffold \u2192 test \u2192 ship",
-    "The meta-skill that builds other systems"
-   ]
-  },
-  {
-   "id": 38,
-   "layout": "single-image",
-   "content": {
-    "image": "tetris-blocks-bg"
-   },
-   "title": "Deterministic = Fast + Predictable",
-   "notes": [
-    "Tetris blocks: same input \u2192 same output every time",
-    "\u25b6 1. build tetris",
-    "\u25b6 2. alter block colors"
-   ],
-   "demos": [
-    {
-     "name": "Code Tetris",
-     "prompts": [
-      "code a tetris game in html games"
-     ]
+      "title": "I left my CTO role …to explore AI full time",
+      "notes": [
+        "Left to explore AI full time",
+        "Not a hobby — this is the job now"
+      ]
     },
     {
-     "name": "Build Tetris skill",
-     "prompts": [
-      "find my tetris game, make a skill that let define the piece palette ( we will use  game as a code as a template, we have a script that inject the colors base on a vibe the user ask ) and we generate a variation of the game in tmp and open it ( the skill will define the 7 colors piece and the background of the html page )"
-     ]
-    },
-    {
-     "name": "Invoke Tetris skill",
-     "prompts": [
-      "do a tetris game pinky girly",
-      "do a tetris game army cammo"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 39,
-   "layout": "columns",
-   "content": {
-    "columns": [
-     {
+      "id": 4,
+      "layout": "columns",
       "content": {
-       "type": "image",
-       "image": "squid-coding-logo",
-       "subtext": "Let's alter squid-os"
+        "columns": [
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "Love OSS",
+                "Hate vendor lock-in",
+                "Find labs irresponsible"
+              ]
+            },
+            "title": "Why local"
+          },
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "1 · My Journey",
+                "2 · Why Local AI",
+                "3 · Superpowerize your OS"
+              ]
+            },
+            "title": "Agenda"
+          }
+        ],
+        "width": "66%"
       },
-      "align": "center"
-     },
-     {
+      "title": "My Motivation for Local AI",
+      "notes": [
+        "Love OSS, hate vendor lock-in",
+        "Find labs irresponsible (data, pricing, availability)",
+        "Agenda: My Journey → Why Local AI → Superpowerize your OS"
+      ]
+    },
+    {
+      "id": 5,
+      "layout": "single-image",
       "content": {
-       "type": "image",
-       "image": "super-mario-plan",
-       "subtext": "But complex apps require more planning?"
+        "image": "token-maximalist-cycle-bg"
       },
-      "align": "center"
-     }
-    ],
-    "reveal": "step"
-   },
-   "title": "Can It Actually Code?",
-   "notes": [
-    "Proof it's not just a chatbot",
-    "\u25b6 1. edit squid-os source live",
-    "\u25b6 2. super mario plan",
-    "\u25b6 3. open code in VS Code"
-   ],
-   "demos": [
-    {
-     "name": "Add a Rainbow Squid Lego feature",
-     "prompts": [
-      "lets add a feature to squid-os, I want the rainbow spectrum color passing in each column of the squid art at fast pace doing christmas tree light effects, the col shift left so it sodes a rainbox effect ( insteaf of stady blue ) .. don't write test"
-     ]
-    },
-    {
-     "name": "Plan a Mario Bros level game",
-     "prompts": [
-      "plan the mario bros 1 game in my html game project, we must do the 1-1 level of mario, @skill:plan-generator do assumption if needed"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 40,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "title",
-        "text": "[@skill:|dim]`[os-vision|gold]` + [@tool:|dim]`[inspect_media|gold]`"
-       },
-       {
-        "style": "subtle",
-        "text": "is a game changer"
-       }
+      "title": "Token Inflation",
+      "notes": [
+        "Vibe Code generate Slop Code, context keeps growing",
+        "Models keep growing, Labs buy more hardware",
+        "The cycle: bigger model → more tokens → more cost → need bigger GPU",
+        "This chart shows the spiral"
       ]
-     }
-    ]
-   },
-   "title": "Giving Eyes to Your OS",
-   "notes": [
-    "Screenshot windows, read screens, find elements",
-    "\u25b6 1. banana webcam",
-    "\u25b6 2. see yourself",
-    "\u25b6 3. slice dopamine img",
-    "\u25b6 4. find cat gallery",
-    "\u25b6 5. analyze video"
-   ],
-   "demos": [
-    {
-     "name": "Webcam photo description",
-     "prompts": [
-      "take a picture with the webcam, open it and tell me what you see in 10 words"
-     ]
     },
     {
-     "name": "Describe pasted image",
-     "prompts": [
-      "what do you see in that image ? [paste]"
-     ]
-    },
-    {
-     "name": "Inspect Squid OS window",
-     "prompts": [
-      "look at squid window, this is how you look like"
-     ]
-    },
-    {
-     "name": "Slice dopamine grid image",
-     "prompts": [
-      "find and slice the dopamine grid image into 3 rows, save them",
-      "the third row cut off the brain, fix the crop",
-      "update the sliced pictures, change the orange to pink on the slices"
-     ]
-    },
-    {
-     "name": "Generate cat picture gallery",
-     "prompts": [
-      "find 9 cat pictures on the computer, inspect that they are cats, render an html gallery and open"
-     ]
-    }
-   ],
-   "style_overrides": {
-    ".row-title": {
-     "font-size": "36px",
-     "font-weight": "400"
-    },
-    ".row-title code": {
-     "color": "var(--gold)"
-    },
-    ".row-subtle": {
-     "font-size": "32px",
-     "color": "var(--dim)"
-    }
-   }
-  },
-  {
-   "id": 41,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "title",
-        "text": "Your harness, ==woven into the OS=="
-       }
+      "id": 6,
+      "layout": "single-image",
+      "content": {
+        "image": "dopamine-code-bg",
+        "reveal": "step"
+      },
+      "title": "Why We Love Coding So Much",
+      "notes": [
+        "Dopamine hit every time code works",
+        "It's tangible feedback — instant reward loop"
       ]
-     }
-    ]
-   },
-   "title": "Extending Your OS",
-   "notes": [
-    "Right-click in Nautilus \u2192 AI actions",
-    "\u25b6 1. nautilus right-click",
-    "\u25b6 2. duplicate image",
-    "\u25b6 3. split image"
-   ],
-   "demos": [
-    {
-     "name": "Build Nautilus Manipulate Image script",
-     "prompts": [
-      "Add a right-click option in Nautilus using script called 'Manipulate Image'. When I pick it on a picture, it popup a prompt to ask me what I want to know about the image (with a sensible default like 'describe this in 2 words' so I can just hit enter or type anything else). Then it sends the image using /path/image plus my question to squid-os and opens the answer for me to read via @tool:open. Do something simple and Quick ( actually read the document mirego demo folder readme to save time )"
-     ]
-    }
-   ],
-   "style_overrides": {
-    ".row-title": {
-     "font-size": "38px",
-     "font-weight": "700"
-    }
-   }
-  },
-  {
-   "id": 42,
-   "layout": "code-steps",
-   "content": {
-    "chunks": [
-     "## [OS]\n- os: linux\n- arch: amd64\n- home: /home/goglue\n- git: \u2714 installed",
-     "## [Skills]\n- browser-use \u00b7 calculator \u00b7 chat-analytics\n- plan-generator \u00b7 plan-runner \u00b7 task-executor\n- skill-builder \u00b7 qr-code \u00b7 os-vision",
-     "## [Agents]\n- trader: Researches markets, evaluates setups, proposes trades",
-     "## [Working Directory]\n- working-dir: ~/src/squid-os (git)\n- under-project-dir: yes\n- file-tree:\n  \u251c\u2500\u2500 internal/\n  \u2502   \u251c\u2500\u2500 app/ \u00b7 chat/ \u00b7 config/ \u00b7 tools/\n  \u2514\u2500\u2500 plans/",
-     "## [Squid-OS]\n- version: v0.7.0-388f72d\n- session-mode: interactive\n- global-skills: ~/.config/squid-os/skills (git)\n- memory: ~/memory (git)\n- debug: enabled",
-     "## [Projects]\n- appleIIe-engine: ~/src/appleIIe-engine (git)\n- generative.build: ~/src/generative.build (git)\n- rig-stack: ~/src/rig-stack (git)\n- squid-os: ~/src/squid-os (git)",
-     "## [Memory]\n- namespace: global\n- path: ~/memory\n- [[me.md]] \u00b7 [[projects.md]] \u00b7 [[todo.md]]"
-    ],
-    "reveal": "step",
-    "language": "yaml"
-   },
-   "title": "Squid Is Self-Aware of Its Environment",
-   "notes": [
-    "Knows where settings are, what's running, what changed",
-    "\u25b6 1. open settings",
-    "\u25b6 2. show env locations"
-   ],
-   "demos": [
-    {
-     "name": "Open settings",
-     "prompts": [
-      "open settings"
-     ]
     },
     {
-     "name": "Inspect current session",
-     "prompts": [
-      "start chat analytics show me the current session"
-     ]
-    }
-   ],
-   "ai_notes": "Env dump rendered as a code panel; each ## block reveals as a separate step (7 steps), matching the deck's per-block highlight triggers."
-  },
-  {
-   "id": 43,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "Git Everywhere"
-       }
+      "id": 7,
+      "layout": "single-image",
+      "content": {
+        "image": "dopamine-prompt-super-bg"
+      },
+      "title": "Why Vibe Coding Is Addictive",
+      "notes": [
+        "You prompt, it builds, you feel like a wizard",
+        "But... you're waiting 40 seconds per response",
+        "That wait kills the flow state"
       ]
-     }
-    ]
-   },
-   "notes": [
-    "Memory, skills, configs \u2014 all versioned",
-    "Rollback is one command"
-   ],
-   "demos": [
-    {
-     "name": "List all git projects",
-     "prompts": [
-      "tell me all projects I am working on, and also all other git projects you see"
-     ]
     },
     {
-     "name": "Switch to presentations project",
-     "prompts": [
-      "change directory to ~/Documents/presentations"
-     ]
+      "id": 8,
+      "layout": "single-image",
+      "content": {
+        "image": "dopamine-prompt-ferrari-bg"
+      },
+      "title": "Once Local, There Is No Way Back",
+      "notes": [
+        "Ferrari vs bus analogy",
+        "~200 tok/s local vs 70 tok/s cloud",
+        "The dopamine loop only works if the car is fast"
+      ]
     },
     {
-     "name": "Analyze presentations git history",
-     "prompts": [
-      "look to git history, tell how much time I put on deck, what is my workflow over days ? in very progressive simple phrase, not bull switch stats , present as md"
-     ]
-    }
-   ],
-   "style_overrides": {
-    ".rows-body": {
-     "gap": "0"
+      "id": 9,
+      "layout": "single-image",
+      "content": {
+        "image": "rabbit-hole-bg"
+      },
+      "title": "Down the AI Rabbit Hole",
+      "notes": [
+        "Once you go local, you can't go back",
+        "Every layer becomes interesting: quantization, scheduling, VRAM"
+      ],
+      "bg": "B"
     },
-    ".row-text": {
-     "font-size": "67px",
-     "font-weight": "700"
-    }
-   }
-  },
-  {
-   "id": 44,
-   "layout": "single-image",
-   "content": {
-    "image": "context-distribution-bg"
-   },
-   "title": "Observability Is Mandatory",
-   "notes": [
-    "Context distribution chart: where your tokens actually go",
-    "\u25b6 1. open fix-tokens session analytics"
-   ],
-   "demos": [
     {
-     "name": "Analyze session token distribution",
-     "prompts": [
-      "open chat analytics to the fix-tokens session"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 45,
-   "layout": "single-image",
-   "content": {
-    "image": "file-compaction-bg"
-   },
-   "title": "File Compaction",
-   "notes": [
-    "Long sessions bloat context \u2192 compact automatically",
-    "\u25b6 1. open skill-scope session showing compaction"
-   ],
-   "demos": [
-    {
-     "name": "Inspect session compaction",
-     "prompts": [
-      "open chat analytics to the skill-scope session"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 46,
-   "layout": "row-groups",
-   "content": {
-    "groups": [
-     {
-      "lines": [
-       {
-        "style": "subtle",
-        "text": "Local AI is"
-       }
+      "id": 10,
+      "layout": "full-screen",
+      "content": {
+        "image": "workstation-setup-bg"
+      },
+      "title": "I Bought an RTX 5090",
+      "notes": [
+        "$2k card, 32GB VRAM",
+        "Photo of the actual setup on my desk"
       ]
-     },
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "Powerful"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "Light-Speed Fast"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "OS Superpowers"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "Observable"
-       }
-      ]
-     },
-     {
-      "lines": [
-       {
-        "style": "text",
-        "text": "==Fun!=="
-       }
-      ]
-     }
-    ],
-    "reveal": "step"
-   },
-   "notes": [
-    "\"Local AI is\" (dim) then: Powerful \u00b7 Light-Speed Fast \u00b7 OS Superpowers \u00b7 Observable \u00b7 Fun! (gold)",
-    "One line at a time, no title \u2014 the list IS the slide"
-   ],
-   "style_overrides": {
-    ".row-subtle": {
-     "font-size": "32px",
-     "color": "var(--dim)"
     },
-    ".row-text": {
-     "font-size": "48px",
-     "font-weight": "700"
+    {
+      "id": 11,
+      "layout": "single-image",
+      "content": {
+        "image": "claude-builds-rigstack-bg"
+      },
+      "title": "I Let Claude Build My AI Server",
+      "notes": [
+        "I didn't write this by hand — Claude did",
+        "Meta: using cloud AI to build the tool that runs local AI"
+      ]
+    },
+    {
+      "id": 12,
+      "layout": "single-image",
+      "content": {
+        "image": "rigstack-components-bg"
+      },
+      "title": "So I Built Rig-Stack",
+      "notes": [
+        "Diagram: scheduler + inference server + model manager",
+        "▶ 1. rig-stack status",
+        "▶ 2. rig-stack help"
+      ],
+      "demos": [
+        {
+          "name": "Rig status",
+          "prompts": [
+            "open a new terminal window and run this command in it: cd ~/src/rig-stack && ./cli/rig status",
+            "in the same terminal window, run this command: ./cli/rig status --ninfer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "layout": "single-image",
+      "content": {
+        "image": "tui-chat-build-bg"
+      },
+      "title": "I Cut the Cloud, Wired My Rig In",
+      "notes": [
+        "Goal: observe the inference",
+        "Qwen was not so good in claude."
+      ]
+    },
+    {
+      "id": 14,
+      "layout": "code-steps",
+      "content": {
+        "chunks": [
+          "[Me|orange]: do you see the file in your root folder?",
+          "[>AI|dim]: Let me check the root of the working directory.",
+          "↳ [✓|green] [bash|orange] · ls -la [~/src/squid-os/|gold] | head -30",
+          "[>AI|dim]: Yes — I can see the contents of [~/src/squid-os/|gold]. It's the root of your squid-os project with:\n• [Source|gold]: main.go, internal/, cmd/, vendor/\n• [Build artifacts|gold]: squid-os (23MB), squid-os-stable, two test binaries\n• [Docs|gold]: README.md, ARCHITECTURE.md"
+        ],
+        "reveal": "step",
+        "language": "text"
+      },
+      "title": "I Gave Tools, It Became Self-Aware",
+      "notes": [
+        "The agent can see its own file system",
+        "It listed its own root folder — no prompt engineering, just tools"
+      ]
+    },
+    {
+      "id": 15,
+      "layout": "title-rows",
+      "content": {
+        "rows": [
+          "I started experimenting",
+          "[Observability is the foundation to scale your system|gold]"
+        ],
+        "reveal": "step"
+      },
+      "title": "I started experimenting",
+      "notes": [
+        "start to experiment what it could do at os level"
+      ],
+      "demos": [
+        {
+          "name": "Find ski cat image",
+          "prompts": [
+            "find the ski cat image in my download folder and open it"
+          ]
+        },
+        {
+          "name": "Open Galaga game",
+          "prompts": [
+            "open my galaga game"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "layout": "single-image",
+      "content": {
+        "image": "squid-operates-os-bg"
+      },
+      "title": "I Replaced the Harness",
+      "notes": [
+        "The OS fixes its own config, restarts services",
+        "Closed loop: AI operates the machine it runs on"
+      ]
+    },
+    {
+      "id": 17,
+      "layout": "single-image",
+      "content": {
+        "image": "squid-maintains-rigstack-bg"
+      },
+      "title": "My AI Maintains My AI",
+      "notes": [
+        "Monitors GPU temp, restarts inference if it dies",
+        "No human in the loop for routine ops"
+      ]
+    },
+    {
+      "id": 18,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "ai-arch-inference-server-bg"
+            },
+            "weight": 1
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "ai-arch-harness-runtime-bg"
+            },
+            "weight": 1
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "ai-arch-business-data-bg"
+            },
+            "weight": 1
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Software AI Architecture Vision",
+      "notes": [
+        "Where this is heading: AI as OS citizen, not app",
+        "Every process visible, every action auditable",
+        "Conclusion of my journey — this is the vision I'm building toward"
+      ],
+      "ai_notes": "Three equal-width columns, each one architecture diagram panel (inference server / harness runtime / business data), revealed one column at a time. Closing vision statement lives in the notes.",
+      "bg": "B",
+      "style_overrides": {
+        ".cols": {
+          "align-items": "center",
+          "gap": "48px"
+        },
+        ".col": {
+          "justify-content": "center",
+          "align-items": "center"
+        },
+        ".col img": {
+          "max-height": "62vh",
+          "max-width": "none",
+          "width": "auto",
+          "object-fit": "contain"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "layout": "title-rows",
+      "content": {
+        "rows": [
+          "I stopped renting my intelligence.",
+          "[…Started owning it.|gold]"
+        ],
+        "reveal": "step"
+      },
+      "title": "I stopped renting my intelligence.",
+      "notes": [
+        "Transition into Why Local AI",
+        "Cloud is leasing your brain — behavior changes, subscription $$, black box",
+        "Local means you own the model, the hardware, the data",
+        "The next section proves it's viable"
+      ]
+    },
+    {
+      "id": 20,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "Models",
+                "Concurrency",
+                "Context window",
+                "Hardware 3340550"
+              ]
+            },
+            "title": "Local"
+          },
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "Behavior changes",
+                "Subscription $$",
+                "Slow",
+                "Unavailability",
+                "Black box"
+              ]
+            },
+            "title": "Cloud"
+          }
+        ]
+      },
+      "title": "Local vs Cloud Trade-Offs",
+      "notes": [
+        "Local wins: models, concurrency, context, hardware $$",
+        "Cloud wins: behavior changes, subscription $$, speed (sometimes), availability",
+        "Honest comparison, not fanboy"
+      ]
+    },
+    {
+      "id": 21,
+      "layout": "single-image",
+      "content": {
+        "image": "vram-distribution-bg"
+      },
+      "title": "Limited by RAM and VRAM",
+      "notes": [
+        "Your model must fit in memory",
+        "This chart shows how VRAM splits between weights + KV cache"
+      ]
+    },
+    {
+      "id": 22,
+      "layout": "single-image",
+      "content": {
+        "image": "quantization-bf16-nvfp4-bg"
+      },
+      "title": "Quantization Makes It Fit",
+      "notes": [
+        "BF16 → NVFP4: half the size, minimal quality loss",
+        "This is how 27B fits in 32GB alongside system RAM"
+      ]
+    },
+    {
+      "id": 23,
+      "layout": "custom",
+      "content": {
+        "lines": [
+          {
+            "text": "🎁 Aug 14 🎁",
+            "style": "subtle"
+          },
+          {
+            "text": "Alibaba shipped Qwen 3.8 27B",
+            "style": "text"
+          },
+          {
+            "text": "[\\1|gold]",
+            "style": "text"
+          }
+        ]
+      },
+      "title": "The Myth: “Local AI Is a Toy”",
+      "notes": [
+        "\"Aug 14: Qwen 3.8 27B released — approximately as good as Fable 5\"",
+        "WebDev: Fable 5 = 1629, GPT 5.6 = 1617, Qwen 27B = 1594",
+        "35 elo apart is a coin flip — same skill tier",
+        "▶ 1. open lmarena leaderboard live"
+      ],
+      "demos": [
+        {
+          "name": "Open LM Arena website",
+          "prompts": [
+            "open a browser and go to https://lmarena.ai"
+          ]
+        }
+      ],
+      "bg": "B",
+      "ai_notes": "Centered stacked lines: dim gift-banner date on top, then the reveal — 'Alibaba shipped Qwen 3.8 27B', then the gold punchline 'just a little bit behind Fable 5 ♘♞'. Lines 2-3 are fragments (step reveal)."
+    },
+    {
+      "id": 24,
+      "layout": "single-image",
+      "content": {
+        "image": "intelligence-vs-model-size-bg"
+      },
+      "title": "Qwen 3.8 27B vs Large Models",
+      "notes": [
+        "Intelligence vs model size chart",
+        "The curve flattens — 27B gets you 90% of the way"
+      ]
+    },
+    {
+      "id": 25,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "inference-performance-tokens-ttft-bg"
+            },
+            "weight": 4
+          },
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "[Tokens/sec|orange]",
+                "GPT 5.6: ==~70==",
+                "Qwen 27B: ==~200==",
+                "[Time to First Token|orange]",
+                "GPT 5.6: ==~8s==",
+                "Qwen 27B: ==~150ms=="
+              ]
+            },
+            "weight": 1.5
+          }
+        ],
+        "reveal": "all"
+      },
+      "title": "Performance and Latency",
+      "notes": [
+        "GPT 5.6: ~70 tok/s, ~8s TTFT",
+        "Qwen 27B local: ~200 tok/s, ~150ms TTFT",
+        "▶ 1. open skill-scope session"
+      ],
+      "demos": [
+        {
+          "name": "Inspect chat analytics session",
+          "prompts": [
+            "open chat-analytics to the skill-scope session"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "layout": "single-image",
+      "content": {
+        "image": "qr-code-generation-time-bg",
+        "reveal": "step"
+      },
+      "title": "How Long to Generate a QR Code?",
+      "notes": [
+        "▶ 1. QR with GPT 5.6 (wait...)",
+        "▶ 2. QR with Qwen (instant)",
+        "▶ 3. show stats"
+      ],
+      "demos": [
+        {
+          "name": "QR code in squid",
+          "prompts": [
+            "generate a qr code for https://github.com/gogluejf/squid-os"
+          ]
+        },
+        {
+          "name": "Compare with cloud generation",
+          "prompts": [
+            "open a new terminal window and run this command in it: cd ~/src/rig-stack && claude --resume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "paragraph",
+              "text": "A from-scratch C++/CUDA inference engine. One RTX 5090, no cluster, no cloud. Built for speed on consumer hardware."
+            }
+          },
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "==~200== tok/s",
+                "==240k== context",
+                "==2== max concurrency",
+                "==~150ms== time to first token"
+              ]
+            }
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "⚡ Ninfer is a Beast!",
+      "notes": [
+        "From-scratch C++/CUDA inference engine, one RTX 5090",
+        "~200 tok/s, 240k context, 2 max concurrency, ~150ms TTFT"
+      ]
+    },
+    {
+      "id": 28,
+      "layout": "single-image",
+      "content": {
+        "image": "waiting-vs-execution-time-bg",
+        "reveal": "step"
+      },
+      "title": "💤 Where Hours Go",
+      "notes": [
+        "Chart: ChatGPT 5.6 = 1h 20m total (52% waiting!) vs Qwen 27B = 16m 34s (9% waiting)",
+        "The killer stat: 42 minutes in queue vs 1.5 minutes",
+        "For repetitive workloads, local eliminates the tax entirely"
+      ]
+    },
+    {
+      "id": 29,
+      "layout": "single-image",
+      "content": {
+        "image": "rtx-5090-price-trajectory"
+      },
+      "title": "RTX 5090 Price Trajectory",
+      "notes": [
+        "Price is inflating",
+        "Sharp bust with the release of Qwen in August"
+      ]
+    },
+    {
+      "id": 30,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "mac-m5",
+              "items": [
+                "==512GB== unified memory",
+                "Slower, larger models"
+              ],
+              "subtext": "Mac M5"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "rtx-5090",
+              "items": [
+                "==32GB== VRAM",
+                "Dense + fast"
+              ],
+              "subtext": "RTX 5090"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "rtx-6000-pro",
+              "items": [
+                "==96GB== VRAM",
+                "Very large context + 15% speed"
+              ],
+              "subtext": "RTX 6000 Pro"
+            }
+          }
+        ]
+      },
+      "title": "Alternatives to the RTX 5090",
+      "notes": [
+        "Mac M5: slower but larger unified memory",
+        "RTX 5090: dense + fast (my pick)",
+        "RTX 6000: very large context + 15% more speed"
+      ]
+    },
+    {
+      "id": 31,
+      "layout": "title-rows",
+      "content": {
+        "rows": [
+          "Stop Prompting.",
+          "[Start Operating.|gold]"
+        ],
+        "reveal": "step"
+      },
+      "title": "Stop Prompting. Start Operating.",
+      "notes": [
+        "Transition into Batch 3",
+        "We've shown why local AI is fast and powerful",
+        "Now: what can you actually DO with it? Your OS becomes a superpower"
+      ]
+    },
+    {
+      "id": 32,
+      "layout": "code-steps",
+      "content": {
+        "chunks": [
+          "## You are a login filler page expert\n• [Open `https|gold]:[//foo.bar|gold]` and wait for full page load.\n• [Navigate to `https|gold]:[//foo.bar/login|gold]` and wait for the form to render.\n• Focus the username field, clear it, type `jf`, verify value equals `jf`.\n• Focus the password field, clear it, type `*****`, verify length is 5.\n• Click the submit button (`button[type=\"submit\"]`).\n• Wait up to 10s for URL to change away from `[/login|gold]` or a success element to appear.\n• Verify no error message is visible; report final URL and outcome.",
+          "## You are a foo.bar expert\n• Run `[~/login.go|gold]` to open a session on foo.bar.\n• Report success or the error output."
+        ],
+        "reveal": "step",
+        "language": "markdown"
+      },
+      "title": "Sometimes Less Is More",
+      "notes": [
+        "Login filler expert vs foobar expert",
+        "Smaller focused model beats generalist for narrow tasks"
+      ]
+    },
+    {
+      "id": 33,
+      "layout": "single-image",
+      "content": {
+        "image": "initial-token-count-bg"
+      },
+      "title": "Keeping the System Prompt Basic",
+      "notes": [
+        "Initial token count matters — every token is latency",
+        "Lean prompt = faster first response"
+      ]
+    },
+    {
+      "id": 34,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "code",
+                "text": "[@tool:|dim]`bash` · [@tool:|dim]`read` · [@tool:|dim]`write` · [@tool:|dim]`edit`"
+              },
+              {
+                "style": "subtle",
+                "text": "all it needs to code"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "code",
+                "text": "[@tool:|dim]`[open|gold]`"
+              },
+              {
+                "style": "text",
+                "text": "[changes your entire OS experience|gold]"
+              }
+            ]
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Fewer Tools Are Better",
+      "notes": [
+        "5 tools: bash, read, write, edit, open",
+        "▶ 1. open galaga with minimal toolset"
+      ],
+      "demos": [
+        {
+          "name": "Inspect Squid OS Open Tool source code",
+          "prompts": [
+            "open the file ~/src/squid-os/internal/tools/os.go in VS Code at line 29 (the Execute function of the open tool)"
+          ]
+        }
+      ],
+      "style_overrides": {
+        ".row-code": {
+          "font-size": "36px"
+        },
+        ".row-subtle": {
+          "font-size": "32px",
+          "color": "var(--dim)"
+        },
+        ".row-text": {
+          "font-size": "32px"
+        },
+        ".row-group .row-code code.gold, .row-group .row-code .gold": {
+          "color": "var(--gold)"
+        },
+        ".row-group .row-text": {
+          "color": "var(--gold)"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "title",
+                "text": "Plan → Code Tasks"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "subtle",
+                "text": "2 skills replace the whole harness"
+              },
+              {
+                "style": "code",
+                "text": "[@skill:|dim]`[plan-generator|gold]` · [@skill:|dim]`[task-executor|gold]`"
+              }
+            ]
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Everything Is a Skill",
+      "notes": [
+        "Why Limiting to Plan → Code | Task ?",
+        "Skill unload your prompt",
+        "▶ 1. plan fibonacci with @skill:plan-generator + @skill:task-executor"
+      ],
+      "demos": [
+        {
+          "name": "Build a plan for a fibonacci",
+          "prompts": [
+            "do a plan for coding a fibbonaci in javascript, do it in tmp"
+          ]
+        }
+      ],
+      "style_overrides": {
+        ".row-title": {
+          "font-size": "40px",
+          "font-weight": "700"
+        },
+        ".row-subtle": {
+          "font-size": "32px",
+          "color": "var(--dim)"
+        },
+        ".row-code": {
+          "font-size": "36px"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "1. [@skill:|dim]`[skill-builder|gold]`",
+                "2. [@skill:|dim]`[agent-builder|gold]`",
+                "3. [@skill:|dim]`[system-builder|gold]`"
+              ]
+            },
+            "title": "Meta-skills",
+            "weight": 1
+          },
+          {
+            "content": {
+              "type": "code",
+              "text": "name: trader\ndescription: Researches markets, evaluates setups, and proposes risk-aware trades.\nmodel: ninfer/qwen3.8-27b\nthinking: false\nmode: final_message\nsystem: |\n  You are a careful trading research agent.\n  Separate verified facts from assumptions.\n  Define entry, invalidation, targets, position sizing.\ntools:\n  - read_file\n  - bash\nskills:\n  - browser-use\nmemory:\n  namespace: agent\n  instructions: |\n    Remember risk limits, time horizon, watchlist,\n    open positions, entry thesis, mistakes, lessons learned.\nlimits:\n  steps: 60\n  time: 30m",
+              "language": "yaml"
+            },
+            "title": "Example agent",
+            "weight": 1.4
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Your Dream Harness with 3 Skills",
+      "ai_notes": "Two columns, top-aligned: left = three numbered meta-skill lines (@skill: prefix dim, skill name gold monospace); right = full agent YAML rendered as a code panel (the list items above are the verbatim lines). Right column reveals after left.",
+      "notes": [
+        "skill-builder, agent-builder, system-builder",
+        "The meta-skills that build your entire harness",
+        "▶ 1. hello-world skill",
+        "▶ 2. trader agent YAML"
+      ],
+      "demos": [
+        {
+          "name": "Build hello skill",
+          "prompts": [
+            "do a skill that say hello gen ai mtl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "layout": "single-image",
+      "content": {
+        "image": "system-builder-flow"
+      },
+      "title": "System-Builder",
+      "notes": [
+        "Flow diagram: spec → scaffold → test → ship",
+        "The meta-skill that builds other systems"
+      ]
+    },
+    {
+      "id": 38,
+      "layout": "single-image",
+      "content": {
+        "image": "tetris-blocks-bg"
+      },
+      "title": "Deterministic = Fast + Predictable",
+      "notes": [
+        "Tetris blocks: same input → same output every time",
+        "▶ 1. build tetris",
+        "▶ 2. alter block colors"
+      ],
+      "demos": [
+        {
+          "name": "Code Tetris",
+          "prompts": [
+            "code a tetris game in html games"
+          ]
+        },
+        {
+          "name": "Build Tetris skill",
+          "prompts": [
+            "find my tetris game, make a skill that let define the piece palette ( we will use  game as a code as a template, we have a script that inject the colors base on a vibe the user ask ) and we generate a variation of the game in tmp and open it ( the skill will define the 7 colors piece and the background of the html page )"
+          ]
+        },
+        {
+          "name": "Invoke Tetris skill",
+          "prompts": [
+            "do a tetris game pinky girly",
+            "do a tetris game army cammo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "squid-coding-logo",
+              "subtext": "Let's alter squid-os"
+            },
+            "align": "center"
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "super-mario-plan",
+              "subtext": "But complex apps require more planning?"
+            },
+            "align": "center"
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Can It Actually Code?",
+      "notes": [
+        "Proof it's not just a chatbot",
+        "▶ 1. edit squid-os source live",
+        "▶ 2. super mario plan",
+        "▶ 3. open code in VS Code"
+      ],
+      "demos": [
+        {
+          "name": "Add a Rainbow Squid Lego feature",
+          "prompts": [
+            "lets add a feature to squid-os, I want the rainbow spectrum color passing in each column of the squid art at fast pace doing christmas tree light effects, the col shift left so it sodes a rainbox effect ( insteaf of stady blue ) .. don't write test"
+          ]
+        },
+        {
+          "name": "Plan a Mario Bros level game",
+          "prompts": [
+            "plan the mario bros 1 game in my html game project, we must do the 1-1 level of mario, @skill:plan-generator do assumption if needed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "title",
+                "text": "[@skill:|dim]`[os-vision|gold]` + [@tool:|dim]`[inspect_media|gold]`"
+              },
+              {
+                "style": "subtle",
+                "text": "is a game changer"
+              }
+            ]
+          }
+        ]
+      },
+      "title": "Giving Eyes to Your OS",
+      "notes": [
+        "Screenshot windows, read screens, find elements",
+        "▶ 1. banana webcam",
+        "▶ 2. see yourself",
+        "▶ 3. slice dopamine img",
+        "▶ 4. find cat gallery",
+        "▶ 5. analyze video"
+      ],
+      "demos": [
+        {
+          "name": "Webcam photo description",
+          "prompts": [
+            "take a picture with the webcam, open it and tell me what you see in 10 words"
+          ]
+        },
+        {
+          "name": "Describe pasted image",
+          "prompts": [
+            "what do you see in that image ? [paste]"
+          ]
+        },
+        {
+          "name": "Inspect Squid OS window",
+          "prompts": [
+            "look at squid window, this is how you look like"
+          ]
+        },
+        {
+          "name": "Slice dopamine grid image",
+          "prompts": [
+            "find and slice the dopamine grid image into 3 rows, save them",
+            "the third row cut off the brain, fix the crop",
+            "update the sliced pictures, change the orange to pink on the slices"
+          ]
+        },
+        {
+          "name": "Generate cat picture gallery",
+          "prompts": [
+            "find 9 cat pictures on the computer, inspect that they are cats, render an html gallery and open"
+          ]
+        }
+      ],
+      "style_overrides": {
+        ".row-title": {
+          "font-size": "36px",
+          "font-weight": "400"
+        },
+        ".row-title code": {
+          "color": "var(--gold)"
+        },
+        ".row-subtle": {
+          "font-size": "32px",
+          "color": "var(--dim)"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "title",
+                "text": "Your harness, ==woven into the OS=="
+              }
+            ]
+          }
+        ]
+      },
+      "title": "Extending Your OS",
+      "notes": [
+        "Right-click in Nautilus → AI actions",
+        "▶ 1. nautilus right-click",
+        "▶ 2. duplicate image",
+        "▶ 3. split image"
+      ],
+      "demos": [
+        {
+          "name": "Build Nautilus Manipulate Image script",
+          "prompts": [
+            "Add a right-click option in Nautilus using script called 'Manipulate Image'. When I pick it on a picture, it popup a prompt to ask me what I want to know about the image (with a sensible default like 'describe this in 2 words' so I can just hit enter or type anything else). Then it sends the image using /path/image plus my question to squid-os and opens the answer for me to read via @tool:open. Do something simple and Quick ( actually read the document mirego demo folder readme to save time )"
+          ]
+        }
+      ],
+      "style_overrides": {
+        ".row-title": {
+          "font-size": "38px",
+          "font-weight": "700"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "layout": "code-steps",
+      "content": {
+        "chunks": [
+          "## [OS]\n- os: linux\n- arch: amd64\n- home: [/home/goglue|gold]\n- git: ✔ installed",
+          "## [Skills]\n- browser-use · calculator · chat-analytics\n- plan-generator · plan-runner · task-executor\n- skill-builder · qr-code · os-vision",
+          "## [Agents]\n- trader: Researches markets, evaluates setups, proposes trades",
+          "## [Working Directory]\n- working-dir: [~/src/squid-os|gold] (git)\n- under-project-dir: yes\n- file-tree:\n  ├── internal/\n  │   ├── app/ · chat/ · config/ · tools/\n  └── plans/",
+          "## [Squid-OS]\n- version: v0.7.0-388f72d\n- session-mode: interactive\n- global-skills: [~/.config/squid-os/skills|gold] (git)\n- memory: [~/memory|gold] (git)\n- debug: enabled",
+          "## [Projects]\n- appleIIe-engine: [~/src/appleIIe-engine|gold] (git)\n- generative.build: [~/src/generative.build|gold] (git)\n- rig-stack: [~/src/rig-stack|gold] (git)\n- squid-os: [~/src/squid-os|gold] (git)",
+          "## [Memory]\n- namespace: global\n- path: [~/memory|gold]\n- [[me.md]] · [[projects.md]] · [[todo.md]]"
+        ],
+        "reveal": "step",
+        "language": "yaml"
+      },
+      "title": "Squid Is Self-Aware of Its Environment",
+      "notes": [
+        "Knows where settings are, what's running, what changed",
+        "▶ 1. open settings",
+        "▶ 2. show env locations"
+      ],
+      "demos": [
+        {
+          "name": "Open settings",
+          "prompts": [
+            "open settings"
+          ]
+        },
+        {
+          "name": "Inspect current session",
+          "prompts": [
+            "start chat analytics show me the current session"
+          ]
+        }
+      ],
+      "ai_notes": "Env dump rendered as a code panel; each ## block reveals as a separate step (7 steps), matching the deck's per-block highlight triggers."
+    },
+    {
+      "id": 43,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "Git Everywhere"
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "Memory, skills, configs — all versioned",
+        "Rollback is one command"
+      ],
+      "demos": [
+        {
+          "name": "List all git projects",
+          "prompts": [
+            "tell me all projects I am working on, and also all other git projects you see"
+          ]
+        },
+        {
+          "name": "Switch to presentations project",
+          "prompts": [
+            "change directory to ~/Documents/presentations"
+          ]
+        },
+        {
+          "name": "Analyze presentations git history",
+          "prompts": [
+            "look to git history, tell how much time I put on deck, what is my workflow over days ? in very progressive simple phrase, not bull switch stats , present as md"
+          ]
+        }
+      ],
+      "style_overrides": {
+        ".rows-body": {
+          "gap": "0"
+        },
+        ".row-text": {
+          "font-size": "67px",
+          "font-weight": "700"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "layout": "single-image",
+      "content": {
+        "image": "context-distribution-bg"
+      },
+      "title": "Observability Is Mandatory",
+      "notes": [
+        "Context distribution chart: where your tokens actually go",
+        "▶ 1. open fix-tokens session analytics"
+      ],
+      "demos": [
+        {
+          "name": "Analyze session token distribution",
+          "prompts": [
+            "open chat analytics to the fix-tokens session"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "layout": "single-image",
+      "content": {
+        "image": "file-compaction-bg"
+      },
+      "title": "File Compaction",
+      "notes": [
+        "Long sessions bloat context → compact automatically",
+        "▶ 1. open skill-scope session showing compaction"
+      ],
+      "demos": [
+        {
+          "name": "Inspect session compaction",
+          "prompts": [
+            "open chat analytics to the skill-scope session"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "subtle",
+                "text": "Local AI is"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "Powerful"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "Light-Speed Fast"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "OS Superpowers"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "Observable"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "text",
+                "text": "==Fun!=="
+              }
+            ]
+          }
+        ],
+        "reveal": "step"
+      },
+      "notes": [
+        "\"Local AI is\" (dim) then: Powerful · Light-Speed Fast · OS Superpowers · Observable · Fun! (gold)",
+        "One line at a time, no title — the list IS the slide"
+      ],
+      "style_overrides": {
+        ".row-subtle": {
+          "font-size": "32px",
+          "color": "var(--dim)"
+        },
+        ".row-text": {
+          "font-size": "48px",
+          "font-weight": "700"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "layout": "custom",
+      "content": {
+        "qrs": [
+          {
+            "image": "images/qr-squid-os.png",
+            "label": "Squid-OS"
+          },
+          {
+            "image": "images/qr-rig-stack.png",
+            "label": "Rig-Stack"
+          },
+          {
+            "image": "images/qr-linkedin.png",
+            "label": "Connect with me"
+          }
+        ]
+      },
+      "title": "Stop Renting. Join the Rabbit Hole.",
+      "notes": [
+        "QR codes: Squid-OS repo, Rig-Stack repo, LinkedIn",
+        "\"Go build your own rabbit hole\""
+      ],
+      "ai_notes": "Closing slide: three QR codes side by side with labels — Squid-OS (repo), Rig-Stack (repo), Connect with me (LinkedIn). Tagline: 'Go build your own rabbit hole.'"
     }
-   }
-  },
-  {
-   "id": 47,
-   "layout": "custom",
-   "content": {
-    "qrs": [
-     {
-      "image": "images/qr-squid-os.png",
-      "label": "Squid-OS"
-     },
-     {
-      "image": "images/qr-rig-stack.png",
-      "label": "Rig-Stack"
-     },
-     {
-      "image": "images/qr-linkedin.png",
-      "label": "Connect with me"
-     }
-    ]
-   },
-   "title": "Stop Renting. Join the Rabbit Hole.",
-   "notes": [
-    "QR codes: Squid-OS repo, Rig-Stack repo, LinkedIn",
-    "\"Go build your own rabbit hole\""
-   ],
-   "ai_notes": "Closing slide: three QR codes side by side with labels \u2014 Squid-OS (repo), Rig-Stack (repo), Connect with me (LinkedIn). Tagline: 'Go build your own rabbit hole.'"
+  ],
+  "assets": {
+    "squid-logo": {
+      "file": "assets/images/squid-logo.png",
+      "prompt": ""
+    },
+    "jf-avatar-crop": {
+      "file": "assets/images/jf-avatar-crop.png",
+      "prompt": ""
+    },
+    "qr-linkedin": {
+      "file": "assets/images/qr-linkedin.png",
+      "prompt": ""
+    },
+    "token-maximalist-cycle-bg": {
+      "file": "assets/images/token-maximalist-cycle-bg.png",
+      "prompt": ""
+    },
+    "dopamine-code-bg": {
+      "file": "assets/images/dopamine-code-bg.png",
+      "prompt": ""
+    },
+    "dopamine-prompt-super-bg": {
+      "file": "assets/images/dopamine-prompt-super-bg.png",
+      "prompt": ""
+    },
+    "dopamine-prompt-ferrari-bg": {
+      "file": "assets/images/dopamine-prompt-ferrari-bg.png",
+      "prompt": ""
+    },
+    "rabbit-hole-bg": {
+      "file": "assets/images/rabbit-hole-bg.png",
+      "prompt": ""
+    },
+    "workstation-setup-bg": {
+      "file": "assets/images/workstation-setup-bg.png",
+      "prompt": ""
+    },
+    "claude-builds-rigstack-bg": {
+      "file": "assets/images/claude-builds-rigstack-bg.png",
+      "prompt": ""
+    },
+    "rigstack-components-bg": {
+      "file": "assets/images/rigstack-components-bg.png",
+      "prompt": ""
+    },
+    "tui-chat-build-bg": {
+      "file": "assets/images/tui-chat-build-bg.png",
+      "prompt": ""
+    },
+    "squid-operates-os-bg": {
+      "file": "assets/images/squid-operates-os-bg.png",
+      "prompt": ""
+    },
+    "squid-maintains-rigstack-bg": {
+      "file": "assets/images/squid-maintains-rigstack-bg.png",
+      "prompt": ""
+    },
+    "ai-arch-inference-server-bg": {
+      "file": "assets/images/ai-arch-inference-server-bg.png",
+      "prompt": ""
+    },
+    "ai-arch-harness-runtime-bg": {
+      "file": "assets/images/ai-arch-harness-runtime-bg.png",
+      "prompt": ""
+    },
+    "ai-arch-business-data-bg": {
+      "file": "assets/images/ai-arch-business-data-bg.png",
+      "prompt": ""
+    },
+    "vram-distribution-bg": {
+      "file": "assets/images/vram-distribution-bg.png",
+      "prompt": ""
+    },
+    "quantization-bf16-nvfp4-bg": {
+      "file": "assets/images/quantization-bf16-nvfp4-bg.png",
+      "prompt": ""
+    },
+    "intelligence-vs-model-size-bg": {
+      "file": "assets/images/intelligence-vs-model-size-bg.png",
+      "prompt": ""
+    },
+    "inference-performance-tokens-ttft-bg": {
+      "file": "assets/images/inference-performance-tokens-ttft-bg.png",
+      "prompt": ""
+    },
+    "qr-code-generation-time-bg": {
+      "file": "assets/images/qr-code-generation-time-bg.png",
+      "prompt": ""
+    },
+    "waiting-vs-execution-time-bg": {
+      "file": "assets/images/waiting-vs-execution-time-bg.png",
+      "prompt": ""
+    },
+    "rtx-5090-price-trajectory": {
+      "file": "assets/images/rtx-5090-price-trajectory.png",
+      "prompt": ""
+    },
+    "mac-m5": {
+      "file": "assets/images/mac-m5.png",
+      "prompt": ""
+    },
+    "rtx-5090": {
+      "file": "assets/images/rtx-5090.png",
+      "prompt": ""
+    },
+    "rtx-6000-pro": {
+      "file": "assets/images/rtx-6000-pro.png",
+      "prompt": ""
+    },
+    "initial-token-count-bg": {
+      "file": "assets/images/initial-token-count-bg.png",
+      "prompt": ""
+    },
+    "system-builder-flow": {
+      "file": "assets/images/system-builder-flow.png",
+      "prompt": ""
+    },
+    "tetris-blocks-bg": {
+      "file": "assets/images/tetris-blocks-bg.png",
+      "prompt": ""
+    },
+    "squid-coding-logo": {
+      "file": "assets/images/squid-coding-logo.png",
+      "prompt": ""
+    },
+    "super-mario-plan": {
+      "file": "assets/images/super-mario-plan.png",
+      "prompt": ""
+    },
+    "context-distribution-bg": {
+      "file": "assets/images/context-distribution-bg.png",
+      "prompt": ""
+    },
+    "file-compaction-bg": {
+      "file": "assets/images/file-compaction-bg.png",
+      "prompt": ""
+    },
+    "qr-squid-os": {
+      "file": "assets/images/qr-squid-os.png",
+      "prompt": ""
+    },
+    "qr-rig-stack": {
+      "file": "assets/images/qr-rig-stack.png",
+      "prompt": ""
+    }
   }
- ],
- "assets": {
-  "squid-logo": {
-   "file": "assets/images/squid-logo.png",
-   "prompt": ""
-  },
-  "jf-avatar-crop": {
-   "file": "assets/images/jf-avatar-crop.png",
-   "prompt": ""
-  },
-  "qr-linkedin": {
-   "file": "assets/images/qr-linkedin.png",
-   "prompt": ""
-  },
-  "token-maximalist-cycle-bg": {
-   "file": "assets/images/token-maximalist-cycle-bg.png",
-   "prompt": ""
-  },
-  "dopamine-code-bg": {
-   "file": "assets/images/dopamine-code-bg.png",
-   "prompt": ""
-  },
-  "dopamine-prompt-super-bg": {
-   "file": "assets/images/dopamine-prompt-super-bg.png",
-   "prompt": ""
-  },
-  "dopamine-prompt-ferrari-bg": {
-   "file": "assets/images/dopamine-prompt-ferrari-bg.png",
-   "prompt": ""
-  },
-  "rabbit-hole-bg": {
-   "file": "assets/images/rabbit-hole-bg.png",
-   "prompt": ""
-  },
-  "workstation-setup-bg": {
-   "file": "assets/images/workstation-setup-bg.png",
-   "prompt": ""
-  },
-  "claude-builds-rigstack-bg": {
-   "file": "assets/images/claude-builds-rigstack-bg.png",
-   "prompt": ""
-  },
-  "rigstack-components-bg": {
-   "file": "assets/images/rigstack-components-bg.png",
-   "prompt": ""
-  },
-  "tui-chat-build-bg": {
-   "file": "assets/images/tui-chat-build-bg.png",
-   "prompt": ""
-  },
-  "squid-operates-os-bg": {
-   "file": "assets/images/squid-operates-os-bg.png",
-   "prompt": ""
-  },
-  "squid-maintains-rigstack-bg": {
-   "file": "assets/images/squid-maintains-rigstack-bg.png",
-   "prompt": ""
-  },
-  "ai-arch-inference-server-bg": {
-   "file": "assets/images/ai-arch-inference-server-bg.png",
-   "prompt": ""
-  },
-  "ai-arch-harness-runtime-bg": {
-   "file": "assets/images/ai-arch-harness-runtime-bg.png",
-   "prompt": ""
-  },
-  "ai-arch-business-data-bg": {
-   "file": "assets/images/ai-arch-business-data-bg.png",
-   "prompt": ""
-  },
-  "vram-distribution-bg": {
-   "file": "assets/images/vram-distribution-bg.png",
-   "prompt": ""
-  },
-  "quantization-bf16-nvfp4-bg": {
-   "file": "assets/images/quantization-bf16-nvfp4-bg.png",
-   "prompt": ""
-  },
-  "intelligence-vs-model-size-bg": {
-   "file": "assets/images/intelligence-vs-model-size-bg.png",
-   "prompt": ""
-  },
-  "inference-performance-tokens-ttft-bg": {
-   "file": "assets/images/inference-performance-tokens-ttft-bg.png",
-   "prompt": ""
-  },
-  "qr-code-generation-time-bg": {
-   "file": "assets/images/qr-code-generation-time-bg.png",
-   "prompt": ""
-  },
-  "waiting-vs-execution-time-bg": {
-   "file": "assets/images/waiting-vs-execution-time-bg.png",
-   "prompt": ""
-  },
-  "rtx-5090-price-trajectory": {
-   "file": "assets/images/rtx-5090-price-trajectory.png",
-   "prompt": ""
-  },
-  "mac-m5": {
-   "file": "assets/images/mac-m5.png",
-   "prompt": ""
-  },
-  "rtx-5090": {
-   "file": "assets/images/rtx-5090.png",
-   "prompt": ""
-  },
-  "rtx-6000-pro": {
-   "file": "assets/images/rtx-6000-pro.png",
-   "prompt": ""
-  },
-  "initial-token-count-bg": {
-   "file": "assets/images/initial-token-count-bg.png",
-   "prompt": ""
-  },
-  "system-builder-flow": {
-   "file": "assets/images/system-builder-flow.png",
-   "prompt": ""
-  },
-  "tetris-blocks-bg": {
-   "file": "assets/images/tetris-blocks-bg.png",
-   "prompt": ""
-  },
-  "squid-coding-logo": {
-   "file": "assets/images/squid-coding-logo.png",
-   "prompt": ""
-  },
-  "super-mario-plan": {
-   "file": "assets/images/super-mario-plan.png",
-   "prompt": ""
-  },
-  "context-distribution-bg": {
-   "file": "assets/images/context-distribution-bg.png",
-   "prompt": ""
-  },
-  "file-compaction-bg": {
-   "file": "assets/images/file-compaction-bg.png",
-   "prompt": ""
-  },
-  "qr-squid-os": {
-   "file": "assets/images/qr-squid-os.png",
-   "prompt": ""
-  },
-  "qr-rig-stack": {
-   "file": "assets/images/qr-rig-stack.png",
-   "prompt": ""
-  }
- }
 }

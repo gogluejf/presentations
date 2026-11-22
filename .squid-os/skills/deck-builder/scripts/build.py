@@ -130,7 +130,12 @@ def _get_footer():
     plugins: [ RevealNotes ]
   });
   window.addEventListener('load', function () {
-    hljs.highlightAll();
+    // Skip code-steps slides: their chunks carry marker spans + fragment
+    // structure that highlight.js would destroy (same rule as the original deck).
+    document.querySelectorAll('pre code').forEach(function (block) {
+      if (block.closest('.code-slide')) return;
+      hljs.highlightElement(block);
+    });
   });
 </script>
 </body>
@@ -199,7 +204,7 @@ def _write_css(talk_dir, deck_dir, data=None):
 /* Title placement: centered on every slide (design decision 2026-11-21) */
 section > h2.tl-title { position: absolute; top: 76px; left: 0; right: 0; margin: 0 auto; max-width: 85%; z-index: 5; text-align: center; }
 /* Rows/code-steps slides: title top-left, matching original (#s34 > h2 { top:76px; left:96px }) */
-.rows-slide > h2.tl-title, .code-slide > h2.tl-title { /* inherits tl-title defaults (top-left) */ }
+.rows-slide > h2.tl-title, .code-slide > h2.tl-title { left: 96px; right: auto; max-width: 80%; margin: 0; text-align: left; }
 .center-title { position: absolute; top: 76px; left: 0; right: 0; text-align: center; margin: 0; z-index: 5; }
 .big { font-size: 64px; text-align: center; margin: 0; }
 .center-body { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -259,10 +264,20 @@ section .overlay { position: absolute; inset: 0; background: linear-gradient(180
 /* code-steps: single panel matching original s14 geometry */
 .code-body { position: absolute; left: 96px; right: 96px; top: 145px; height: 815px; display: flex; align-items: center; justify-content: center; }
 .code-body pre { margin: 0; width: 100%; height: 100%; overflow: hidden; box-sizing: border-box; padding: 20px 44px; background: #1a1218; border-radius: 8px; display: flex; align-items: center; box-shadow: none; border: none; }
-.code-body pre code { background: none; font-family: ui-monospace, "Cascadia Mono", monospace; font-size: 26px; line-height: 1.4; color: var(--title); white-space: pre-wrap; margin: 0 auto; max-height: none; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; justify-content: center; }
+.code-body pre code { background: none; font-family: ui-monospace, "Cascadia Mono", monospace; font-size: 26px; line-height: 1.25; color: var(--title); white-space: pre-wrap; margin: 0 auto; max-height: none; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; justify-content: center; }
 .code-body .fragment { display: block; }
-.code-body .cs-block + .cs-block { margin-top: 0.5em; }
+.code-body .cs-block + .cs-block { margin-top: 0.3em; }
 .code-body b { color: var(--gold); font-weight: 600; }
+/* Code panel: plain block flow (no flex collapse), like the original deck */
+.code-body pre { display: block; }
+.code-body pre code { display: block; height: 100%; max-height: none !important; }
+/* Marker color spans must survive inside code/rows panels (beat hljs token colors) */
+.code-body .dim, .rows-slide .dim { color: var(--dim) !important; }
+.code-body .gold, .rows-slide .gold { color: var(--gold) !important; }
+.code-body .orange, .rows-slide .orange { color: var(--orange) !important; }
+.code-body .green, .rows-slide .green { color: var(--green) !important; }
+.code-body .red, .rows-slide .red { color: var(--red) !important; }
+.code-body code.hljs, .rows-slide code.hljs { background: none; font-size: inherit; }
 
 /* row-groups: simple consistent padding model.
    <container pt> <row-group pb> <item pb>

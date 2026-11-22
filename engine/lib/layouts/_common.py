@@ -21,8 +21,8 @@ def markers(text):
     # [word|color] — unified color syntax
     t = re.sub(r'\[([^\]]+)\|(\w+)\]', r'<span class="\2">\1</span>', t)
 
-    # `code` inline
-    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    # `code` inline (hljs class stops highlight.js from rewriting the span inside)
+    t = re.sub(r'`([^`]+)`', r'<code class="hljs">\1</code>', t)
     return t
 
 

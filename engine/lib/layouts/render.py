@@ -189,7 +189,7 @@ def render_code_steps(slide, data):
         if lines and lines[0].startswith("## "):
             header = lines[0][3:].strip()
             inner_lines = lines[1:]
-        body_html = "<br>".join(esc(l) for l in inner_lines if l != "")
+        body_html = "<br>".join(markers(l) for l in inner_lines if l != "")
         if header:
             content = f'<b>{esc(header)}</b><br>{body_html}'
         else:
@@ -198,7 +198,9 @@ def render_code_steps(slide, data):
             parts.append(f'<span class="fragment cs-block">{content}</span>')
         else:
             parts.append(content)
-    inner = "\n\n".join(parts)
+    # Single \n between chunks: with white-space:pre-wrap a blank line would
+    # double the gap (original deck uses single newlines + margin).
+    inner = "\n".join(parts)
     lang = c.get("language", "text")
     body = f'      <div class="slide-body code-body">\n        <pre><code class="language-{lang}">{inner}</code></pre>\n      </div>\n'
     t = slide.get("title", "")
