@@ -1056,17 +1056,10 @@
     },
     {
       "id": 43,
-      "layout": "row-groups",
+      "layout": "title-rows",
       "content": {
-        "groups": [
-          {
-            "lines": [
-              {
-                "style": "bigtitle",
-                "text": "Git Everywhere"
-              }
-            ]
-          }
+        "rows": [
+          "Git Everywhere"
         ]
       },
       "notes": [
