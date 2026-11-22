@@ -337,22 +337,19 @@
             "content": {
               "type": "image",
               "image": "ai-arch-inference-server-bg"
-            },
-            "weight": 1
+            }
           },
           {
             "content": {
               "type": "image",
               "image": "ai-arch-harness-runtime-bg"
-            },
-            "weight": 1
+            }
           },
           {
             "content": {
               "type": "image",
               "image": "ai-arch-business-data-bg"
-            },
-            "weight": 1
+            }
           }
         ],
         "reveal": "step"
@@ -521,22 +518,20 @@
             "content": {
               "type": "image",
               "image": "inference-performance-tokens-ttft-bg"
-            },
-            "weight": 4
+            }
           },
           {
             "content": {
               "type": "list",
               "items": [
                 "[Tokens/sec|orange]",
-                "GPT 5.6: ==~70==",
-                "Qwen 27B: ==~200==",
+                "GPT 5.6: [~70|gold]",
+                "Qwen 27B: [~200|gold]",
                 "[Time to First Token|orange]",
-                "GPT 5.6: ==~8s==",
-                "Qwen 27B: ==~150ms=="
+                "GPT 5.6: [~8s|gold]",
+                "Qwen 27B: [~150ms|gold]"
               ]
-            },
-            "weight": 1.5
+            }
           }
         ],
         "reveal": "all"
@@ -599,10 +594,10 @@
             "content": {
               "type": "list",
               "items": [
-                "==~200== tok/s",
-                "==240k== context",
-                "==2== max concurrency",
-                "==~150ms== time to first token"
+                "[~200|gold] tok/s",
+                "[240k|gold] context",
+                "[2|gold] max concurrency",
+                "[~150ms|gold] time to first token"
               ]
             }
           }
@@ -651,7 +646,7 @@
               "type": "image",
               "image": "mac-m5",
               "items": [
-                "==512GB== unified memory",
+                "[512GB|gold] unified memory",
                 "Slower, larger models"
               ],
               "subtext": "Mac M5"
@@ -662,7 +657,7 @@
               "type": "image",
               "image": "rtx-5090",
               "items": [
-                "==32GB== VRAM",
+                "[32GB|gold] VRAM",
                 "Dense + fast"
               ],
               "subtext": "RTX 5090"
@@ -673,7 +668,7 @@
               "type": "image",
               "image": "rtx-6000-pro",
               "items": [
-                "==96GB== VRAM",
+                "[96GB|gold] VRAM",
                 "Very large context + 15% speed"
               ],
               "subtext": "RTX 6000 Pro"
@@ -868,8 +863,7 @@
                 "3. [@skill:|dim]`[system-builder|gold]`"
               ]
             },
-            "title": "Meta-skills",
-            "weight": 1
+            "title": "Meta-skills"
           },
           {
             "content": {
@@ -877,8 +871,7 @@
               "text": "name: trader\ndescription: Researches markets, evaluates setups, and proposes risk-aware trades.\nmodel: ninfer/qwen3.8-27b\nthinking: false\nmode: final_message\nsystem: |\n  You are a careful trading research agent.\n  Separate verified facts from assumptions.\n  Define entry, invalidation, targets, position sizing.\ntools:\n  - read_file\n  - bash\nskills:\n  - browser-use\nmemory:\n  namespace: agent\n  instructions: |\n    Remember risk limits, time horizon, watchlist,\n    open positions, entry thesis, mistakes, lessons learned.\nlimits:\n  steps: 60\n  time: 30m",
               "language": "yaml"
             },
-            "title": "Example agent",
-            "weight": 1.4
+            "title": "Example agent"
           }
         ],
         "reveal": "step"
@@ -1077,7 +1070,7 @@
             "lines": [
               {
                 "style": "title",
-                "text": "Your harness, ==woven into the OS=="
+                "text": "Your harness, [woven into the OS|gold]"
               }
             ]
           }
@@ -1281,7 +1274,7 @@
             "lines": [
               {
                 "style": "text",
-                "text": "==Fun!=="
+                "text": "[Fun!|gold]"
               }
             ]
           }

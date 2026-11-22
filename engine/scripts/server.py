@@ -114,4 +114,4 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"serving {os.path.abspath(DIR)} on port {PORT}", flush=True)
-    http.server.ThreadingHTTPServer(("localhost", PORT), Handler).serve_forever()
+    http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
