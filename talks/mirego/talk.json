@@ -671,11 +671,11 @@
       "layout": "code-steps",
       "content": {
         "chunks": [
-          "## You are a login filler page expert\n• [Open `https|gold]:[//foo.bar|gold]` and wait for full page load.\n• [Navigate to `https|gold]:[//foo.bar/login|gold]` and wait for the form to render.\n• Focus the username field, clear it, type `jf`, verify value equals `jf`.\n• Focus the password field, clear it, type `*****`, verify length is 5.\n• Click the submit button (`button[type=\"submit\"]`).\n• Wait up to 10s for URL to change away from `[/login|gold]` or a success element to appear.\n• Verify no error message is visible; report final URL and outcome.",
-          "## You are a foo.bar expert\n• Run `[~/login.go|gold]` to open a session on foo.bar.\n• Report success or the error output."
+          "## You are a login filler page expert\n• Open [https://foo.bar|gold] and wait for full page load.\n• Navigate to [https://foo.bar/login|gold] and wait for the form to render.\n• Focus the username field, clear it, type jf, verify value equals jf.\n• Focus the password field, clear it, type ***** , verify length is 5.\n• Click the submit button (button[type=\"submit\"]).\n• Wait up to 10s for URL to change away from /login or a success element to appear.\n• Verify no error message is visible; report final URL and outcome.",
+          "## You are a foo.bar expert\n• Run [~/login.go|gold] to open a session on foo.bar.\n• Report success or the error output."
         ],
         "reveal": "step",
-        "language": "markdown"
+        "language": "text"
       },
       "title": "Sometimes Less Is More",
       "notes": [

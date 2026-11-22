@@ -285,9 +285,10 @@ section .overlay { position: absolute; inset: 0; background: linear-gradient(180
 .code-body .fragment { display: block; }
 .code-body .cs-block + .cs-block { margin-top: 0.3em; }
 .code-body b { color: var(--gold); font-weight: 600; }
-/* Code panel: plain block flow (no flex collapse), like the original deck */
+/* Code panel: plain block flow (no flex collapse), like the original deck.
+   Scoped to the DIRECT child <code> — inner inline `code` spans must stay inline. */
 .code-body pre { display: block; }
-.code-body pre code { display: block; height: 100%; max-height: none !important; }
+.code-body pre > code { display: block; height: 100%; max-height: none !important; }
 /* Marker color spans must survive inside code/rows panels (beat hljs token colors) */
 .code-body .dim, .rows-slide .dim { color: var(--dim) !important; }
 .code-body .gold, .rows-slide .gold { color: var(--gold) !important; }
