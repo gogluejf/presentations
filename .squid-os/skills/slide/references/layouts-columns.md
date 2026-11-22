@@ -33,7 +33,7 @@
                      "title": "RTX 5090",
                      "subtext": "32GB VRAM · Dense + fast" } }
     ],
-    "width": "66%",            // optional container width
+    "width": "66%",            // optional container width (default 66%)
     "reveal": "all | step" } }
 ```
 
@@ -44,7 +44,7 @@ slide.py --talk TALK add --layout columns \
   --col "type=image;image=rtx-5090;title=RTX 5090;subtext=32GB VRAM" \
   [--weight 1 2] [--width "66%"] [--reveal all|step]
 ```
-Column spec syntax: `key=value` pairs separated by `;`; items separated by `|`. Values may contain commas and extra `=`.
+Column spec syntax: `key=value` pairs separated by `;`; items separated by `|`. Values may contain commas and extra `=`. Code columns accept an optional `language=` key (e.g. `language=yaml`) — include it or the panel renders as plain text with no syntax highlighting.
 
 ## Mirego example (s4)
 ```jsonc

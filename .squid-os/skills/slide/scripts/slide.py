@@ -93,6 +93,8 @@ def _parse_col(spec):
             content["items"] = parts.pop("items").split("|")
     elif ctype in ("code", "paragraph"):
         content["text"] = parts.pop("text")
+        if ctype == "code" and "language" in parts:
+            content["language"] = parts.pop("language")
     else:
         raise ValueError(f"Unknown column type: {ctype!r}")
     if parts:
@@ -336,7 +338,7 @@ def _add_layout_args(parser):
                         help='Column spec (repeatable; align=left|center applies to all zones): "type=list;title=X;items=a|b|c"')
     parser.add_argument("--weight", action="append", type=float,
                         help="Per-column relative weight, same order as --col (e.g. 4 then 1.5)")
-    parser.add_argument("--width", default=None, help="Columns container width: auto or N%% (default 100%%)")
+    parser.add_argument("--width", default=None, help="Columns container width: auto or N%% (default 66%%)")
     parser.add_argument("--row", action="append", help="Title row (repeatable)")
     parser.add_argument("--chunk", action="append", help="Code chunk (repeatable)")
     # row-groups: one --line flag = one visible text row; repeat for more lines

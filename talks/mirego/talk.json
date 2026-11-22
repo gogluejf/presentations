@@ -601,9 +601,9 @@
               "items": [
                 "[512GB|gold] unified memory",
                 "Slower, larger models"
-              ],
-              "subtext": "Mac M5"
-            }
+              ]
+            },
+            "title": "Mac M5"
           },
           {
             "content": {
@@ -612,9 +612,9 @@
               "items": [
                 "[32GB|gold] VRAM",
                 "Dense + fast"
-              ],
-              "subtext": "RTX 5090"
-            }
+              ]
+            },
+            "title": "RTX 5090"
           },
           {
             "content": {
@@ -623,9 +623,9 @@
               "items": [
                 "[96GB|gold] VRAM",
                 "Very large context + 15% speed"
-              ],
-              "subtext": "RTX 6000 Pro"
-            }
+              ]
+            },
+            "title": "RTX 6000 Pro"
           }
         ]
       },
@@ -785,7 +785,8 @@
                 "3. [@skill:|dim]`[system-builder|gold]`"
               ]
             },
-            "title": "Meta-skills"
+            "title": "Meta-skills",
+            "weight": 1
           },
           {
             "content": {
@@ -793,7 +794,8 @@
               "text": "name: trader\ndescription: Researches markets, evaluates setups, and proposes risk-aware trades.\nmodel: ninfer/qwen3.8-27b\nthinking: false\nmode: final_message\nsystem: |\n  You are a careful trading research agent.\n  Separate verified facts from assumptions.\n  Define entry, invalidation, targets, position sizing.\ntools:\n  - read_file\n  - bash\nskills:\n  - browser-use\nmemory:\n  namespace: agent\n  instructions: |\n    Remember risk limits, time horizon, watchlist,\n    open positions, entry thesis, mistakes, lessons learned.\nlimits:\n  steps: 60\n  time: 30m",
               "language": "yaml"
             },
-            "title": "Example agent"
+            "title": "Example agent",
+            "weight": 2
           }
         ],
         "reveal": "step"
