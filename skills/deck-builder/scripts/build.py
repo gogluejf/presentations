@@ -44,7 +44,7 @@ def cmd_build(args):
         full = header + "\n".join(slides_html) + footer
         (deck_dir / "index.html").write_text(full)
         # Copy assets + generate CSS
-        _copy_assets(talk_dir, deck_dir)
+        _copy_assets(talk_dir, deck_dir, data)
         _write_css(talk_dir, deck_dir, data)
         print(f"Built deck → {deck_dir / 'index.html'} ({len(data['slides'])} slides)")
 
@@ -138,14 +138,27 @@ def _get_footer():
 '''
 
 
-def _copy_assets(talk_dir, deck_dir):
-    """Copy assigned assets into deck/images/."""
+def _copy_assets(talk_dir, deck_dir, data=None):
+    """Copy assets into deck/images/ based on registry or folder contents."""
     images_dir = deck_dir / "images"
     images_dir.mkdir(exist_ok=True)
+    import shutil
+    
+    # If we have a registry, copy only registered assets
+    if data and "assets" in data:
+        for asset_id, asset in data["assets"].items():
+            src = talk_dir / asset["file"]
+            if src.exists():
+                dest = images_dir / Path(asset["file"]).name
+                shutil.copy2(src, dest)
+            else:
+                print(f"  warning: asset '{asset_id}' not found at {src}")
+        return
+    
+    # Fallback: copy everything from assets folder
     assets_dir = talk_dir / "assets"
     if not assets_dir.exists():
         return
-    import shutil
     for f in assets_dir.rglob("*"):
         if f.is_file():
             dest = images_dir / f.name

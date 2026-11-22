@@ -19,8 +19,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _common import esc, markers, footer, notes_block
 
 
-def _img(path):
-    return re.sub(r"^images/", "", path or "")
+def _img(path, data=None):
+    """Resolve asset reference: short ID → file path, or pass through if already a path."""
+    if not path:
+        return ""
+    # If it looks like a path (contains /), strip images/ prefix
+    if "/" in path:
+        return re.sub(r"^images/", "", path)
+    # Otherwise it's an asset ID — look up in registry
+    if data and "assets" in data:
+        asset = data["assets"].get(path)
+        if asset:
+            return re.sub(r"^images/", "", asset["file"])
+    # Fallback: assume it's a filename in images/
+    return path
 
 
 # ---------------------------------------------------------------- title
@@ -41,9 +53,9 @@ def render_bio(slide, data):
     if img or qr:
         parts = []
         if img:
-            parts.append(f'          <img class="avatar" src="images/{_img(img)}" alt="">')
+            parts.append(f'          <img class="avatar" src="images/{_img(img, data)}" alt="">')
         if qr:
-            parts.append(f'          <div class="qr-box"><img src="images/{_img(qr)}" alt=""><span class="s2-name">{esc(c.get("name",""))}</span></div>')
+            parts.append(f'          <div class="qr-box"><img src="images/{_img(qr, data)}" alt=""><span class="s2-name">{esc(c.get("name",""))}</span></div>')
         media = (f'        <div class="col media-col">\n'
                  f'          <div class="s2-media">\n' + "\n".join(parts) + "\n          </div>\n        </div>\n")
     body = (f'      <div class="cols bio-cols">\n'
@@ -59,7 +71,7 @@ def render_bio(slide, data):
 def render_single_image(slide, data):
     c = slide["content"]
     reveal = ' fragment' if c.get("reveal") == "step" else ""
-    body = f'      <div class="slide-body">\n        <img class="content{reveal}" src="images/{_img(c["image"])}" alt="">\n      </div>\n'
+    body = f'      <div class="slide-body">\n        <img class="content{reveal}" src="images/{_img(c["image"], data)}" alt="">\n      </div>\n'
     t = slide.get("title", "")
     head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
     return (f'    <section id="s{slide["id"]}">\n{head}{body}'
@@ -93,13 +105,14 @@ def render_columns(slide, data):
         # ---- content zone
         if ctype == "code":
             # verbatim code panel (e.g. s36 agent YAML)
-            text = esc(ct["text"]).replace("\n", "<br>")
-            block = f'          <pre class="col-code"><code>{text}</code></pre>'
+            lang = ct.get("language", "text")
+            text = esc(ct["text"])
+            block = f'          <pre class="col-code"><code class="language-{lang}">{text}</code></pre>'
         elif ctype == "paragraph":
             # flowing paragraph, no bullets (e.g. s27 description)
             block = f'          <p class="col-para">{markers(ct["text"])}</p>'
         elif ctype == "image":
-            img = _img(ct["image"])
+            img = _img(ct["image"], data)
             parts = [f'          <img src="images/{img}" alt="">']
             if ct.get("items"):
                 lis = "\n".join(f'            <li>{markers(i)}</li>' for i in ct["items"])
@@ -145,7 +158,7 @@ def render_full_screen(slide, data):
     c = slide["content"]
     t = slide.get("title", "")
     head = f'      <h2 class="fs-title">{markers(t)}</h2>\n' if t else ""
-    body = (f'      <img class="full" src="images/{_img(c["image"])}" alt="">\n'
+    body = (f'      <img class="full" src="images/{_img(c["image"], data)}" alt="">\n'
             f'      <div class="overlay"></div>\n')
     return (f'    <section id="s{slide["id"]}">\n{body}{head}'
             f'{footer(slide, data)}\n{notes_block(slide)}    </section>')
@@ -180,7 +193,8 @@ def render_code_steps(slide, data):
         else:
             parts.append(content)
     inner = "\n\n".join(parts)
-    body = f'      <div class="slide-body code-body">\n        <pre><code>{inner}</code></pre>\n      </div>\n'
+    lang = c.get("language", "text")
+    body = f'      <div class="slide-body code-body">\n        <pre><code class="language-{lang}">{inner}</code></pre>\n      </div>\n'
     t = slide.get("title", "")
     head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
     return (f'    <section class="code-slide" id="s{slide["id"]}">\n{head}{body}'

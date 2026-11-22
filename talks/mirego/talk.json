@@ -5,7 +5,7 @@
    "id": 1,
    "layout": "custom",
    "content": {
-    "logo": "images/squid-logo.png",
+    "logo": "squid-logo",
     "headline": "Going down the Local AI Rabbit Hole"
    },
    "title": "Going down the Local AI Rabbit Hole",
@@ -21,9 +21,6 @@
       "use the mouse and write \"Hello\" \"Gen AI\" \"MTL\" on 3 lines with the squid logo after"
      ]
     }
-   ],
-   "assets": [
-    "images/squid-logo.png"
    ],
    "bg": "C",
    "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline. Everything else is spoken (see notes).",
@@ -56,17 +53,13 @@
      "OSS Enthusiast",
      "UX OCD"
     ],
-    "image": "images/jf-avatar-crop.png",
-    "qr": "images/qr-linkedin.png"
+    "image": "jf-avatar-crop",
+    "qr": "qr-linkedin"
    },
    "title": "My Background",
    "notes": [
     "Tech Advisor, Former CTO, Builder, Entrepreneur, OSS Enthusiast",
     "QR \u2192 LinkedIn if you want to connect after"
-   ],
-   "assets": [
-    "images/jf-avatar-crop.png",
-    "images/qr-linkedin.png"
    ],
    "style_overrides": {
     ".cols": {
@@ -143,7 +136,7 @@
    "id": 5,
    "layout": "single-image",
    "content": {
-    "image": "images/token-maximalist-cycle-bg.png"
+    "image": "token-maximalist-cycle-bg"
    },
    "title": "Token Inflation",
    "notes": [
@@ -151,72 +144,57 @@
     "Models keep growing, Labs buy more hardware",
     "The cycle: bigger model \u2192 more tokens \u2192 more cost \u2192 need bigger GPU",
     "This chart shows the spiral"
-   ],
-   "assets": [
-    "images/token-maximalist-cycle-bg.png"
    ]
   },
   {
    "id": 6,
    "layout": "single-image",
    "content": {
-    "image": "images/dopamine-code-bg.png",
+    "image": "dopamine-code-bg",
     "reveal": "step"
    },
    "title": "Why We Love Coding So Much",
    "notes": [
     "Dopamine hit every time code works",
     "It's tangible feedback \u2014 instant reward loop"
-   ],
-   "assets": [
-    "images/dopamine-code-bg.png"
    ]
   },
   {
    "id": 7,
    "layout": "single-image",
    "content": {
-    "image": "images/dopamine-prompt-super-bg.png"
+    "image": "dopamine-prompt-super-bg"
    },
    "title": "Why Vibe Coding Is Addictive",
    "notes": [
     "You prompt, it builds, you feel like a wizard",
     "But... you're waiting 40 seconds per response",
     "That wait kills the flow state"
-   ],
-   "assets": [
-    "images/dopamine-prompt-super-bg.png"
    ]
   },
   {
    "id": 8,
    "layout": "single-image",
    "content": {
-    "image": "images/dopamine-prompt-ferrari-bg.png"
+    "image": "dopamine-prompt-ferrari-bg"
    },
    "title": "Once Local, There Is No Way Back",
    "notes": [
     "Ferrari vs bus analogy",
     "~200 tok/s local vs 70 tok/s cloud",
     "The dopamine loop only works if the car is fast"
-   ],
-   "assets": [
-    "images/dopamine-prompt-ferrari-bg.png"
    ]
   },
   {
    "id": 9,
    "layout": "single-image",
    "content": {
-    "image": "images/rabbit-hole-bg.png"
+    "image": "rabbit-hole-bg"
    },
    "title": "Down the AI Rabbit Hole",
    "notes": [
     "Once you go local, you can't go back",
     "Every layer becomes interesting: quantization, scheduling, VRAM"
-   ],
-   "assets": [
-    "images/rabbit-hole-bg.png"
    ],
    "bg": "B"
   },
@@ -224,37 +202,31 @@
    "id": 10,
    "layout": "full-screen",
    "content": {
-    "image": "images/workstation-setup-bg.png"
+    "image": "workstation-setup-bg"
    },
    "title": "I Bought an RTX 5090",
    "notes": [
     "$2k card, 32GB VRAM",
     "Photo of the actual setup on my desk"
-   ],
-   "assets": [
-    "images/workstation-setup-bg.png"
    ]
   },
   {
    "id": 11,
    "layout": "single-image",
    "content": {
-    "image": "images/claude-builds-rigstack-bg.png"
+    "image": "claude-builds-rigstack-bg"
    },
    "title": "I Let Claude Build My AI Server",
    "notes": [
     "I didn't write this by hand \u2014 Claude did",
     "Meta: using cloud AI to build the tool that runs local AI"
-   ],
-   "assets": [
-    "images/claude-builds-rigstack-bg.png"
    ]
   },
   {
    "id": 12,
    "layout": "single-image",
    "content": {
-    "image": "images/rigstack-components-bg.png"
+    "image": "rigstack-components-bg"
    },
    "title": "So I Built Rig-Stack",
    "notes": [
@@ -270,24 +242,18 @@
       "in the same terminal window, run this command: ./cli/rig status --ninfer"
      ]
     }
-   ],
-   "assets": [
-    "images/rigstack-components-bg.png"
    ]
   },
   {
    "id": 13,
    "layout": "single-image",
    "content": {
-    "image": "images/tui-chat-build-bg.png"
+    "image": "tui-chat-build-bg"
    },
    "title": "I Cut the Cloud, Wired My Rig In",
    "notes": [
     "Goal: observe the inference",
     "Qwen was not so good in claude."
-   ],
-   "assets": [
-    "images/tui-chat-build-bg.png"
    ]
   },
   {
@@ -342,30 +308,24 @@
    "id": 16,
    "layout": "single-image",
    "content": {
-    "image": "images/squid-operates-os-bg.png"
+    "image": "squid-operates-os-bg"
    },
    "title": "I Replaced the Harness",
    "notes": [
     "The OS fixes its own config, restarts services",
     "Closed loop: AI operates the machine it runs on"
-   ],
-   "assets": [
-    "images/squid-operates-os-bg.png"
    ]
   },
   {
    "id": 17,
    "layout": "single-image",
    "content": {
-    "image": "images/squid-maintains-rigstack-bg.png"
+    "image": "squid-maintains-rigstack-bg"
    },
    "title": "My AI Maintains My AI",
    "notes": [
     "Monitors GPU temp, restarts inference if it dies",
     "No human in the loop for routine ops"
-   ],
-   "assets": [
-    "images/squid-maintains-rigstack-bg.png"
    ]
   },
   {
@@ -376,21 +336,21 @@
      {
       "content": {
        "type": "image",
-       "image": "images/ai-arch-inference-server-bg.png"
+       "image": "ai-arch-inference-server-bg"
       },
       "weight": 1
      },
      {
       "content": {
        "type": "image",
-       "image": "images/ai-arch-harness-runtime-bg.png"
+       "image": "ai-arch-harness-runtime-bg"
       },
       "weight": 1
      },
      {
       "content": {
        "type": "image",
-       "image": "images/ai-arch-business-data-bg.png"
+       "image": "ai-arch-business-data-bg"
       },
       "weight": 1
      }
@@ -402,11 +362,6 @@
     "Where this is heading: AI as OS citizen, not app",
     "Every process visible, every action auditable",
     "Conclusion of my journey \u2014 this is the vision I'm building toward"
-   ],
-   "assets": [
-    "images/ai-arch-inference-server-bg.png",
-    "images/ai-arch-harness-runtime-bg.png",
-    "images/ai-arch-business-data-bg.png"
    ],
    "ai_notes": "Three equal-width columns, each one architecture diagram panel (inference server / harness runtime / business data), revealed one column at a time. Closing vision statement lives in the notes.",
    "bg": "B",
@@ -488,30 +443,24 @@
    "id": 21,
    "layout": "single-image",
    "content": {
-    "image": "images/vram-distribution-bg.png"
+    "image": "vram-distribution-bg"
    },
    "title": "Limited by RAM and VRAM",
    "notes": [
     "Your model must fit in memory",
     "This chart shows how VRAM splits between weights + KV cache"
-   ],
-   "assets": [
-    "images/vram-distribution-bg.png"
    ]
   },
   {
    "id": 22,
    "layout": "single-image",
    "content": {
-    "image": "images/quantization-bf16-nvfp4-bg.png"
+    "image": "quantization-bf16-nvfp4-bg"
    },
    "title": "Quantization Makes It Fit",
    "notes": [
     "BF16 \u2192 NVFP4: half the size, minimal quality loss",
     "This is how 27B fits in 32GB alongside system RAM"
-   ],
-   "assets": [
-    "images/quantization-bf16-nvfp4-bg.png"
    ]
   },
   {
@@ -555,15 +504,12 @@
    "id": 24,
    "layout": "single-image",
    "content": {
-    "image": "images/intelligence-vs-model-size-bg.png"
+    "image": "intelligence-vs-model-size-bg"
    },
    "title": "Qwen 3.8 27B vs Large Models",
    "notes": [
     "Intelligence vs model size chart",
     "The curve flattens \u2014 27B gets you 90% of the way"
-   ],
-   "assets": [
-    "images/intelligence-vs-model-size-bg.png"
    ]
   },
   {
@@ -574,7 +520,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/inference-performance-tokens-ttft-bg.png"
+       "image": "inference-performance-tokens-ttft-bg"
       },
       "weight": 4
      },
@@ -608,16 +554,13 @@
       "open chat-analytics to the skill-scope session"
      ]
     }
-   ],
-   "assets": [
-    "images/inference-performance-tokens-ttft-bg.png"
    ]
   },
   {
    "id": 26,
    "layout": "single-image",
    "content": {
-    "image": "images/qr-code-generation-time-bg.png",
+    "image": "qr-code-generation-time-bg",
     "reveal": "step"
    },
    "title": "How Long to Generate a QR Code?",
@@ -639,9 +582,6 @@
       "open a new terminal window and run this command in it: cd ~/src/rig-stack && claude --resume"
      ]
     }
-   ],
-   "assets": [
-    "images/qr-code-generation-time-bg.png"
    ]
   },
   {
@@ -679,7 +619,7 @@
    "id": 28,
    "layout": "single-image",
    "content": {
-    "image": "images/waiting-vs-execution-time-bg.png",
+    "image": "waiting-vs-execution-time-bg",
     "reveal": "step"
    },
    "title": "\ud83d\udca4 Where Hours Go",
@@ -687,24 +627,18 @@
     "Chart: ChatGPT 5.6 = 1h 20m total (52% waiting!) vs Qwen 27B = 16m 34s (9% waiting)",
     "The killer stat: 42 minutes in queue vs 1.5 minutes",
     "For repetitive workloads, local eliminates the tax entirely"
-   ],
-   "assets": [
-    "images/waiting-vs-execution-time-bg.png"
    ]
   },
   {
    "id": 29,
    "layout": "single-image",
    "content": {
-    "image": "images/rtx-5090-price-trajectory.png"
+    "image": "rtx-5090-price-trajectory"
    },
    "title": "RTX 5090 Price Trajectory",
    "notes": [
     "Price is inflating",
     "Sharp bust with the release of Qwen in August"
-   ],
-   "assets": [
-    "images/rtx-5090-price-trajectory.png"
    ]
   },
   {
@@ -715,7 +649,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/mac-m5.png",
+       "image": "mac-m5",
        "items": [
         "==512GB== unified memory",
         "Slower, larger models"
@@ -726,7 +660,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/rtx-5090.png",
+       "image": "rtx-5090",
        "items": [
         "==32GB== VRAM",
         "Dense + fast"
@@ -737,7 +671,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/rtx-6000-pro.png",
+       "image": "rtx-6000-pro",
        "items": [
         "==96GB== VRAM",
         "Very large context + 15% speed"
@@ -752,11 +686,6 @@
     "Mac M5: slower but larger unified memory",
     "RTX 5090: dense + fast (my pick)",
     "RTX 6000: very large context + 15% more speed"
-   ],
-   "assets": [
-    "images/mac-m5.png",
-    "images/rtx-5090.png",
-    "images/rtx-6000-pro.png"
    ]
   },
   {
@@ -797,15 +726,12 @@
    "id": 33,
    "layout": "single-image",
    "content": {
-    "image": "images/initial-token-count-bg.png"
+    "image": "initial-token-count-bg"
    },
    "title": "Keeping the System Prompt Basic",
    "notes": [
     "Initial token count matters \u2014 every token is latency",
     "Lean prompt = faster first response"
-   ],
-   "assets": [
-    "images/initial-token-count-bg.png"
    ]
   },
   {
@@ -978,22 +904,19 @@
    "id": 37,
    "layout": "single-image",
    "content": {
-    "image": "images/system-builder-flow.png"
+    "image": "system-builder-flow"
    },
    "title": "System-Builder",
    "notes": [
     "Flow diagram: spec \u2192 scaffold \u2192 test \u2192 ship",
     "The meta-skill that builds other systems"
-   ],
-   "assets": [
-    "images/system-builder-flow.png"
    ]
   },
   {
    "id": 38,
    "layout": "single-image",
    "content": {
-    "image": "images/tetris-blocks-bg.png"
+    "image": "tetris-blocks-bg"
    },
    "title": "Deterministic = Fast + Predictable",
    "notes": [
@@ -1021,9 +944,6 @@
       "do a tetris game army cammo"
      ]
     }
-   ],
-   "assets": [
-    "images/tetris-blocks-bg.png"
    ]
   },
   {
@@ -1034,7 +954,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/squid-coding-logo.png",
+       "image": "squid-coding-logo",
        "subtext": "Let's alter squid-os"
       },
       "align": "center"
@@ -1042,7 +962,7 @@
      {
       "content": {
        "type": "image",
-       "image": "images/super-mario-plan.png",
+       "image": "super-mario-plan",
        "subtext": "But complex apps require more planning?"
       },
       "align": "center"
@@ -1070,10 +990,6 @@
       "plan the mario bros 1 game in my html game project, we must do the 1-1 level of mario, @skill:plan-generator do assumption if needed"
      ]
     }
-   ],
-   "assets": [
-    "images/squid-coding-logo.png",
-    "images/super-mario-plan.png"
    ]
   },
   {
@@ -1280,7 +1196,7 @@
    "id": 44,
    "layout": "single-image",
    "content": {
-    "image": "images/context-distribution-bg.png"
+    "image": "context-distribution-bg"
    },
    "title": "Observability Is Mandatory",
    "notes": [
@@ -1294,16 +1210,13 @@
       "open chat analytics to the fix-tokens session"
      ]
     }
-   ],
-   "assets": [
-    "images/context-distribution-bg.png"
    ]
   },
   {
    "id": 45,
    "layout": "single-image",
    "content": {
-    "image": "images/file-compaction-bg.png"
+    "image": "file-compaction-bg"
    },
    "title": "File Compaction",
    "notes": [
@@ -1317,9 +1230,6 @@
       "open chat analytics to the skill-scope session"
      ]
     }
-   ],
-   "assets": [
-    "images/file-compaction-bg.png"
    ]
   },
   {
@@ -1417,12 +1327,153 @@
     "QR codes: Squid-OS repo, Rig-Stack repo, LinkedIn",
     "\"Go build your own rabbit hole\""
    ],
-   "assets": [
-    "images/qr-squid-os.png",
-    "images/qr-rig-stack.png",
-    "images/qr-linkedin.png"
-   ],
    "ai_notes": "Closing slide: three QR codes side by side with labels \u2014 Squid-OS (repo), Rig-Stack (repo), Connect with me (LinkedIn). Tagline: 'Go build your own rabbit hole.'"
   }
- ]
+ ],
+ "assets": {
+  "squid-logo": {
+   "file": "images/squid-logo.png",
+   "prompt": ""
+  },
+  "jf-avatar-crop": {
+   "file": "images/jf-avatar-crop.png",
+   "prompt": ""
+  },
+  "qr-linkedin": {
+   "file": "images/qr-linkedin.png",
+   "prompt": ""
+  },
+  "token-maximalist-cycle-bg": {
+   "file": "images/token-maximalist-cycle-bg.png",
+   "prompt": ""
+  },
+  "dopamine-code-bg": {
+   "file": "images/dopamine-code-bg.png",
+   "prompt": ""
+  },
+  "dopamine-prompt-super-bg": {
+   "file": "images/dopamine-prompt-super-bg.png",
+   "prompt": ""
+  },
+  "dopamine-prompt-ferrari-bg": {
+   "file": "images/dopamine-prompt-ferrari-bg.png",
+   "prompt": ""
+  },
+  "rabbit-hole-bg": {
+   "file": "images/rabbit-hole-bg.png",
+   "prompt": ""
+  },
+  "workstation-setup-bg": {
+   "file": "images/workstation-setup-bg.png",
+   "prompt": ""
+  },
+  "claude-builds-rigstack-bg": {
+   "file": "images/claude-builds-rigstack-bg.png",
+   "prompt": ""
+  },
+  "rigstack-components-bg": {
+   "file": "images/rigstack-components-bg.png",
+   "prompt": ""
+  },
+  "tui-chat-build-bg": {
+   "file": "images/tui-chat-build-bg.png",
+   "prompt": ""
+  },
+  "squid-operates-os-bg": {
+   "file": "images/squid-operates-os-bg.png",
+   "prompt": ""
+  },
+  "squid-maintains-rigstack-bg": {
+   "file": "images/squid-maintains-rigstack-bg.png",
+   "prompt": ""
+  },
+  "ai-arch-inference-server-bg": {
+   "file": "images/ai-arch-inference-server-bg.png",
+   "prompt": ""
+  },
+  "ai-arch-harness-runtime-bg": {
+   "file": "images/ai-arch-harness-runtime-bg.png",
+   "prompt": ""
+  },
+  "ai-arch-business-data-bg": {
+   "file": "images/ai-arch-business-data-bg.png",
+   "prompt": ""
+  },
+  "vram-distribution-bg": {
+   "file": "images/vram-distribution-bg.png",
+   "prompt": ""
+  },
+  "quantization-bf16-nvfp4-bg": {
+   "file": "images/quantization-bf16-nvfp4-bg.png",
+   "prompt": ""
+  },
+  "intelligence-vs-model-size-bg": {
+   "file": "images/intelligence-vs-model-size-bg.png",
+   "prompt": ""
+  },
+  "inference-performance-tokens-ttft-bg": {
+   "file": "images/inference-performance-tokens-ttft-bg.png",
+   "prompt": ""
+  },
+  "qr-code-generation-time-bg": {
+   "file": "images/qr-code-generation-time-bg.png",
+   "prompt": ""
+  },
+  "waiting-vs-execution-time-bg": {
+   "file": "images/waiting-vs-execution-time-bg.png",
+   "prompt": ""
+  },
+  "rtx-5090-price-trajectory": {
+   "file": "images/rtx-5090-price-trajectory.png",
+   "prompt": ""
+  },
+  "mac-m5": {
+   "file": "images/mac-m5.png",
+   "prompt": ""
+  },
+  "rtx-5090": {
+   "file": "images/rtx-5090.png",
+   "prompt": ""
+  },
+  "rtx-6000-pro": {
+   "file": "images/rtx-6000-pro.png",
+   "prompt": ""
+  },
+  "initial-token-count-bg": {
+   "file": "images/initial-token-count-bg.png",
+   "prompt": ""
+  },
+  "system-builder-flow": {
+   "file": "images/system-builder-flow.png",
+   "prompt": ""
+  },
+  "tetris-blocks-bg": {
+   "file": "images/tetris-blocks-bg.png",
+   "prompt": ""
+  },
+  "squid-coding-logo": {
+   "file": "images/squid-coding-logo.png",
+   "prompt": ""
+  },
+  "super-mario-plan": {
+   "file": "images/super-mario-plan.png",
+   "prompt": ""
+  },
+  "context-distribution-bg": {
+   "file": "images/context-distribution-bg.png",
+   "prompt": ""
+  },
+  "file-compaction-bg": {
+   "file": "images/file-compaction-bg.png",
+   "prompt": ""
+  },
+  "qr-squid-os": {
+   "file": "images/qr-squid-os.png",
+   "prompt": ""
+  },
+  "qr-rig-stack": {
+   "file": "images/qr-rig-stack.png",
+   "prompt": ""
+  }
+ }
 }

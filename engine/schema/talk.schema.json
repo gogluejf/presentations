@@ -61,6 +61,28 @@
    "items": {
     "$ref": "#/definitions/slide"
    }
+  },
+  "assets": {
+   "type": "object",
+   "description": "Asset registry: ID \u2192 {file, prompt}. Single source of truth for all images.",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path relative to talk dir (e.g. images/squid-logo.png)"
+     },
+     "prompt": {
+      "type": "string",
+      "description": "Generation prompt (empty until generated)"
+     }
+    },
+    "additionalProperties": false
+   }
   }
  },
  "definitions": {
@@ -84,6 +106,7 @@
      "enum": [
       "title",
       "bio",
+      "cover",
       "single-image",
       "columns",
       "title-rows",
@@ -107,12 +130,6 @@
      }
     },
     "notes": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "assets": {
      "type": "array",
      "items": {
       "type": "string"
@@ -279,6 +296,22 @@
       "properties": {
        "content": {
         "$ref": "#/definitions/content_custom"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "layout": {
+        "const": "cover"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "content": {
+        "$ref": "#/definitions/content_cover"
        }
       }
      }
@@ -630,6 +663,25 @@
    "type": "object",
    "description": "Freeform. AI notes drive generation.",
    "additionalProperties": true
+  },
+  "content_cover": {
+   "type": "object",
+   "required": [
+    "title"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "image": {
+     "type": "string"
+    },
+    "subtext": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
   }
  }
 }

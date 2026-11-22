@@ -188,6 +188,7 @@ def cmd_set_layout(args):
     if args.layout == "title" and not args.title:
         args.title = slide.get("title") or ""
     slide["content"] = _build_content(args)
+    data = _register_assets(data, slide["content"])
     if args.title:
         slide["title"] = args.title
     if args.ai_notes:
@@ -210,6 +211,30 @@ def _check_args(args):
         print(f"error: args not valid for layout '{args.layout}': {names} (allowed: {ok})",
               file=sys.stderr)
         sys.exit(2)
+
+
+def _register_assets(data, content):
+    """Auto-register asset IDs found in content into the talk-level registry."""
+    if "assets" not in data:
+        data["assets"] = {}
+    
+    def register(ref):
+        if not ref or "/" in ref:
+            return  # Already a path or empty
+        if ref not in data["assets"]:
+            data["assets"][ref] = {"file": f"images/{ref}.png", "prompt": ""}
+    
+    # Walk content dict for image references
+    if isinstance(content, dict):
+        for key in ("image", "qr", "logo"):
+            if key in content:
+                register(content[key])
+        for col in content.get("columns", []):
+            ct = col.get("content", {})
+            if ct.get("type") == "image" and "image" in ct:
+                register(ct["image"])
+    
+    return data
 
 
 def _build_content(args):
