@@ -27,6 +27,7 @@ notes:
 type: claim
 visual:
 * <what to show and why>
+demo: live timing — cloud vs local   ← optional; rough idea only, demos skill shapes it
 notes:
 * Main idea
 * Supporting point

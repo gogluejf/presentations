@@ -18,11 +18,15 @@ Each beat in draft.md follows this shape:
 ```markdown
 ## Beat N: <keyword/title phrase>
 type: story|claim|question|personal|transition
-visual:            ← optional; one line per image candidate
+visual:            ← optional; one line per image candidate (max 3)
 * <what to show and why>
+demo:              ← optional; ONE rough line (max 2): what live proof this beat needs
+* <rough idea — e.g. "live timing, cloud vs local">
 notes:             ← 2-5 bullets, plain speech → becomes speaker notes
 * <thought>
 ```
+
+**Demo lines are INTENT, not definition.** The draft says *that* a beat needs live proof and roughly *what*. The demos skill owns everything concrete: demo names (2-5 words), verbatim prompts, execution order, testing. Never write prompt text in the draft — it would fork the single source of truth. Most beats have no demo line; `claim` beats that need live proof get at most 1 (occasionally 2).
 
 **Type tags** (drive downstream skills):
 
@@ -37,6 +41,8 @@ notes:             ← 2-5 bullets, plain speech → becomes speaker notes
 Keep the tag set small. If a beat doesn't fit these five, it's `story` or `claim` with different notes — don't proliferate tags for things that don't change what slide/assets skills do.
 
 **Visual lines:** each line = one future image. One line per asset, max 3 per beat. The line IS the seed prompt — the assets skill turns it into a registry entry. Absent → no images, maybe no slide at all.
+
+**Demo lines:** optional, max 1-2 per beat. A rough phrase of what live proof the beat needs ("live timing, cloud vs local"). No prompt text ever — prompts are born and owned by the demos skill (verbatim rule). At lock time the AI hands demo lines to @skill:demos, which shapes them into proper demos (name + verbatim prompts) with the user.
 
 **Notes:** 2-5 bullets max. Each bullet is a THOUGHT, not a sentence they'll read aloud. "Why local AI" is good. "Local AI is great because it's private, fast, and cheap" is a note, not a bullet.
 
@@ -92,6 +98,7 @@ Locking is a **conversation**, not a deterministic script. The AI does the conve
    - `slide.py add --layout ... --title ...` (+ layout content args)
    - `notes.py add --slide N --note ...` per bullet
    - `assets.py set-prompt --id sN-img1 --prompt ...` per visual line
+   - `demos.py add-demo --slide N --name ...` for demo lines — then shape the verbatim prompts TOGETHER with the user (the draft's demo line is only the rough intent; prompt text is born here, never in the draft)
 5. AI confirms what was created + what to refine next
 
 **Rules for the proposal:**
@@ -120,6 +127,7 @@ There is no `lock` subcommand — this section IS the procedure. The AI has all 
 - 2-5 notes bullets per beat max — bullets are thoughts, not sentences
 - Max 3 visual lines per beat — more means split the beat
 - Type tags: story / claim / question / personal / transition — no others
+- Demo lines: max 1-2 per beat, rough intent ONLY — prompt text never appears in the draft (demos skill owns verbatim prompts)
 - Challenge weak beats actively — don't let filler beats through
 - Suggest demo placements where claims need proof
 - Draft.md is a working document, NOT the source of truth — talk.json is. Before lock: draft is live scratch space. After lock: talk.json wins; draft beats become history
@@ -183,7 +191,7 @@ There is no `lock` subcommand — this section IS the procedure. The AI has all 
 ### Scripts
 | File | Description |
 |---|---|
-| `draft.py` | Draft CLI: init from template, show. (Locking is AI-driven — see §3, no script.) |
+| `draft.py` | Draft CLI: init from template, show, parse (JSON view of beats for the AI). Locking is AI-driven — see §3, no script. |
 
 ### Assets
 - [template_10min.md](assets/template_10min.md) — 8-beat template

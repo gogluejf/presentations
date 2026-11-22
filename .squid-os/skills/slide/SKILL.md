@@ -5,7 +5,7 @@ allowed-tools: bash read_file edit_file
 ---
 
 ## Overview
-The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 9 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then rebuild via deck-builder so the user can look at it. It coordinates with @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
+The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 9 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then invoke @skill:deck-builder to rebuild and screenshot via @skill:os-vision to verify the render. Sibling skills: @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
 
 ## Variables
 - `<skill-folder>` — directory containing this SKILL.md
@@ -80,7 +80,7 @@ Coaching rules:
    - Inspect: `show [--slide N]`
 4. Speaker notes go through @skill:notes (notes.py), not slide.py.
 5. Visuals: register image prompts via @skill:assets (assets.py set-prompt); reference by asset id in content.
-6. Verify: rebuild the deck (`python3 .squid-os/skills/deck-builder/scripts/build.py --talk talks/<name> build`) and tell the user which slide to look at (http://localhost:<port>#/sN). A slide that wasn't looked at isn't done.
+6. Verify: invoke @skill:deck-builder to rebuild the deck (it runs `build.py --talk talks/<name> build`), then screenshot the slide via @skill:os-vision and LOOK at it yourself before reporting done. A slide that wasn't looked at isn't done.
 
 ### 7. Naming skills, agents & tools on slides
 
@@ -131,7 +131,7 @@ Before proposing, run the beat through these:
 - Reveal only inside layout content; only for layouts with repeating elements
 - custom layout requires ai_notes — no vague vibes, concrete generation instructions
 - Every slide gets speaker notes (via @skill:notes)
-- Always rebuild via deck-builder after changes and point the user at the slide to verify
+- Always invoke @skill:deck-builder to rebuild after changes, then screenshot via @skill:os-vision and verify the rendered slide yourself before reporting done
 - Layout choice comes from meaning, never from element count
 - Follow the design doc (docs/design.md §3.1) when this skill and it disagree
 

@@ -39,6 +39,7 @@ notes:
 type: claim
 visual:
 * <what to show and why>
+demo: <rough idea — what live proof, one line; demos skill shapes it>   ← optional
 notes:
 * Main idea
 * Supporting point
