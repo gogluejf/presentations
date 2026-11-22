@@ -197,31 +197,10 @@ def _copy_assets(talk_dir, deck_dir, data=None):
             shutil.copy2(f, dest)
 
 
-def _emit_style_overrides(data):
-    """Emit per-slide CSS overrides from talk.json data (generic engine).
-
-    Each slide may carry `style_overrides`: {selector_suffix: {prop: value}}.
-    The selector is scoped to the slide: `#s{id} {suffix}`. This keeps build.py
-    fully generic — per-talk tuning lives in data, not hardcoded here.
-    """
-    lines = []
-    for s in data["slides"]:
-        ov = s.get("style_overrides")
-        if not ov:
-            continue
-        sid = f"#s{s['id']}"
-        for suffix, props in ov.items():
-            sel = f"{sid} {suffix}" if suffix else sid
-            decls = "; ".join(f"{k}: {v}" for k, v in props.items())
-            lines.append(f"{sel} {{ {decls} }}")
-    if not lines:
-        return ""
-    return "\n/* ---------- per-slide overrides (from talk.json style_overrides) ---------- */\n" + "\n".join(lines) + "\n"
-
 
 def _write_css(talk_dir, deck_dir, data=None):
     """Generate deck/css/style.css: template base + generated layout rules
-    + per-slide overrides from talk.json."""
+   """
     css_tpl = (ENGINE_DIR / "template-deck" / "css" / "style.css.tpl").read_text()
     # keep everything up to the per-slide tweaks section
     cut = css_tpl.find("/* ---------- per-slide tweaks ----------")
@@ -269,7 +248,7 @@ section .slide-body img.content { max-height: 100%; max-width: 100%; object-fit:
 .cols .col-code code { background: none; font-size: inherit; font-family: ui-monospace, monospace; color: var(--title); }
 
 /* bio: list left, media right */
-.bio-cols { align-items: center; }
+.bio-cols { align-items: center; justify-content: space-between; gap: 0; }
 .bio-cols .list-col ul { text-align: left; }
 .bio-cols .list-col ul { font-size: 32px; }
 .bio-cols .media-col { align-items: center; }
@@ -318,7 +297,11 @@ section .overlay { position: absolute; inset: 0; background: linear-gradient(180
 .reveal .row-line { margin: 0 auto; padding-bottom: 16px; max-width: 100%; width: max-content; font-size: 40px; line-height: normal; white-space: nowrap; text-align: center; }
 .reveal .row-line code { font-family: ui-monospace, monospace; font-size: inherit; background: none; padding: 0; color: var(--title); }
 .reveal .row-line .dim { font-family: ui-monospace, monospace; font-size: inherit; color: var(--dim); }
-.reveal .row-title { font-weight: 700; }
+.reveal .row-title { font-size: 36px; font-weight: 700; }
+.reveal .row-code { font-size: 36px; }
+.reveal .row-subtle { font-size: 32px; color: var(--dim); }
+.reveal .row-text { font-size: 40px; }
+.reveal .row-bigtitle { font-size: 48px; font-weight: 700; }
 
 /* cover: small logo centered, title below — matches original s1 exactly */
 .cover-body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
@@ -340,8 +323,7 @@ section .overlay { position: absolute; inset: 0; background: linear-gradient(180
    For static/print fallback, force-show if JS never ran. */
 '''
     (deck_dir / "css").mkdir(exist_ok=True)
-    overrides = _emit_style_overrides(data) if data else ""
-    (deck_dir / "css" / "style.css").write_text(base + generated + overrides)
+    (deck_dir / "css" / "style.css").write_text(base + generated)
 
 
 def main():

@@ -23,22 +23,7 @@
         }
       ],
       "bg": "C",
-      "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline. Everything else is spoken (see notes).",
-      "style_overrides": {
-        ".custom-body": {
-          "inset": "0",
-          "gap": "40px",
-          "padding": "0 96px"
-        },
-        ".open-logo": {
-          "max-height": "260px",
-          "max-width": "none",
-          "width": "auto"
-        },
-        ".open-headline": {
-          "font-size": "44px"
-        }
-      }
+      "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline. Everything else is spoken (see notes)."
     },
     {
       "id": 2,
@@ -60,24 +45,7 @@
       "notes": [
         "Tech Advisor, Former CTO, Builder, Entrepreneur, OSS Enthusiast",
         "QR → LinkedIn if you want to connect after"
-      ],
-      "style_overrides": {
-        ".cols": {
-          "gap": "0",
-          "justify-content": "space-between"
-        },
-        ".col": {
-          "flex": "none"
-        },
-        ".col:first-child": {
-          "align-items": "flex-start",
-          "padding-left": "154px"
-        },
-        ".col:last-child": {
-          "align-items": "center",
-          "padding-right": "154px"
-        }
-      }
+      ]
     },
     {
       "id": 3,
@@ -738,7 +706,7 @@
                 "text": "[@tool:|dim]`[open|gold]`"
               },
               {
-                "style": "text",
+                "style": "subtle",
                 "text": "[changes your entire OS experience|gold]"
               }
             ]
@@ -758,25 +726,7 @@
             "open the file ~/src/squid-os/internal/tools/os.go in VS Code at line 29 (the Execute function of the open tool)"
           ]
         }
-      ],
-      "style_overrides": {
-        ".row-code": {
-          "font-size": "36px"
-        },
-        ".row-subtle": {
-          "font-size": "32px",
-          "color": "var(--dim)"
-        },
-        ".row-text": {
-          "font-size": "32px"
-        },
-        ".row-group .row-code code.gold, .row-group .row-code .gold": {
-          "color": "var(--gold)"
-        },
-        ".row-group .row-text": {
-          "color": "var(--gold)"
-        }
-      }
+      ]
     },
     {
       "id": 35,
@@ -786,7 +736,7 @@
           {
             "lines": [
               {
-                "style": "title",
+                "style": "bigtitle",
                 "text": "Plan → Code Tasks"
               }
             ]
@@ -819,20 +769,7 @@
             "do a plan for coding a fibbonaci in javascript, do it in tmp"
           ]
         }
-      ],
-      "style_overrides": {
-        ".row-title": {
-          "font-size": "40px",
-          "font-weight": "700"
-        },
-        ".row-subtle": {
-          "font-size": "32px",
-          "color": "var(--dim)"
-        },
-        ".row-code": {
-          "font-size": "36px"
-        }
-      }
+      ]
     },
     {
       "id": 36,
@@ -978,7 +915,7 @@
           {
             "lines": [
               {
-                "style": "title",
+                "style": "code",
                 "text": "[@skill:|dim]`[os-vision|gold]` + [@tool:|dim]`[inspect_media|gold]`"
               },
               {
@@ -1031,20 +968,7 @@
             "find 9 cat pictures on the computer, inspect that they are cats, render an html gallery and open"
           ]
         }
-      ],
-      "style_overrides": {
-        ".row-title": {
-          "font-size": "36px",
-          "font-weight": "400"
-        },
-        ".row-title code": {
-          "color": "var(--gold)"
-        },
-        ".row-subtle": {
-          "font-size": "32px",
-          "color": "var(--dim)"
-        }
-      }
+      ]
     },
     {
       "id": 41,
@@ -1075,13 +999,7 @@
             "Add a right-click option in Nautilus using script called 'Manipulate Image'. When I pick it on a picture, it popup a prompt to ask me what I want to know about the image (with a sensible default like 'describe this in 2 words' so I can just hit enter or type anything else). Then it sends the image using /path/image plus my question to squid-os and opens the answer for me to read via @tool:open. Do something simple and Quick ( actually read the document mirego demo folder readme to save time )"
           ]
         }
-      ],
-      "style_overrides": {
-        ".row-title": {
-          "font-size": "38px",
-          "font-weight": "700"
-        }
-      }
+      ]
     },
     {
       "id": 42,
@@ -1129,7 +1047,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "Git Everywhere"
               }
             ]
@@ -1159,16 +1077,7 @@
             "look to git history, tell how much time I put on deck, what is my workflow over days ? in very progressive simple phrase, not bull switch stats , present as md"
           ]
         }
-      ],
-      "style_overrides": {
-        ".rows-body": {
-          "gap": "0"
-        },
-        ".row-text": {
-          "font-size": "67px",
-          "font-weight": "700"
-        }
-      }
+      ]
     },
     {
       "id": 44,
@@ -1226,7 +1135,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "Powerful"
               }
             ]
@@ -1234,7 +1143,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "Light-Speed Fast"
               }
             ]
@@ -1242,7 +1151,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "OS Superpowers"
               }
             ]
@@ -1250,7 +1159,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "Observable"
               }
             ]
@@ -1258,7 +1167,7 @@
           {
             "lines": [
               {
-                "style": "text",
+                "style": "bigtitle",
                 "text": "[Fun!|gold]"
               }
             ]
@@ -1269,17 +1178,7 @@
       "notes": [
         "\"Local AI is\" (dim) then: Powerful · Light-Speed Fast · OS Superpowers · Observable · Fun! (gold)",
         "One line at a time, no title — the list IS the slide"
-      ],
-      "style_overrides": {
-        ".row-subtle": {
-          "font-size": "32px",
-          "color": "var(--dim)"
-        },
-        ".row-text": {
-          "font-size": "48px",
-          "font-weight": "700"
-        }
-      }
+      ]
     },
     {
       "id": 47,

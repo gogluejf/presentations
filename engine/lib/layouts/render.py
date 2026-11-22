@@ -230,6 +230,8 @@ def render_row_groups(slide, data):
                 lines_html.append(f'          <p class="row-line row-code">{markers(ln["text"])}</p>')
             elif style == "subtle":
                 lines_html.append(f'          <p class="row-line row-subtle">{markers(ln["text"])}</p>')
+            elif style == "bigtitle":
+                lines_html.append(f'          <p class="row-line row-bigtitle">{markers(ln["text"])}</p>')
             else:
                 lines_html.append(f'          <p class="row-line row-text">{markers(ln["text"])}</p>')
         inner = "\n".join(lines_html)
