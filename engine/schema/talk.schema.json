@@ -130,8 +130,7 @@
       "title-rows",
       "full-screen",
       "code-steps",
-      "row-groups",
-      "custom"
+      "row-groups"
      ]
     },
     "content": {
@@ -292,22 +291,7 @@
       }
      }
     },
-    {
-     "if": {
-      "properties": {
-       "layout": {
-        "const": "custom"
-       }
-      }
-     },
-     "then": {
-      "properties": {
-       "content": {
-        "$ref": "#/definitions/content_custom"
-       }
-      }
-     }
-    },
+
     {
      "if": {
       "properties": {
@@ -668,11 +652,7 @@
    },
    "additionalProperties": false
   },
-  "content_custom": {
-   "type": "object",
-   "description": "Freeform. AI notes drive generation.",
-   "additionalProperties": true
-  },
+
   "content_cover": {
    "type": "object",
    "required": [

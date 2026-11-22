@@ -13,7 +13,7 @@ the built deck was 47 white centered titles with no body, no colors, no footer.
 - `engine/lib/layouts/render.py` — one `render_<layout>()` per layout (all 9):
   real structure (cols/weights, code-steps as stacked fragment `<pre>` blocks,
   row-groups, section-break rows with gold fragment, full-screen overlay,
-  custom freeform incl. QR row + logo/headline opening)
+  (removed layout; was freeform incl. QR row + logo/headline opening)
 - `build.py` now loads `render.py`, dispatches by layout, generates
   `deck/css/style.css` (template base minus the old per-slide #sN tweaks +
   generated layout rules), and Reveal.js init matches the original deck
@@ -141,7 +141,7 @@ now. Slides 34/35/36/40 use it.
 Automated three-way check of every slide: visible text tokens, color spans
 (gold/dim), and images — deck vs talk.json. Result: **0 slides with gaps.**
 Gaps found and fixed during this audit pass:
-- s23: gold punchline line was missing from content (custom slide had empty
+- s23: gold punchline line was missing from content (slide had empty
   content + only ai_notes) → now 3 lines, last one `==gold==`
 - s41: content had lost the gold half ("Your harness, ==woven into the OS==")
   → restored via `set-layout`
