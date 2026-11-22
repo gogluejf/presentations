@@ -3,7 +3,8 @@
 
 Usage:
   assets.py --talk TALK list [--pending]
-  assets.py --talk TALK generate --id ID [--prompt PROMPT]
+  assets.py --talk TALK set-prompt --id ID --prompt PROMPT
+  assets.py --talk TALK generate --id ID
   assets.py --talk TALK remove --id ID
 """
 
@@ -46,43 +47,50 @@ def cmd_list(args):
         print(f"\n{count} asset(s) need attention.")
 
 
-def cmd_generate(args):
+def cmd_set_prompt(args):
     data = tj.load(args.talk)
     if "assets" not in data:
         data["assets"] = {}
-    
+
     asset_id = args.id
-    
     if asset_id not in data["assets"]:
         # Auto-register
         data["assets"][asset_id] = {"file": f"assets/images/{asset_id}.png", "prompt": ""}
         print(f"Registered new asset: {asset_id}")
-    
-    asset = data["assets"][asset_id]
-    
-    if args.prompt:
-        asset["prompt"] = args.prompt
-        print(f"Updated prompt for {asset_id}")
-    
-    if not asset.get("prompt"):
-        print(f"error: asset '{asset_id}' has no prompt. Pass --prompt to generate.", file=sys.stderr)
+
+    data["assets"][asset_id]["prompt"] = args.prompt
+    tj.validate(data)
+    tj.save(args.talk, data)
+    print(f"Prompt set for '{asset_id}'")
+
+
+def cmd_generate(args):
+    data = tj.load(args.talk)
+    if "assets" not in data or args.id not in data["assets"]:
+        print(f"error: asset '{args.id}' not found. Use set-prompt first.", file=sys.stderr)
         sys.exit(1)
-    
-    # TODO: Actually generate the image using the prompt
+
+    asset = data["assets"][args.id]
+
+    if not asset.get("prompt"):
+        print(f"error: asset '{args.id}' has no prompt. Run set-prompt first.", file=sys.stderr)
+        sys.exit(1)
+
+    # TODO: Actually generate the image using the stored prompt
     # For now, just create a placeholder file
     file_path = Path(args.talk) / asset["file"]
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    
+
     if not file_path.exists():
         # Create a placeholder (in production, this would call an image gen API)
         file_path.write_bytes(b"\x89PNG\r\n\x1a\n")  # Minimal PNG header
         print(f"Generated placeholder: {asset['file']}")
     else:
         print(f"Regenerated: {asset['file']}")
-    
+
     tj.validate(data)
     tj.save(args.talk, data)
-    print(f"Done. Asset '{asset_id}' is ready.")
+    print(f"Done. Asset '{args.id}' is ready.")
 
 
 def cmd_remove(args):
@@ -113,15 +121,18 @@ def main():
     p = sub.add_parser("list", help="List all assets")
     p.add_argument("--pending", action="store_true", help="Only show assets needing attention")
     
-    p = sub.add_parser("generate", help="Generate an asset from its prompt")
+    p = sub.add_parser("set-prompt", help="Set/replace the generation prompt for an asset")
     p.add_argument("--id", required=True, help="Asset ID")
-    p.add_argument("--prompt", default=None, help="Generation prompt (required for new assets)")
+    p.add_argument("--prompt", required=True, help="The generation prompt")
+
+    p = sub.add_parser("generate", help="Generate an asset from its stored prompt")
+    p.add_argument("--id", required=True, help="Asset ID (must have a prompt set)")
     
     p = sub.add_parser("remove", help="Remove an asset from registry + disk")
     p.add_argument("--id", required=True, help="Asset ID")
     
     args = parser.parse_args()
-    {"list": cmd_list, "generate": cmd_generate, "remove": cmd_remove}[args.cmd](args)
+    {"list": cmd_list, "set-prompt": cmd_set_prompt, "generate": cmd_generate, "remove": cmd_remove}[args.cmd](args)
 
 
 if __name__ == "__main__":

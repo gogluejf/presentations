@@ -33,10 +33,14 @@ Two artifacts, two stages, two minds: writer's mind, then builder's mind.
 
 ### 2.1 Draft (writing stage) ✅ concept
 The talk as a speech, before any visual exists. Ordered **beats** with notes.
+A **working document, not the source of truth** — talk.json is authoritative
+once beats are locked. The draft is scratch space for shaping the story.
 - Purpose: find the story fast. A bad beat costs two lines to delete; as a
   slide it costs an hour.
 - Test: read the draft aloud. Where you stumble, the story is broken.
-- Format: TBD (§7) — draft.md vs draft.json.
+- Format: draft.md — per beat: keyword title, type tag
+  (story/claim/question/personal/transition), optional visual lines
+  (one per future image), 2-5 notes bullets.
 
 ### 2.2 Talk JSON (build stage) ✅ concept
 One object per slide. The machine spine consumed by the deck builder and the
@@ -80,7 +84,7 @@ Decisions locked:
 Talk folder layout:
 ```
 talks/<name>/
-├── draft.*         ← stage 1 artifact (format TBD)
+├── draft.md        ← stage 1 working document (story shaping; NOT source of truth)
 ├── talk.json       ← stage 2 spine (single source of truth)
 ├── assets/         ← images/artifacts (naming convention §5)
 └── deck/           ← generated output; nested git repo → GitHub Pages
@@ -258,7 +262,7 @@ engine/lib/
 skills/draft/
 ├── SKILL.md              ← when to invoke, procedure, rules, advisor prompts
 └── scripts/
-    └── draft.py          ← CLI: new | add-beat | move | remove | show | advise
+    └── draft.py          ← CLI: init | show (locking is AI-driven, see SKILL.md §3)
 ```
 
 Creates/grows the draft: beats + notes. Where a talk is born. Output: the
@@ -570,8 +574,7 @@ its output passes validation / renders correctly / runs without error.
 
 ## 7. Open Questions ⏳
 
-1. **Draft format:** draft.md (glanceable) vs draft.json? Boundary between
-   draft skill (beats only?) and notes skill (full speaker text?)?
+1. ~~**Draft format:** draft.md (glanceable) vs draft.json?~~ — ✅ RESOLVED: draft.md, working document (not source of truth). Per-beat: keyword + type tag + visual lines + notes bullets. Boundary: draft = story shaping pre-lock; talk.json = authoritative post-lock.
 2. **`notes` field shape:** list of lines vs single string? (Mirego notes.md
    is bulleted → leaning list.)
 3. **`bg` variant:** explicit per-slide field (`"bg": "B"`), or derived

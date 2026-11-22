@@ -6,111 +6,159 @@
 - **Core message:** One sentence that captures the talk
 - **Demo strategy:** What live demos prove what point?
 
-## Story Arc
-1. Hook (slides 1-3) — grab attention
-2. Problem (slides 4-8) — why should they care?
-3. Solution (slides 9-15) — what did you build/do?
-4. Proof (slides 16-22) — demos + results
-5. Takeaway (slides 23-25) — what should they remember?
+## Story Arc (guide — adapt to your talk)
+1. Hook — grab attention
+2. Problem — why should they care? Escalate.
+3. Solution — what did you build/do? Show the thinking.
+4. Proof — demos + results. Show don't tell.
+5. Takeaway — one directive. Do THIS tomorrow.
 
-## Slides
+**The beats below are a SUGGESTION, not a strict structure.** Merge, split, reorder, delete — whatever serves the story. The 5-arc is the shape to check against, not a checklist to fill. A 30-min talk might need 15 beats or 30; the template just gets you started.
 
-## Slide 1: Cover
+## Beats
+
+## Beat 1: Cover
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 2: Hook
+## Beat 2: Hook
+type: question
+notes:
 * Main idea
 * Supporting point
 
-## Slide 3: Context
+## Beat 3: Context
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 4: Problem Intro
+## Beat 4: Problem Intro
+type: claim
+visual:
+* <what to show and why>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 5: Problem Deepens
+## Beat 5: Problem Deepens
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 6: Problem Cost
+## Beat 6: Problem Cost
+type: claim
+visual:
+* <concrete cost: money, time, trust>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 7: Failed Alternatives
+## Beat 7: Failed Alternatives
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 8: Transition
+## Beat 8: Transition
+type: transition
+notes:
 * Main idea
 * Supporting point
 
-## Slide 9: Solution Intro
+## Beat 9: Solution Intro
+type: story
+visual:
+* <architecture diagram idea>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 10: Solution Architecture
+## Beat 10: Solution Architecture
+type: claim
+visual:
+* <system diagram>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 11: Solution Detail
+## Beat 11: Solution Detail
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 12: Solution Detail
+## Beat 12: Solution Detail
+type: claim
+visual:
+* <screenshot/code idea>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 13: Solution Detail
+## Beat 13: Solution Payoff
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 14: Solution Payoff
+## Beat 14: Demo Setup
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 15: Solution Summary
+## Beat 15: Live Demo
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 16: Demo Setup
+## Beat 16: Demo Payoff
+type: claim
+visual:
+* <before/after comparison>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 17: Live Demo
+## Beat 17: More Proof
+type: claim
+visual:
+* <benchmark chart>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 18: Demo Payoff
+## Beat 18: Results
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 19: More Proof
+## Beat 19: Impact
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 20: More Proof
+## Beat 20: Takeaway
+type: transition
+notes:
 * Main idea
 * Supporting point
 
-## Slide 21: Results
+## Beat 21: Call to Action
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 22: Impact
-* Main idea
-* Supporting point
-
-## Slide 23: Takeaway
-* Main idea
-* Supporting point
-
-## Slide 24: Call to Action
-* Main idea
-* Supporting point
-
-## Slide 25: Close
+## Beat 22: Close
+type: personal
+notes:
 * Main idea
 * Supporting point

@@ -6,51 +6,67 @@
 - **Core message:** One sentence that captures the talk
 - **Demo strategy:** What live demos prove what point?
 
-## Story Arc
-1. Hook (slide 1) — grab attention
-2. Problem (slides 2-3) — why should they care?
-3. Solution (slides 4-6) — what did you build/do?
-4. Proof (slides 7-8) — demo + results
-5. Takeaway (slides 9-10) — what should they remember?
+## Story Arc (guide — adapt to your talk)
+1. Hook — grab attention
+2. Problem — why should they care?
+3. Solution — what did you build/do?
+4. Proof — demo + results
+5. Takeaway — what should they remember?
 
-## Slides
+**The beats below are a SUGGESTION, not a strict structure.** Merge, split, reorder, delete — whatever serves the story. The 5-arc is the shape to check against, not a checklist to fill.
 
-## Slide 1: Cover
+## Beats
+
+## Beat 1: Cover
+type: story
+notes:
 * Main idea
 * Supporting point
 
-## Slide 2: Problem
+## Beat 2: Problem
+type: claim
+visual:
+* <what to show and why>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 3: Problem Deepens
+## Beat 3: Problem Deepens
+type: question
+notes:
 * Main idea
 * Supporting point
 
-## Slide 4: Solution Intro
+## Beat 4: Solution Intro
+type: story
+visual:
+* <diagram/screenshot idea>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 5: Solution Detail
+## Beat 5: Live Demo
+type: claim
+notes:
 * Main idea
 * Supporting point
 
-## Slide 6: Solution Payoff
+## Beat 6: Results
+type: claim
+visual:
+* <chart/comparison idea>
+notes:
 * Main idea
 * Supporting point
 
-## Slide 7: Live Demo
+## Beat 7: Takeaway
+type: transition
+notes:
 * Main idea
 * Supporting point
 
-## Slide 8: Results
-* Main idea
-* Supporting point
-
-## Slide 9: Takeaway
-* Main idea
-* Supporting point
-
-## Slide 10: Close
+## Beat 8: Close
+type: personal
+notes:
 * Main idea
 * Supporting point
