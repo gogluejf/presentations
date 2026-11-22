@@ -41,14 +41,6 @@ def _img(path, data=None):
     return path
 
 
-# ---------------------------------------------------------------- title
-def render_title(slide, data):
-    c = slide["content"]
-    body = f'      <div class="slide-body center-body">\n        <h2 class="big">{markers(c["title"])}</h2>\n      </div>\n'
-    return (f'    <section id="s{slide["id"]}">\n{body}'
-            f'{footer(slide, data)}\n{notes_block(slide)}    </section>')
-
-
 # ---------------------------------------------------------------- bio
 def render_bio(slide, data):
     c = slide["content"]

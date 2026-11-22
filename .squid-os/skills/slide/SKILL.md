@@ -5,7 +5,7 @@ allowed-tools: bash read_file edit_file
 ---
 
 ## Overview
-The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 8 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then invoke @skill:deck-builder to rebuild and screenshot via @skill:os-vision to verify the render. Sibling skills: @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
+The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 7 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then invoke @skill:deck-builder to rebuild and screenshot via @skill:os-vision to verify the render. Sibling skills: @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
 
 ## Variables
 - `<skill-folder>` — directory containing this SKILL.md
@@ -24,7 +24,6 @@ If the answer is fuzzy, say so and ask — do not guess a layout for a slide who
 
 | Layout | Use it when | Avoid it when |
 |--------|-------------|---------------|
-| `title` | One statement, nothing else on screen | There's any supporting content — that's title-rows or columns |
 | `cover` | Slide 1: logo + talk title (+ subtext) | Anywhere else |
 | `bio` | Speaker intro: name, credential list, avatar, QR | Any other use of a person's photo |
 | `single-image` | ONE image carries the slide; optional title above | Two+ images (use columns) or image is just decoration |
@@ -190,4 +189,3 @@ Create this slide? (y/n/adjust)
 | `layouts-row-groups.md` | Row-groups layout: lines in visual clusters with per-group reveal. Schema, CLI args, Mirego example. |
 | `layouts-single-image.md` | Single-image layout: one image carries the slide. Schema, CLI args, Mirego example. |
 | `layouts-title-rows.md` | Title-rows layout: 1-3 big centered lines, section-break pattern. Schema, CLI args, Mirego example. |
-| `layouts-title.md` | Title layout: one statement, nothing else. Schema, CLI args. |

@@ -104,35 +104,30 @@ schema per layout.
 
 | # | Layout | Reveal | Mirego reference slides |
 |---|--------|--------|--------------------------|
-| 1 | `title` | — | s1 |
-| 2 | `bio` | — | s2 |
-| 3 | `single-image` | ✅ (image can appear on keypress) | s5–13, 16–17, 21, 22, 24, 28, 29, 33, 37, 38, 44, 45 |
-| 4 | `columns` | ✅ | s20, 25, 27, 30, 39, 47 |
-| 5 | `title-rows` | ✅ | s3, 15, 19, 31 (section-break pattern = 1–2 rows + bg-B) |
-| 6 | `full-screen` | — | s10 |
-| 7 | `code-steps` | ✅ | s14, 42 |
-| 8 | `row-groups` | ✅ (per group) | s34, 35, 41 |
+| 1 | `bio` | — | s2 |
+| 2 | `single-image` | ✅ (image can appear on keypress) | s5–13, 16–17, 21, 22, 24, 28, 29, 33, 37, 38, 44, 45 |
+| 3 | `columns` | ✅ | s20, 25, 27, 30, 39, 47 |
+| 4 | `title-rows` | ✅ | s3, 15, 19, 31 (section-break pattern = 1–2 rows + bg-B; also the single-statement slide) |
+| 5 | `full-screen` | — | s10 |
+| 6 | `code-steps` | ✅ | s14, 42 |
+| 7 | `row-groups` | ✅ (per group) | s34, 35, 41 |
 
 **Per-layout content schemas:**
 
 ```jsonc
-// 1. TITLE — just a title
-{ "layout": "title",
-  "content": { "title": "Going down the Local AI Rabbit Hole" } }
-
-// 2. BIO — name + list + image + QR (usually slide 2; fed by deck meta)
+// 1. BIO — name + list + image + QR (usually slide 2; fed by deck meta)
 { "layout": "bio",
   "content": { "name": "JF René",
                "items": ["Tech Advisor", "Former CTO", "Builder"],
                "image": "jf-avatar.png",
                "qr": "qr-linkedin.png" } }
 
-// 3. SINGLE IMAGE — exactly one image
+// 2. SINGLE IMAGE — exactly one image
 { "layout": "single-image",
   "content": { "image": "vram-distribution.png",
                "reveal": "all | step" } }        // step = image appears on keypress
 
-// 4. COLUMNS — 1..N columns; each column carries EITHER an image OR a list;
+// 3. COLUMNS — 1..N columns; each column carries EITHER an image OR a list;
 //    both variants support optional title; images also optional subtext
 { "layout": "columns",
   "content": {
@@ -147,21 +142,21 @@ schema per layout.
     ],
     "reveal": "all | step" } }
 
-// 5. TITLE ROWS — 1..N big centered title lines (section-break pattern)
+// 4. TITLE ROWS — 1..N big centered title lines (section-break pattern)
 { "layout": "title-rows",
   "content": { "rows": ["I left my CTO role", "…to explore AI full-time"],
                "reveal": "all | step" } }         // step typical for breaks
 
-// 6. FULL-SCREEN — full-bleed image, takes the slide title as overlay
+// 5. FULL-SCREEN — full-bleed image, takes the slide title as overlay
 { "layout": "full-screen",
   "content": { "image": "rtx-5090.png" } }        // slide.title rendered over it
 
-// 7. CODE STEPS — N dynamic text/code chunks
+// 6. CODE STEPS — N dynamic text/code chunks
 { "layout": "code-steps",
   "content": { "chunks": ["chunk one", "chunk two", "chunk three"],
                "reveal": "all | step" } }
 
-// 8. ROW-GROUPS — lines grouped into visual groups; tight spacing inside a
+// 7. ROW-GROUPS — lines grouped into visual groups; tight spacing inside a
 //    group, bigger gap between groups; whole stack centered on page; no boxes
 { "layout": "row-groups",
   "content": {

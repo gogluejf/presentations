@@ -10,7 +10,6 @@ Usage:
   slide.py set-layout --slide N --layout <name> [layout-specific args...]
 
 Layout-specific args for set-layout:
-  title:          --title "..."
   bio:            --name "..." [--item "..."]* [--image x] [--qr y]
   single-image:   --image x [--reveal all|step]
   columns:        --col "type=list;title=X;items=a|b|c" | --col "type=image;image=x;title=X;subtext=Y"
@@ -38,12 +37,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.parent / "engine" / "lib"))
 import talk_json as tj
 
-LAYOUTS = ["title", "bio", "single-image", "columns", "title-rows",
+LAYOUTS = ["bio", "single-image", "columns", "title-rows",
            "full-screen", "code-steps", "row-groups"]
 
 # Which args belong to which layout (for unknown-arg rejection)
 _LAYOUT_ARGS = {
-    "title":        {"title"},
     "bio":          {"name", "item", "image", "qr"},
     "single-image": {"image"},
     "columns":      {"col", "weight"},
@@ -183,10 +181,6 @@ def cmd_set_layout(args):
     data = tj.load(args.talk)
     slide = tj.get_slide(data, args.slide)
     slide["layout"] = args.layout
-    # title layout: --title wins; otherwise fall back to the slide's title field
-    # so we never write an empty content.title (schema requires minLength 1).
-    if args.layout == "title" and not args.title:
-        args.title = slide.get("title") or ""
     slide["content"] = _build_content(args)
     data = _register_assets(data, slide["content"])
     if args.title:
@@ -242,8 +236,6 @@ def _build_content(args):
     layout = args.layout
     reveal = getattr(args, "reveal", None)
 
-    if layout == "title":
-        c = {"title": args.title or ""}
     elif layout == "bio":
         c = {"name": args.name or ""}
         if getattr(args, "item", None):

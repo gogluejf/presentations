@@ -122,7 +122,6 @@
     "layout": {
      "type": "string",
      "enum": [
-      "title",
       "bio",
       "cover",
       "single-image",
@@ -163,22 +162,7 @@
     }
    },
    "allOf": [
-    {
-     "if": {
-      "properties": {
-       "layout": {
-        "const": "title"
-       }
-      }
-     },
-     "then": {
-      "properties": {
-       "content": {
-        "$ref": "#/definitions/content_title"
-       }
-      }
-     }
-    },
+
     {
      "if": {
       "properties": {
@@ -339,19 +323,7 @@
    ],
    "default": "all"
   },
-  "content_title": {
-   "type": "object",
-   "required": [
-    "title"
-   ],
-   "properties": {
-    "title": {
-     "type": "string",
-     "minLength": 1
-    }
-   },
-   "additionalProperties": false
-  },
+
   "content_bio": {
    "type": "object",
    "required": [
