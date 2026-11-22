@@ -1,39 +1,60 @@
 # Layout: bio
 
-Speaker intro. Name, short list of identities, photo, optional QR code. Usually slide 2.
+Speaker intro: name, credential list, photo, and a QR code — two columns (list left, media right).
 
 ## What it renders
-- Left column: circular photo + name below
-- Right column: bulleted list (left-aligned)
-- Optional QR image under the list
-- Two-column flex; list items left-aligned even though columns are vertically centered
+- `.cols.bio-cols` — two flex columns, space-between
+- **Left column** (`list-col`): `<ul>` of credentials (32px, left-aligned) from `content.items`
+- **Right column** (`media-col`): side-by-side media row (`.s2-media`, gap 48px):
+  - optional avatar `<img class="avatar">` (40vh tall, circular crop) from `content.image`
+  - optional QR box from `content.qr`: the QR image (24vh) with the speaker's NAME under it (`.s2-name`, 28px)
+- Optional `h2.tl-title` top-center from the slide `title` field
+
+## Options (full list)
+| Where | Key | Values | Default | Effect |
+|---|---|---|---|---|
+| content | `name` | text | required* | shown under the QR (*schema requires it; can be "") |
+| content | `items` | list | — | credential bullets (markup ok) |
+| content | `image` | asset id | — | circular avatar |
+| content | `qr` | asset id | — | QR code (repo/site/linkedin) |
+| slide | `title` | text | — | title above (often "About Me" or omitted) |
+
+At least one of `image`/`qr` should be set, otherwise the right column is empty.
 
 ## Best at
-- "Who am I and why listen" in one glance — photo builds trust, 3-6 identity lines build credibility
+- Slide 2: who you are, proof points, where to find you
+- Any speaker intro with photo + links
 
 ## Avoid for
-- Any other use of a person's photo. More than ~6 list items → trim; this is a glance, not a CV.
+- A person's photo used as content elsewhere → `single-image` / `columns`
+- No photo and no QR → just a list, use `title-rows`
 
 ## Content schema
 ```jsonc
 { "layout": "bio",
-  "content": { "name": "JF René",
-               "items": ["Tech Advisor", "Former CTO", "Builder"],
-               "image": "jf-avatar-crop",     // asset id, circular crop
-               "qr": "qr-linkedin" } }        // asset id, optional
+  "content": {
+    "name": "Goglue",
+    "items": ["OSS maintainer · 12 yrs", "Local AI since 2023", "Built Squid-OS"],
+    "image": "goglue-avatar",
+    "qr": "qr-squid-os" },
+  "title": "Who I Am" }
 ```
 
 ## CLI args
 ```
-slide.py --talk TALK add --layout bio --name "..." --item "..." [--item "..."]* [--image ASSET_ID] [--qr ASSET_ID]
+slide.py --talk TALK add --layout bio \
+  --name "Goglue" \
+  --item "OSS maintainer" --item "Local AI since 2023" \
+  [--image goglue-avatar] [--qr qr-squid-os] [--title "Who I Am"]
 ```
 
 ## Mirego example (s2)
 ```jsonc
 { "id": 2, "layout": "bio",
-  "content": { "name": "JF René",
-               "items": ["Tech Advisor", "Former CTO", "Builder", "Entrepreneur", "OSS Enthusiast", "UX OCD"],
-               "image": "jf-avatar-crop",
-               "qr": "qr-linkedin" },
-  "title": "My Background" }
+  "content": {
+    "name": "Goglue",
+    "items": ["Squid-OS author", "Rig-Stack author", "Local-first everything"],
+    "image": "goglue-avatar",
+    "qr": "qr-squid-os" },
+  "title": "" }
 ```

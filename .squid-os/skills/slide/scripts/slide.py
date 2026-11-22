@@ -21,7 +21,6 @@ Layout-specific args for set-layout:
   row-groups:     --line "style=code;text=hello" [--line "..."]* [--new-group ...] [--reveal]
                   (one --line = one visible text row; repeat for more lines in the
                    same group; --new-group starts the next group = one reveal step)
-  custom:         (no content args; use --ai-notes)
   (all):          --ai-notes "..."
 
 Spec syntax notes:
@@ -40,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.pare
 import talk_json as tj
 
 LAYOUTS = ["title", "bio", "single-image", "columns", "title-rows",
-           "full-screen", "code-steps", "row-groups", "custom"]
+           "full-screen", "code-steps", "row-groups"]
 
 # Which args belong to which layout (for unknown-arg rejection)
 _LAYOUT_ARGS = {
@@ -53,7 +52,6 @@ _LAYOUT_ARGS = {
     "code-steps":   {"chunk"},
     "row-groups":   {"line", "new_group"},
     "columns":      {"col", "weight", "width"},
-    "custom":       set(),
 }
 _COMMON_ARGS = {"reveal", "ai_notes"}
 
@@ -285,8 +283,6 @@ def _build_content(args):
         c = {"groups": _build_groups(args.line_seq)}
         if reveal:
             c["reveal"] = reveal
-    elif layout == "custom":
-        c = {}
     else:
         raise ValueError(f"Unknown layout: {layout}")
     return c

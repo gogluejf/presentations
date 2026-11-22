@@ -1,37 +1,44 @@
 # Layout: full-screen
 
-Full-bleed image takes the whole slide; the slide title renders as an overlay.
+Full-bleed image with a title overlaid at the bottom-left. The most cinematic layout.
 
 ## What it renders
-- Image stretched/covered to fill the entire slide (no margins)
-- Slide title overlaid (standard title position, sized for contrast over imagery)
-- No other content — this layout is image + title only
+- `<img class="full">` covering the ENTIRE slide (position absolute, inset 0, object-fit cover — edges crop)
+- A gradient `.overlay` (transparent top → dark bottom 82%) so the title stays readable
+- Optional `h2.fs-title` bottom-left (left 96px, bottom 130px, max-width 85%, z-index 5)
+- NO content zone — this is image + overlay + title only
+
+## Options (full list)
+| Where | Key | Values | Default | Effect |
+|---|---|---|---|---|
+| content | `image` | asset id | required | full-bleed background |
+| slide | `title` | text | — | overlaid bottom-left (omit for pure image slides) |
 
 ## Best at
-- Atmospheric beats: "I Bought an RTX 5090" over a photo of the actual desk
-- Visual impact moments where the picture IS the story and words are minimal
-- Photo-heavy transitions
+- Emotional/cinematic beats (a city, a lab, a product hero shot)
+- Section openers where the image sets the mood
+- Photos that need to be felt, not studied
 
 ## Avoid for
-- Images the audience must study pixel-by-pixel → `single-image` (keeps margins, natural size)
-- Slides with lists/charts alongside the image → `columns`
-- As a default for every photo — save full-bleed for the 1-2 moments that need impact
+- Images the audience must read pixel-by-pixel → `single-image` (contain, no crop)
+- Diagrams/charts → cropping destroys them; use `single-image` or `columns`
 
 ## Content schema
 ```jsonc
 { "layout": "full-screen",
-  "content": { "image": "workstation-setup-bg" } }   // asset id; slide.title overlays
+  "content": { "image": "lab-hero" },
+  "title": "This Is Where It Happens" }
 ```
 
 ## CLI args
 ```
-slide.py --talk TALK add --layout full-screen --image ASSET_ID --title "..."
+slide.py --talk TALK add --layout full-screen \
+  --image lab-hero [--title "..."]
 ```
 
 ## Mirego example (s10)
 ```jsonc
 { "id": 10, "layout": "full-screen",
-  "content": { "image": "workstation-setup-bg" },
-  "title": "I Bought an RTX 5090",
-  "notes": ["$2k card, 32GB VRAM", "Photo of the actual setup on my desk"] }
+  "content": { "image": "datacenter-full" },
+  "title": "The Cloud You're Renting From" }
 ```

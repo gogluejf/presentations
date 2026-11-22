@@ -1,38 +1,46 @@
 # Layout: single-image
 
-Exactly one image carries the slide. Title sits above/beside it. The most-used layout in Mirego (21 of 47 slides).
+ONE image carries the slide. Title above (optional), image centered in the content zone.
 
 ## What it renders
-- One image, centered, sized to fit without dominating
-- Slide title rendered per the standard title rules (left-aligned for full-screen feel, or centered)
-- Optional step reveal: image appears on keypress (useful for a "here's the proof" beat)
+- Optional `h2.tl-title` top-center (from the slide's `title` field)
+- `.slide-body` content zone (inset 173px top / 96px sides / 97px bottom) with ONE `<img class="content">`
+- Image is `object-fit: contain`, max 100% of the zone — never cropped, never distorted
+- With `reveal: step`, the image itself is a fragment (hidden until keypress)
+
+## Options (full list)
+| Where | Key | Values | Default | Effect |
+|---|---|---|---|---|
+| content | `image` | asset id | required | the image |
+| content | `reveal` | `all` \| `step` | `all` | step = image appears on keypress |
+| slide | `title` | text | — | title above the image (omit for image-only slides) |
 
 ## Best at
-- Charts, diagrams, screenshots, photos where the IMAGE is the argument
-- "Show don't tell" beats: the audience studies the image while you talk
+- A diagram, screenshot, or photo that IS the argument
+- Product shots, architecture diagrams, benchmark screenshots
+- Breathing room between dense slides
 
 ## Avoid for
-- Two+ images → `columns` with image columns
-- Image as decoration behind text → `full-screen`
-- No image at all → you don't need this layout
+- Two+ images → `columns` (image columns)
+- Image needs pixel-by-pixel study → `full-screen`
+- Image is just decoration next to text → `columns` (image + list)
 
 ## Content schema
 ```jsonc
 { "layout": "single-image",
-  "content": { "image": "token-maximalist-cycle-bg",   // asset id
-               "reveal": "all | step" } }              // step = image appears on keypress
+  "content": { "image": "rtx-5090", "reveal": "step" },
+  "title": "The Card That Changed Everything" }
 ```
 
 ## CLI args
 ```
-slide.py --talk TALK add --layout single-image --image ASSET_ID [--title "..."] [--reveal all|step]
+slide.py --talk TALK add --layout single-image \
+  --image rtx-5090 [--title "..."] [--reveal step]
 ```
 
 ## Mirego example (s5)
 ```jsonc
 { "id": 5, "layout": "single-image",
-  "content": { "image": "token-maximalist-cycle-bg" },
-  "title": "Token Inflation",
-  "notes": ["Vibe Code generate Slop Code, context keeps growing",
-            "The cycle: bigger model → more tokens → more cost → need bigger GPU"] }
+  "content": { "image": "journey-timeline" },
+  "title": "My Journey into Local AI" }
 ```

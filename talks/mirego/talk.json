@@ -415,22 +415,35 @@
     },
     {
       "id": 23,
-      "layout": "custom",
+      "layout": "row-groups",
       "content": {
-        "lines": [
+        "groups": [
           {
-            "text": "🎁 Aug 14 🎁",
-            "style": "subtle"
+            "lines": [
+              {
+                "text": "🎁 Aug 14 🎁",
+                "style": "subtle"
+              }
+            ]
           },
           {
-            "text": "Alibaba shipped Qwen 3.8 27B",
-            "style": "text"
+            "lines": [
+              {
+                "text": "Alibaba shipped Qwen 3.8 27B",
+                "style": "text"
+              }
+            ]
           },
           {
-            "text": "[just a little bit behind Fable 5 ♘♞|gold]",
-            "style": "text"
+            "lines": [
+              {
+                "text": "[just a little bit behind Fable 5 ♘♞|gold]",
+                "style": "text"
+              }
+            ]
           }
-        ]
+        ],
+        "reveal": "step"
       },
       "title": "The Myth: “Local AI Is a Toy”",
       "notes": [
@@ -1184,20 +1197,32 @@
     },
     {
       "id": 47,
-      "layout": "custom",
+      "layout": "columns",
       "content": {
-        "qrs": [
+        "columns": [
           {
-            "image": "images/qr-squid-os.png",
-            "label": "Squid-OS"
+            "content": {
+              "type": "image",
+              "image": "qr-squid-os",
+              "subtext": "Squid-OS"
+            },
+            "align": "center"
           },
           {
-            "image": "images/qr-rig-stack.png",
-            "label": "Rig-Stack"
+            "content": {
+              "type": "image",
+              "image": "qr-rig-stack",
+              "subtext": "Rig-Stack"
+            },
+            "align": "center"
           },
           {
-            "image": "images/qr-linkedin.png",
-            "label": "Connect with me"
+            "content": {
+              "type": "image",
+              "image": "qr-linkedin",
+              "subtext": "Connect with me"
+            },
+            "align": "center"
           }
         ]
       },

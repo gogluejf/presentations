@@ -1,39 +1,51 @@
 # Layout: title-rows
 
-1-3 big centered lines. The section-break pattern (often with background variant B).
+Section break or 1-3 big centered lines. No slide title of its own — the lines ARE the content.
 
 ## What it renders
-- 1-N large centered lines, stacked with generous spacing
-- Each line supports inline markup (`[word|gold]` etc.)
-- Reveal: all | step — step is typical for breaks (line 1 lands, then the payoff line)
+- Centered stacked lines (`.break-body`, dead-center on the slide)
+- Each row = a `<span>` at 67px, bold, line-height 1.35
+- Row 1 is always visible; with `reveal: step`, rows 2+ are gold fragments (appear on keypress)
+- NO `h2` title is rendered — this layout has no title zone (the rows carry everything)
+
+## Options (full list)
+| Where | Key | Values | Default | Effect |
+|---|---|---|---|---|
+| content | `rows` | list of text | required | 1-3 big lines (markup supported) |
+| content | `reveal` | `all` \| `step` | `all` | step = rows 2+ appear as gold fragments |
 
 ## Best at
-- Section breaks: "I left my CTO role …to explore AI full time"
-- One or two big statements that need to breathe
-- Payoff lines where the SECOND line is the punchline (use step reveal)
+- Section breaks ("PART 2 · WHY LOCAL AI")
+- A 2-3 line thesis statement between sections
+- Before/after pairs shown one at a time (`step`)
 
 ## Avoid for
-- More than 3 lines → wall of text; that's `row-groups`
-- Lines that are actually list items (parallel, not sequential) → `columns`
-- A slide with only a title and nothing else → that's `title`
+- More than 3 lines → wall of text; use `row-groups`
+- Lines that need grouping/hierarchy → `row-groups`
+- Any supporting visual → `columns` / `single-image`
 
 ## Content schema
 ```jsonc
 { "layout": "title-rows",
-  "content": { "rows": ["I left my CTO role", "[…to explore AI full time|gold]"],
-               "reveal": "all | step" } }
+  "content": {
+    "rows": [
+      "PART 2",
+      "[Why Local AI|gold]"
+    ],
+    "reveal": "step" } }
 ```
 
 ## CLI args
 ```
-slide.py --talk TALK add --layout title-rows --row "line one" --row "line two" [--reveal all|step]
+slide.py --talk TALK add --layout title-rows \
+  --row "PART 2" --row "Why Local AI" [--reveal step]
 ```
 
-## Mirego example (s3)
+## Mirego example (s15)
 ```jsonc
-{ "id": 3, "layout": "title-rows",
-  "content": { "rows": ["I left my CTO role", "[…to explore AI full time|gold]"],
-               "reveal": "step" },
-  "title": "I left my CTO role …to explore AI full time",
-  "notes": ["Left to explore AI full time", "Not a hobby — this is the job now"] }
+{ "id": 15, "layout": "title-rows",
+  "content": {
+    "rows": ["The Cloud Is a Rental", "[Your OS Should Own Your Models|gold]"],
+    "reveal": "step" },
+  "title": "" }
 ```

@@ -265,30 +265,3 @@ def render_cover(slide, data):
     return (f'    <section id="s{slide["id"]}">\n{body}'
             f'{footer(slide, data)}\n{notes_block(slide)}    </section>')
 
-# --------------------------------------------------------------- custom
-def render_custom(slide, data):
-    """Freeform: emit whatever structured content exists + ai_notes hint."""
-    c = slide["content"]
-    parts = []
-    if "lines" in c:
-        rows = []
-        for k, ln in enumerate(c["lines"]):
-            frag = " fragment" if k > 0 else ""
-            rows.append(f'        <p class="custom-line{frag}">{markers(ln["text"])}</p>')
-        parts.append('\n'.join(rows))
-    if "qrs" in c:
-        items = []
-        for q in c["qrs"]:
-            items.append(f'          <div class="qr-item"><img src="images/{_img(q["image"])}" alt="{esc(q.get("label",""))}"><span>{markers(q.get("label",""))}</span></div>')
-        parts.append('        <div class="qr-row">\n' + "\n".join(items) + '\n        </div>')
-    if "logo" in c or "headline" in c:
-        logo = f'        <img class="open-logo" src="images/{_img(c["logo"])}" alt="">\n' if c.get("logo") else ""
-        head = f'        <h2 class="open-headline">{markers(c["headline"])}</h2>\n' if c.get("headline") else ""
-        parts.append(logo + head)
-    body = f'      <div class="slide-body custom-body">\n' + "\n".join(parts) + '\n      </div>\n' if parts else ""
-    t = None if "headline" in c else slide.get("title", "")
-    head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
-    ai = slide.get("ai_notes")
-    ai_comment = f'\n    <!-- AI NOTES: {esc(ai)} -->\n' if ai else ""
-    return (f'    <section id="s{slide["id"]}">{ai_comment}{head}{body}'
-            f'{footer(slide, data)}\n{notes_block(slide)}    </section>')

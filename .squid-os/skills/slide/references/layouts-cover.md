@@ -1,37 +1,51 @@
 # Layout: cover
 
-Slide 1 of the talk. Logo + talk title, centered. Everything else is spoken.
+Slide 1: logo + talk title (+ optional subtext), centered. The only layout that uses `content.title` as the visible headline.
 
 ## What it renders
-- Talk logo (capped ~260px max-height, centered)
-- Title below the logo (44px, centered)
-- Flex column, centered in the slide body
-- Background variant C typical
+- `.cover-body` centered column (flex, gap 40px)
+- Optional `<img class="cover-logo">` (max-height 260px, never stretched)
+- Optional `<h2 class="cover-title">` (44px, normal weight — deliberately NOT bold; it's a wordmark-style title)
+- Optional `<p class="cover-subtext">` (24px dim)
+- The slide-level `title` field is IGNORED (no h2.tl-title) — everything comes from `content`
+
+## Options (full list)
+| Where | Key | Values | Default | Effect |
+|---|---|---|---|---|
+| content | `image` | asset id | — | logo above the title |
+| content | `title` | text | — | the big centered talk title (markup ok) |
+| content | `subtext` | text | — | dim line under the title (date, venue, tagline) |
+
+All three optional, but a cover with none of them is an empty slide — use at least `title`.
 
 ## Best at
-- Opening the talk with identity (logo) + promise (title) in one glance
+- Slide 1 only. Logo + talk name + one context line.
 
 ## Avoid for
-- Anywhere except slide 1. A second "big centered title" is `title` or `title-rows`.
+- Anywhere else — every other layout has its own title treatment
 
 ## Content schema
 ```jsonc
 { "layout": "cover",
-  "content": { "title": "Going down the Local AI Rabbit Hole",
-               "image": "squid-logo" } }
+  "content": {
+    "image": "squid-logo",
+    "title": "Superpowerize Your OS",
+    "subtext": "[Local AI|gold] · Mirego 2026" } }
 ```
-- `image`: asset id of the logo (talk-level asset registry)
 
 ## CLI args
 ```
-slide.py --talk TALK add --layout cover --title "..." [--image ASSET_ID]
+slide.py --talk TALK add --layout cover \
+  --image squid-logo --title "Superpowerize Your OS" [--item "Local AI · Mirego 2026"]
 ```
+(For cover, `--item` maps to `content.subtext` in the CLI.)
 
 ## Mirego example (s1)
 ```jsonc
 { "id": 1, "layout": "cover",
-  "content": { "title": "Going down the Local AI Rabbit Hole",
-               "image": "squid-logo" },
-  "bg": "C",
-  "ai_notes": "Opening slide: squid logo (max-height ~26vh) centered above a big centered headline." }
+  "content": {
+    "image": "squid-logo",
+    "title": "Superpowerize Your OS with Local AI",
+    "subtext": "Mirego · 2026" },
+  "title": "" }
 ```
