@@ -103,7 +103,7 @@ def _get_header(data):
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{data["title"]}</title>
+  <title>{data["title"]} Presentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hakimel/reveal.js@master/dist/theme/black.css">
@@ -137,6 +137,33 @@ def _get_footer():
       hljs.highlightElement(block);
     });
   });
+  // Live-run nav channel: poll /nav every 500ms; on a command, jump and ack.
+  // Also reports the current slide to /pos so the server always knows where we are.
+  (function () {
+    function reportPos() {
+      var i = Reveal.getIndices();
+      fetch('/pos', { method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slide: i.h + 1 })
+      }).catch(function () {});
+    }
+    setInterval(function () {
+      fetch('/nav')
+        .then(function (r) { return r.json(); })
+        .then(function (cmd) {
+          if (cmd && cmd.slide != null) {
+            Reveal.slide(cmd.slide - 1);
+            fetch('/nav/ack', { method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: cmd.id })
+            }).catch(function () {});
+          }
+        })
+        .catch(function () {});
+    }, 500);
+    Reveal.on('slideschanged', reportPos);
+    window.addEventListener('load', reportPos);
+  })();
 </script>
 </body>
 </html>

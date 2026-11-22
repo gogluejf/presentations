@@ -1,0 +1,56 @@
+---
+name: live-run
+description: "Talk-day operations for a live presentation: serve/stop/status the deck server, open chromium --app, answer mid-talk questions (where am I, what demo fires), and navigate the open deck (next/prev/jump to slide or topic) via the /nav channel. The speaker dictates intent in their own words — any language — and the AI maps it to an action. Use during a talk or its rehearsal."
+---
+
+## Variables
+- `<skill-folder>` — directory containing this SKILL.md (CLI: <skill-folder>/scripts/live.py)
+- `<talk>` — talk folder name under talks/ (e.g. mirego, mcgill)
+- `<port>` — server port (default 8470; check with status if unsure)
+
+## Instructions
+### 1. Talk start (before slide 1)
+1. `live.py --talk <talk> serve [--port N]` — starts the daemonized server (PID file, log, returns immediately) AND opens chromium --app. Never run server.py directly, never foreground.
+2. `live.py --talk <talk> status` — confirm running + HTTP OK.
+3. Load this skill once at talk start; it stays in context for the whole talk.
+
+### 2. Mid-talk: "help me" / "where am I" / "what am I demoing?" (any language, any phrasing)
+1. `live.py --talk <talk> current-slide` — finds the deck window (os-vision), screenshots it, prints the path + instruction.
+2. Inspect that screenshot yourself (inspect_media). The slide number is bottom-right of the slide.
+3. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
+4. Reply PUNCHY — max ~6 lines, glanceable in 5 seconds:
+   - line 1: 📍 Slide N — Title
+   - demo as numbered short phrases (verb first, no full sentences)
+   - one italic one-liner (joke/bridge for the audience), max 1 line
+   - no demo on the slide → say "no demo here — just talk". NEVER fabricate a cue.
+   - something broken → one short ⚠️ line ("couldn't find the deck window — is chromium open?")
+
+### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action
+- "next" / "la suivante" / "pass to the next" → goto current+1
+- "prev" / "back one" / "précédente" → goto current−1
+- "slide 15" / "go to 15" / "va à 15" → goto 15
+- "jump to the tetris bit" / "go where we do qr" / "la partie sur les GPU" → `live.py search "<topic words>"`: exactly 1 match → goto it; several → list them in ONE short line and ask which; then goto the chosen one.
+- Mechanics: `live.py --talk <talk> goto <n> [--port P]` POSTs the slide number to the deck server's /nav endpoint; the open deck page polls it every 500ms and calls Reveal.slide() itself. No window focus, no keystrokes, no reload. If goto fails, check status first (server down?).
+- To know "current" for next/prev: if you don't already know the position from context, run current-slide first.
+
+### 4. Demos mid-talk
+- "trigger the demo" / "do the demo" / "lance le démo" / "go" → take the current slide's first un-fired demo, prompt 1. EXECUTE it with your own tools (bash for terminal prompts, browser-use for browser prompts, open for files) — exactly like a user prompt. live.py never spawns anything.
+- "more" / "next step" / "encore" → next prompt of the same demo; when exhausted, next demo's prompt 1.
+- Track position within the talk from context; if lost, re-run current-slide.
+
+### 5. Other intents
+- "list the demos" / "when is the tetris bit again" → `live.py list-demos` (whole-talk rhythm: slide numbers + names)
+- "is the server ok" / recovery → `live.py status`; if not running → serve again
+- Ambiguous intent → ask ONE short question, never guess navigation targets.
+
+### 6. Talk end
+`live.py --talk <talk> stop` — kill the server.
+
+
+## Rules
+- The speaker's words are intent, not commands — any language, any phrasing; map to the closest action, ask ONE short question only when navigation target is ambiguous
+- live.py NEVER spawns terminals/browsers/windows — demo prompts are executed by the AI with its own tools, exactly like user prompts
+- Navigation goes through the /nav HTTP channel only (goto) — no xdotool key mashing, no URL typing, no window focus for nav
+- current-slide screenshot inspection is done by the AI (inspect_media), never by OCR in the script
+- Punchy readback: max ~6 lines, glanceable in 5 seconds; never fabricate a demo cue; if broken, one short ⚠️ line
+- Server lifecycle only via serve/stop (daemonized wrapper scripts) — never run server.py directly or foreground
