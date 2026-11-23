@@ -18,12 +18,15 @@ Each beat in draft.md follows this shape:
 ```markdown
 ## Beat N: <keyword/title phrase>
 type: story|claim|question|personal|transition
+arc: hook|problem|solution|proof|takeaway
 visual:            ← optional; one line per image candidate (max 3)
 * <what to show and why>
 demo:              ← optional; ONE rough line (max 2): what live proof this beat needs
 * <rough idea — e.g. "live timing, cloud vs local">
 notes:             ← 2-5 bullets, plain speech → becomes speaker notes
 * <thought>
+info:              ← optional; context, references, production notes (no max)
+* <any context — e.g. "reuse Mirego slide 35", "I will provide raw image">
 ```
 
 **Demo lines are INTENT, not definition.** The draft says *that* a beat needs live proof and roughly *what*. The demos skill owns everything concrete: demo names (2-5 words), verbatim prompts, execution order, testing. Never write prompt text in the draft — it would fork the single source of truth. Most beats have no demo line; `claim` beats that need live proof get at most 1 (occasionally 2).
@@ -85,6 +88,69 @@ Merge, split, reorder, delete beats as the story demands. The arc is what you CH
 - `story` beats usually don't need visuals
 - Visual lines are CONCRETE: "latency bar chart, local vs cloud" not "some graph"
 - Max 3 visual lines per beat — more means the beat is doing too much, split it
+
+### 2b. Propose Beats (the friendly format)
+
+When the user asks to propose a beat, present it in this exact friendly format — clean, scannable, ends with "Sound good?":
+
+```
+**Beat N: <title>**
+type: <type>
+arc: <arc>
+
+visual:
+* <concrete image description>
+
+demo:
+* <rough intent>
+
+notes:
+* <thought bullet>
+* <thought bullet>
+* <thought bullet>
+
+info:
+* <context — e.g. "reuse Mirego slide 35", "reference image provided later">
+
+The point: <one sentence — what this slide DOES for the audience>
+
+Sound good?
+```
+
+Rules for the proposal:
+- Show ALL fields that apply (skip visual/demo if none)
+- "The point" is mandatory — it's the one-line justification the user checks before saying yes
+- End with "Sound good?" — never create anything until they confirm
+- If the title feels weak, offer 2-3 alternatives BEFORE the full proposal
+- Keep notes as THOUGHTS (3-5 words ideally), not sentences
+- Visual lines must be concrete ("latency bar chart, local vs cloud") not vague ("some graph")
+
+**Example:**
+
+User: "propose 7"
+
+Agent:
+```
+**Beat 7: The secret cost of your harness**
+type: claim
+arc: problem
+
+visual:
+* System prompt size — 50k tokens just to say hello
+* TTFT comparison — cloud vs local first token
+
+demo:
+* "Take a picture with the webcam, open it and tell me what you see"
+* "Generate a QR code for squid os git repo"
+
+notes:
+* Just saying hello in Claude Code costs ~50k tokens
+* The speed of cloud AI (TTFT)
+
+The point: every interaction carries a hidden tax. The demos prove your harness doesn't have that tax.
+
+Sound good?
+```
 
 ### 3. Lock to talk.json (AI-driven, no script)
 
@@ -191,7 +257,7 @@ There is no `lock` subcommand — this section IS the procedure. The AI has all 
 ### Scripts
 | File | Description |
 |---|---|
-| `draft.py` | Draft CLI: init from template, show, parse (JSON view of beats for the AI). Locking is AI-driven — see §3, no script. |
+| `draft.py` | Draft CLI: init, set-meta, add-beat, set-beat, add-note, add-visual, add-demo, validate. All idempotent. Locking is AI-driven — see §3, no script. |
 
 ### Assets
 - [template_10min.md](assets/template_10min.md) — 8-beat template

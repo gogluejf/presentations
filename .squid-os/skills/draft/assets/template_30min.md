@@ -3,40 +3,36 @@
 ## Meta
 - **Audience:** 
 - **Goal:** What should they feel/do after?
-- **Core message:** One sentence that captures the talk
+- **Core message:** The spine — full arc in one breath (this is what they remember)
 - **Demo strategy:** What live demos prove what point?
-
-## Story Arc (guide — adapt to your talk)
-1. Hook — grab attention
-2. Problem — why should they care? Escalate.
-3. Solution — what did you build/do? Show the thinking.
-4. Proof — demos + results. Show don't tell.
-5. Takeaway — one directive. Do THIS tomorrow.
-
-**The beats below are a SUGGESTION, not a strict structure.** Merge, split, reorder, delete — whatever serves the story. The 5-arc is the shape to check against, not a checklist to fill. A 30-min talk might need 15 beats or 30; the template just gets you started.
+- **Story arc:** hook / problem / solution / proof / takeaway (customize per talk)
 
 ## Beats
 
 ## Beat 1: Cover
 type: story
+arc: hook
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 2: Hook
 type: question
+arc: hook
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 3: Context
 type: story
+arc: problem
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 4: Problem Intro
 type: claim
+arc: problem
 visual:
 * <what to show and why>
 demo: <rough idea — what live proof, one line; demos skill shapes it>   ← optional
@@ -46,12 +42,14 @@ notes:
 
 ## Beat 5: Problem Deepens
 type: claim
+arc: problem
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 6: Problem Cost
 type: claim
+arc: problem
 visual:
 * <concrete cost: money, time, trust>
 notes:
@@ -60,18 +58,21 @@ notes:
 
 ## Beat 7: Failed Alternatives
 type: story
+arc: solution
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 8: Transition
 type: transition
+arc: solution
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 9: Solution Intro
 type: story
+arc: solution
 visual:
 * <architecture diagram idea>
 notes:
@@ -80,6 +81,7 @@ notes:
 
 ## Beat 10: Solution Architecture
 type: claim
+arc: solution
 visual:
 * <system diagram>
 notes:
@@ -88,12 +90,14 @@ notes:
 
 ## Beat 11: Solution Detail
 type: claim
+arc: solution
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 12: Solution Detail
 type: claim
+arc: solution
 visual:
 * <screenshot/code idea>
 notes:
@@ -102,24 +106,28 @@ notes:
 
 ## Beat 13: Solution Payoff
 type: claim
+arc: solution
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 14: Demo Setup
 type: story
+arc: solution
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 15: Live Demo
 type: claim
+arc: proof
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 16: Demo Payoff
 type: claim
+arc: proof
 visual:
 * <before/after comparison>
 notes:
@@ -128,6 +136,7 @@ notes:
 
 ## Beat 17: More Proof
 type: claim
+arc: proof
 visual:
 * <benchmark chart>
 notes:
@@ -136,30 +145,35 @@ notes:
 
 ## Beat 18: Results
 type: claim
+arc: proof
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 19: Impact
 type: story
+arc: proof
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 20: Takeaway
 type: transition
+arc: takeaway
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 21: Call to Action
 type: claim
+arc: takeaway
 notes:
 * Main idea
 * Supporting point
 
 ## Beat 22: Close
 type: personal
+arc: takeaway
 notes:
 * Main idea
 * Supporting point
