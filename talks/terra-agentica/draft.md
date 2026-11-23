@@ -1,0 +1,181 @@
+# Your Harness Doesn't Need to Be Smart
+
+## Meta
+- **Audience:** 30 seasoned CTOs integrating AI agents in teams. They've shipped solo with AI — the question is organizational: how do agents fit where multiple humans collaborate?
+- **Goal:** Make them think: local AI + minimal harness = powerful workflows at near-zero token cost, instead of depending on cloud AI and hardcoded harnesses. Sensitize that simple local workflows are more powerful than they expect.
+- **Core message:** Everyone customizes inside their AI harness — but the harness is the wrong place. I built my own minimal one that controls my actual environment, and it runs 95% on my own hardware with minimal token consumption.
+- **Demo strategy:** Webcam proves open+inspect-media (vision). Voice proves OS control without leaving workflow. 100ms/220tok sets up speed.
+- **Story arc:** hook: poll personal vs coding agent / problem: harness owns workflow, no transparency, secret cost / solution: built my own, less is more, skills own workflows / proof: 100ms local, webcam vision, voice OS control / takeaway: 95% local
+
+## Beats
+
+## Beat 1: Your Harness Doesn't Need to Be Smart
+type: story
+arc: hook
+notes:
+* Title + name on screen
+* No speech, just let it land for 5 seconds
+
+## Beat 2: I'm an ex-CTO, strongly ADHD and obsessed with UX
+type: personal
+arc: hook
+notes:
+* Ex-CTO
+* Builder and serial entrepreneur
+* ADHD and obsessed with UX
+
+## Beat 3: What I'm building
+type: story
+arc: hook
+notes:
+* Rig Stack — my own inference server, control inference with peace of mind
+* Squid OS — harness to control my OS efficiently
+* Run N Gun game — a project I could never have afforded before AI (lack of time)
+
+visual:
+* Inference server — flux style, AI generated (Rig Stack)
+* Squid OS logo (reference provided)
+* Gun run game hero avatar — screenshot from Panic (reference provided)
+
+info:
+* Will provide squid-os logo + game hero avatar as reference for AI generation
+## Beat 4: Personal vs Coding Agent?
+type: question
+arc: hook
+notes:
+* Who uses Claude, Codex?
+* Who's still on Cursor?
+* Anyone on DeepSeek?
+* Anyone on Hermes?
+* Does anyone wonder what makes the distinction?
+
+visual:
+* AI-generated logo wall — opencode, claude code, deepseek, codex, cursor, pi, hermes — visually attractive, representing the overwhelming offer
+
+## Beat 5: You're customizing in the wrong place
+type: claim
+arc: problem
+notes:
+* Tendency is to customize inside the harness (PI, DeepSeek)
+* Agent can do approximately anything you have in mind
+* The harness should be minimal and interact with the environment around it
+
+visual:
+* Internal workflow representation — things happening inside the harness, cramped and crowded
+* Outside workflow — harness centered, clearly controlling flow of lines outside (image, code, video, network)
+
+## Beat 6: I can't delegate my OS to a cloud AI
+type: story
+arc: problem
+notes:
+* Lack of transparency
+* Behavior changes all the time
+* I wanted to learn
+* I made many discoveries during the process
+
+## Beat 7: The secret cost of your harness
+type: claim
+arc: problem
+notes:
+* Just saying hello in Claude Code costs ~50k tokens
+* The speed of cloud AI (TTFT)
+* QR code: 5sec / 700 tokens here vs 90sec / 50k on Claude
+
+visual:
+* System prompt comparison — Squid OS vs Claude (from Mirego)
+* Latency/TTFT — GPT vs Qwen local (from Mirego)
+demo:
+* Generate a QR code for squid os git repo — 5sec, 700 tokens locally vs 90sec, 50k on Claude
+
+info:
+* Visuals from Mirego presentation (system prompt comparison, TTFT chart)
+## Beat 8: Less is more
+type: claim
+arc: solution
+notes:
+* bash, read, write, edit — all it needs to code
+* open + inspect-media — changes your entire OS experience
+* I can access and inspect any type of file on the OS
+
+demo:
+* In download folder, find an image of ski cat, open it please
+* Take a picture with the webcam, open it and tell me what you see
+
+info:
+* Reuse Mirego slide 34 (row-groups) with twist: open + inspect-media on second line
+
+## Beat 9: Workflows live in skills, not the harness
+type: claim
+arc: solution
+notes:
+* Workflow should not be hardcoded in the harness
+* Skills own the workflows
+* One very strong skill can replace a whole coding harness
+
+info:
+* Reuse Mirego slide 35 (row-groups, Plan → Code Tasks)
+
+demo:
+* Generate a plan to build a clone of Super Mario Bros 1 level 1
+
+## Beat 10: Your Dream Harness with 3 Skills
+type: claim
+arc: solution
+notes:
+* skill-builder — a good skill builder that creates skills and converts to CLI
+* agent-builder — scope and reduce the responsibility of groups of skills
+* factory-builder — build the whole backbone of your factory (more than software factory)
+
+info:
+* Reuse Mirego slide 36 (columns: 3 meta-skills + example agent YAML)
+* Will rename system-builder → factory-builder on the slide
+
+## Beat 11: I work without leaving the workflow
+type: claim
+arc: proof
+notes:
+* Added voice and speech as a direct interface to the harness
+* I can do my workflow without leaving them
+* I can always jump back to harness when I want full visibility on steps took
+
+demo:
+* Start OS navigation, open Panic game, control avatar: move right 2sec, after 1sec hold space 1sec, then J to shoot 1sec
+* Find Balthazar assets in Petal Panic, find a picture of the tiger crouching and shooting on the first frame, do a copy in tmp and open it, now copy it 4 times 2 row by 2 col and recolor the orange fur to red green yellow and purple
+
+info:
+* Will provide raw image for visual
+* squid-companion speaks via watch and iphone
+
+## Beat 12: The whole stack, running 95% local
+type: claim
+arc: proof
+notes:
+* 100ms / 220tok on 5090 + Qwen 3.8 27b
+* STT and TTS models both under 100M parameters — run on the same GPU
+* 95% is local inference, use a 0 account for the big engineering deep debug
+
+
+
+
+
+visual:
+* Basic flow chart — rigstack → squid-os (tray → sponge/STT → local socket → squid-tts)
+
+
+info:
+* Need to look at the stack to understand organization for the flow chart
+* Keep it very basic — server: rigstack → host: squid-os (tray → harness sponge (stt) → local socket to squid | squid-os → call squid-tts to speak)
+
+## Beat 13: Your harness doesn't need to be smart. Your workflows and interfaces yes.
+type: transition
+arc: takeaway
+notes:
+* QR codes: Squid-OS repo, Rig-Stack repo, LinkedIn
+* Callback to the title — the harness is thin, the workflows are where the power is
+
+
+
+
+info:
+* Reuse Mirego final slide (columns: 3 QR codes — squid-os, rig-stack, linkedin)
+
