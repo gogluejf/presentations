@@ -39,6 +39,8 @@ visual:
 
 info:
 * Will provide squid-os logo + game hero avatar as reference for AI generation
+* Subtitles under each image: Rig Stack — 'I built an inference server to empower my OS with local AI' | Squid OS — 'The harness, how I control my OS' | Run N Gun — 'A game I'm building to prove it works'
+
 ## Beat 4: Personal vs Coding Agent?
 type: question
 arc: hook
