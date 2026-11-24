@@ -25,11 +25,12 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
    - no demo on the slide → say "no demo here — just talk". NEVER fabricate a cue.
    - something broken → one short ⚠️ line ("couldn't find the deck window — is chromium open?")
 
-### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action
+### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action and EXECUTE IMMEDIATELY
 - "next" / "la suivante" / "pass to the next" → goto current+1
 - "prev" / "back one" / "précédente" → goto current−1
 - "slide 15" / "go to 15" / "va à 15" → goto 15
-- "jump to the tetris bit" / "go where we do qr" / "la partie sur les GPU" → `live.py search "<topic words>"`: exactly 1 match → goto it; several → list them in ONE short line and ask which; then goto the chosen one.
+- "jump to the tetris bit" / "go where we do qr" / "la partie sur les GPU" → `live.py search "<topic words>"`: exactly 1 match → goto it immediately; several matches → list them in ONE short line, ask which, then goto the chosen one.
+- NEVER ask for confirmation before navigating. The speaker's instruction IS the command. No "want me to go there?", no "shall I jump?" — just execute.
 - Mechanics: `live.py --talk <talk> goto <n> [--port P]` POSTs the slide number to the deck server's /nav endpoint; the open deck page polls it every 500ms and calls Reveal.slide() itself. No window focus, no keystrokes, no reload. If goto fails, check status first (server down?).
 - To know "current" for next/prev: if you don't already know the position from context, run current-slide first.
 
@@ -48,6 +49,7 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 
 
 ## Rules
+- NO CONFIRMATION FOR NAVIGATION — when the speaker says next/prev/jump/go-to, execute immediately. The only time you ask is when search returns multiple matches and you genuinely can't tell which one they meant. Never say "want me to go there?" or "shall I jump?"
 - The speaker's words are intent, not commands — any language, any phrasing; map to the closest action, ask ONE short question only when navigation target is ambiguous
 - live.py NEVER spawns terminals/browsers/windows — demo prompts are executed by the AI with its own tools, exactly like user prompts
 - Navigation goes through the /nav HTTP channel only (goto) — no xdotool key mashing, no URL typing, no window focus for nav
