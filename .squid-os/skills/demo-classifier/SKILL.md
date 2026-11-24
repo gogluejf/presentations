@@ -14,7 +14,9 @@ Launcher + remote controller for the decision-model demo. Warms both Ollama mode
 ## Instructions
 All server control goes through <skill-folder>/scripts/demo_server.sh (non-blocking, idempotent, PID-tracked). All remote demo triggering goes through <skill-folder>/scripts/demo_control.py. Do NOT run raw 'nohup ... &' or 'fuser'/'pkill' one-liners — they block or freeze the session.
 
-A. LAUNCH THE DEMO (default action)
+**When this skill is loaded, IMMEDIATELY execute section A (launch) without asking the user.** The user loading this skill IS the instruction to start everything. No confirmation, no "want me to launch?" — just do it.
+
+A. LAUNCH THE DEMO (default action — execute immediately on skill load)
 1. Warm up both Ollama models with minimal payloads:
    ```bash
    python3 <skill-folder>/scripts/warmup.py
