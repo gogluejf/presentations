@@ -97,9 +97,15 @@ reference attachments.
 # 1. fresh chat (first asset only) or re-attach the talk's conversation
 python3 <skill-folder>/scripts/image_gen.py new-chat --chat-url "<CHAT_URL>"
 
-# 2. attach BOTH style references (clears stale chips first)
-python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/ref-squid-mark.png
-python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/ref-style-example.png
+# 2. attach style references (clears stale chips first)
+#    ALWAYS upload the art guide; then add the type-specific guide:
+#      ai-image (art/illustration) → guide-style-art.png (already covered)
+#      ai-image (icon)            → guide-style-art.png + guide-style-logo.png
+#      ai-image (chart)           → guide-style-art.png + guide-style-chart.png
+#      svg / screenshot reference → guide-style-diagram.png
+#      avatar / character         → guide-style-art.png + guide-style-squid-os-avatar.png
+python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/guide-style-art.png
+python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/<TYPE-SPECIFIC-GUIDE>.png
 
 # 3. send the prompt (built from a prompt style — see references/prompts/)
 python3 <skill-folder>/scripts/image_gen.py send --prompt "<PROMPT>" --chat-url "<CHAT_URL>"

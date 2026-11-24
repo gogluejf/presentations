@@ -58,7 +58,7 @@ the deck references draft/ at render time; the generated file is self-contained.
 **ai-image** — full procedure in `references/generate.md` (prerequisites, session reuse, per-step verification, failure table). The short form:
 1. Prereqs once per session: @skill:browser-use harness bootstrapped (daemon socket present), ChatGPT logged in via the visible Chrome window
 2. **One conversation per talk** — first asset: `new-chat`, save the resulting URL as the talk's `<chat-url>` (e.g. talks/<name>/.asset-chat-url); every later asset passes `--chat-url` so GPT matches prior deck images
-3. Per asset: `upload` BOTH reference images → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 120 --expected-srcs N` (N = unique large images so far in this conversation) → `download --output <registered file>` → `screenshot` + inspect_media to verify
+3. Per asset: `upload` guide-style-art.png ALWAYS + the type-specific guide (icon→guide-style-logo, chart→guide-style-chart, diagram→guide-style-diagram, avatar→guide-style-squid-os-avatar) → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 120 --expected-srcs N` (N = unique large images so far in this conversation) → `download --output <registered file>` → `screenshot` + inspect_media to verify
 4. Prompt styles (ALWAYS start from one, never freehand): `references/prompts/art.md` · `icon.md` · `chart.md` (chart: data stated explicitly, verify rendered numbers after download)
 5. Every prompt states: presentation-slide context, ref-consistency, design-system palette, explicit background (theme color OR alpha)
 
@@ -85,7 +85,7 @@ After ANY produced/imported raster image lands:
 - ID = <first-slide-id>-<name>; reusable across slides, name anchored to birth slide; -bg suffix for seamless variants
 - Pick backend by what the slide needs: crisp+editable → svg · data-accurate chart → svg/screenshot · conceptual chart/art/icon → ai-image · scannable code → qr
 - AI prompts always start from a prompt style (art/icon/chart) — never freehand; always state presentation context, ref-consistency, palette, and explicit background
-- Attach BOTH reference images before any ai-image generation
+- Attach guide-style-art.png ALWAYS + the type-specific guide (icon→logo, chart→chart, diagram→diagram, avatar→squid-os-avatar) before any ai-image generation
 - Verify rendered chart numbers against the prompt after download — regenerate on drift
 - After every raster: inspect_media + @tool:open for the user, then ASK about gradient-seamless (skip if alpha); never apply it arbitrarily
 - Design-system palette only: cream/gold/orange/green/red/dim — no off-palette hues
