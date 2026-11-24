@@ -17,11 +17,12 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 ### 2. Mid-talk: "help me" / "where am I" / "what am I demoing?" (any language, any phrasing)
 1. `live.py --talk <talk> current-slide` — returns the current slide number (via server `/pos`).
 2. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
-3. Reply PUNCHY — max ~6 lines, glanceable in 5 seconds:
+3. Reply PUNCHY — max ~8 lines, glanceable in 5 seconds:
    - line 1: 📍 Slide N — Title
-   - demo as numbered short phrases (verb first, no full sentences)
+   - **Demos:** header, then numbered short phrases (verb first, no full sentences)
+   - **Notes:** header, then bullet list with each note summarized to ≤5 words
    - one italic one-liner (joke/bridge for the audience), max 1 line
-   - no demo on the slide → say "no demo here — just talk". NEVER fabricate a cue.
+   - no demo on the slide → omit the Demos section entirely; say "no demo here — just talk" instead
    - something broken → one short ⚠️ line ("server not responding — is chromium open?")
 
 ### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action and EXECUTE IMMEDIATELY
