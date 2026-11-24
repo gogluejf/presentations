@@ -5,7 +5,7 @@ Usage:
   live.py --talk TALK serve [--port 8470]      start server + open chromium --app
   live.py --talk TALK stop                     stop server
   live.py --talk TALK status                   running? + HTTP probe
-  live.py --talk TALK current-slide            screenshot the deck window (AI reads the number)
+  live.py --talk TALK current-slide            get current slide number from /pos
   live.py --talk TALK slide N                  print slide N: title, notes, demos+prompts
   live.py --talk TALK goto N                   jump the open deck to slide N (via /nav)
   live.py --talk TALK search "topic words"     find slides by title/content text
@@ -24,7 +24,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.pare
 import talk_json as tj
 
 ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent / "engine"
-OS_VISION = Path.home() / ".config/squid-os/skills/os-vision/scripts/os_vision.py"
 
 
 def _open_in_chromium(url: str):
@@ -78,34 +77,25 @@ def cmd_status(args):
 
 
 def cmd_current_slide(args):
-    """Find the deck window and screenshot it. The AI inspects the image,
-    reads the bottom-right slide number, then runs: live.py slide <n>."""
+    """Get the current slide number from the server's /pos endpoint."""
+    port = args.port or 8470
     result = subprocess.run(
-        ["python3", str(OS_VISION), "find", "Presentation"],
-        capture_output=True, text=True
+        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/pos"],
+        capture_output=True, text=True, timeout=10
     )
     if result.returncode != 0:
-        print("Could not find presentation window", file=sys.stderr)
+        print(f"Could not reach server at port {port}", file=sys.stderr)
         sys.exit(1)
-    windows = json.loads(result.stdout)
-    matches = windows.get("matches", [])
-    if not matches:
-        print("No presentation window found — is chromium --app open?", file=sys.stderr)
+    try:
+        data = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        print("Server returned invalid JSON from /pos", file=sys.stderr)
         sys.exit(1)
-    win_id = matches[0]["id"]
-
-    result = subprocess.run(
-        ["python3", str(OS_VISION), "screenshot", "--id", str(win_id)],
-        capture_output=True, text=True
-    )
-    if result.returncode != 0:
-        print(f"Screenshot failed: {result.stderr}", file=sys.stderr)
+    slide = data.get("slide")
+    if not slide:
+        print("Server has no position yet — is the deck page open?", file=sys.stderr)
         sys.exit(1)
-    shot = json.loads(result.stdout)
-    screenshot_path = shot["path"]
-    print(f"Screenshot: {screenshot_path}")
-    print(f"Inspect {screenshot_path} to read the slide number (bottom-right).")
-    print(f"Then run: live.py --talk {args.talk} slide <n>")
+    print(slide)
 
 
 def cmd_slide(args):
@@ -295,7 +285,8 @@ def main():
     p = sub.add_parser("status")
     p.add_argument("--port", type=int, default=8470)
 
-    sub.add_parser("current-slide")
+    p = sub.add_parser("current-slide", help="get current slide number from /pos")
+    p.add_argument("--port", type=int, default=8470)
 
     p = sub.add_parser("slide", help="print one slide's title/demos/notes by number")
     p.add_argument("n", type=int)

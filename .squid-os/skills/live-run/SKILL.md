@@ -15,15 +15,14 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 3. Load this skill once at talk start; it stays in context for the whole talk.
 
 ### 2. Mid-talk: "help me" / "where am I" / "what am I demoing?" (any language, any phrasing)
-1. `live.py --talk <talk> current-slide` — finds the deck window (os-vision), screenshots it, prints the path + instruction.
-2. Inspect that screenshot yourself (inspect_media). The slide number is bottom-right of the slide.
-3. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
-4. Reply PUNCHY — max ~6 lines, glanceable in 5 seconds:
+1. `live.py --talk <talk> current-slide` — returns the current slide number (via server `/pos`).
+2. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
+3. Reply PUNCHY — max ~6 lines, glanceable in 5 seconds:
    - line 1: 📍 Slide N — Title
    - demo as numbered short phrases (verb first, no full sentences)
    - one italic one-liner (joke/bridge for the audience), max 1 line
    - no demo on the slide → say "no demo here — just talk". NEVER fabricate a cue.
-   - something broken → one short ⚠️ line ("couldn't find the deck window — is chromium open?")
+   - something broken → one short ⚠️ line ("server not responding — is chromium open?")
 
 ### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action and EXECUTE IMMEDIATELY
 - "next" / "la suivante" / "pass to the next" → goto current+1
@@ -53,6 +52,6 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 - The speaker's words are intent, not commands — any language, any phrasing; map to the closest action, ask ONE short question only when navigation target is ambiguous
 - live.py NEVER spawns terminals/browsers/windows — demo prompts are executed by the AI with its own tools, exactly like user prompts
 - Navigation goes through the /nav HTTP channel only (goto) — no xdotool key mashing, no URL typing, no window focus for nav
-- current-slide screenshot inspection is done by the AI (inspect_media), never by OCR in the script
+- current-slide uses the server's /pos endpoint (no screenshots, no os-vision) — the deck page reports its position on every slide change
 - Punchy readback: max ~6 lines, glanceable in 5 seconds; never fabricate a demo cue; if broken, one short ⚠️ line
 - Server lifecycle only via serve/stop (daemonized wrapper scripts) — never run server.py directly or foreground

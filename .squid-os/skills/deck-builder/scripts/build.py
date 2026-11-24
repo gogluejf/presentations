@@ -166,7 +166,7 @@ def _get_footer():
         })
         .catch(function () {});
     }, 500);
-    Reveal.on('slideschanged', reportPos);
+    Reveal.on('slidechanged', reportPos);
     window.addEventListener('load', reportPos);
   })();
 </script>
