@@ -29,6 +29,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent.parent / "engine" / "lib"))
 import talk_json as tj
 
+ENGINE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent / "engine"
+
 LAYOUTS = ["cover", "bio", "single-image", "columns", "title-rows",
            "full-screen", "code-steps", "row-groups"]
 
@@ -173,8 +175,8 @@ def _content_cover(a):
     c = {"title": a.title or ""}
     if not c["title"].strip():
         raise ValueError("cover: --title is required")
-    if a.image:
-        c["image"] = a.image
+    # logo comes from engine chrome by default; override with --image if needed
+    c["image"] = a.image or "squid-logo"
     if a.subtext:
         c["subtext"] = a.subtext
     return c
@@ -186,10 +188,9 @@ def _content_bio(a):
         raise ValueError("bio: --name is required")
     if getattr(a, "item", None):
         c["items"] = a.item
-    if a.image:
-        c["image"] = a.image
-    if a.qr:
-        c["qr"] = a.qr
+    # avatar + QR come from engine chrome by default; override if needed
+    c["image"] = a.image or "jf-avatar-crop"
+    c["qr"] = a.qr or "qr-linkedin"
     return c
 
 
@@ -321,6 +322,19 @@ def cmd_init(args):
         print(f"Refusing to init: {talk_path} already exists", file=sys.stderr)
         sys.exit(1)
     data = tj.new_talk(args.title)
+    # Instantiate engine chrome assets (footer mark, cover logo, bio avatar)
+    import shutil
+    tpl_images = ENGINE_DIR / "template-deck" / "images"
+    img_dir = Path(args.talk) / "assets" / "images"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    data["assets"] = {}
+    for f in sorted(tpl_images.iterdir()) if tpl_images.exists() else []:
+        if not f.is_file():
+            continue
+        shutil.copy2(f, img_dir / f.name)
+        aid = f.stem
+        data["assets"][aid] = {"file": f"assets/images/{f.name}", "prompt": "", "type": "provided"}
+        print(f"  + {aid} ({f.name})")
     tj.save(args.talk, data)
     print(f"Initialized {talk_path} ({args.title!r})")
 
@@ -398,15 +412,15 @@ def _add_reveal(p):
 
 
 def _add_cover_args(p):
-    p.add_argument("--image", default=None, help="Logo asset id")
+    p.add_argument("--image", default=None, help="Logo asset id (default: squid-logo from engine chrome)")
     p.add_argument("--subtext", default=None, help="Dim line under the title")
 
 
 def _add_bio_args(p):
     p.add_argument("--name", default=None, help="Speaker name (required)")
     p.add_argument("--item", action="append", help="Credential line (repeatable)")
-    p.add_argument("--image", default=None, help="Avatar asset id")
-    p.add_argument("--qr", default=None, help="QR asset id")
+    p.add_argument("--image", default=None, help="Avatar asset id (default: jf-avatar-crop from engine chrome)")
+    p.add_argument("--qr", default=None, help="QR asset id (default: qr-linkedin)")
 
 
 def _add_single_image_args(p):

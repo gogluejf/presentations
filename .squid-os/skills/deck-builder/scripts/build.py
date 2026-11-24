@@ -176,11 +176,18 @@ def _get_footer():
 
 
 def _copy_assets(talk_dir, deck_dir, data=None):
-    """Copy assets into deck/images/ based on registry or folder contents."""
+    """Copy assets into deck/images/: engine chrome first, then talk assets on top."""
     images_dir = deck_dir / "images"
     images_dir.mkdir(exist_ok=True)
     import shutil
-    
+
+    # Engine chrome (footer mark, cover logo, bio avatar) — every talk gets these
+    tpl_images = ENGINE_DIR / "template-deck" / "images"
+    if tpl_images.exists():
+        for f in tpl_images.iterdir():
+            if f.is_file():
+                shutil.copy2(f, images_dir / f.name)
+
     # If we have a registry, copy only registered assets
     if data and "assets" in data:
         for asset_id, asset in data["assets"].items():

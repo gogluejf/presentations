@@ -22,10 +22,12 @@ slide.py layouts                        # no --talk needed
 
 Common flags (all layouts): `--title "..."`, `--ai-notes "..."`.
 
+**Chrome assets** — `slide.py init` instantiates the engine chrome set (`engine/template-deck/images/`) into every new talk: `squid-mark` (footer), `squid-logo` (cover default), `jf-avatar-crop` (bio avatar default), `qr-linkedin` (bio QR default). Cover/bio use them automatically — pass `--image`/`--qr` only to override.
+
 | Layout | Flags |
 |--------|-------|
-| cover | `--image ID` · `--subtext TEXT` (title comes from `--title`) |
-| bio | `--name TEXT` (req) · `--item TEXT` (repeatable) · `--image ID` · `--qr ID` |
+| cover | `--image ID` (default: squid-logo) · `--subtext TEXT` (title comes from `--title`) |
+| bio | `--name TEXT` (req) · `--item TEXT` (repeatable) · `--image ID` (default: jf-avatar-crop) · `--qr ID` (default: qr-linkedin) |
 | single-image | `--image ID` (req) · `--reveal all\|step` |
 | columns | `--col SPEC` (repeatable) · `--weight N` (per col) · `--width auto\|N%` · `--reveal` |
 | title-rows | `--row TEXT` (repeatable, max 4) · `--reveal` |

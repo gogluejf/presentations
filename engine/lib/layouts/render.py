@@ -33,7 +33,11 @@ def _img(path, data=None):
     if "/" not in path and data and "assets" in data:
         asset = data["assets"].get(path)
         if asset:
-            return Path(asset["file"]).name
+            fname = Path(asset["file"]).name
+            # registry entry without extension → the id IS the filename stem
+            if "." not in fname:
+                fname = f"{path}.png"
+            return fname
     # If it's a path, just return the basename
     if "/" in path:
         return Path(path).name
