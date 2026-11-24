@@ -72,7 +72,18 @@ notes:
 visual:
 * AI-generated logo wall — opencode, claude code, deepseek, codex, cursor, pi, hermes — visually attractive, representing the overwhelming offer
 
-## Beat 5: The secret cost of your harness and cloud AI
+## Beat 5: Your harness does 2 jobs
+type: story
+arc: problem
+notes:
+* Job 1: manage the execution — tools, MCP, agent management, skills, inference loop
+* Job 2: manage the behavior — system prompts, workflows hardcoded in tools
+* Today both are stuffed into one product you rent
+
+visual:
+* Two columns — Left: image of interconnected pipes and valves (industrial plumbing style, dark background), title "Manage the execution", items: tools · MCP · agents · skills · inference loop | Right: image of a stack of documents with highlighted lines and arrows between them (rulebook/flowchart style, dark background), title "Manage the behavior", items: system prompts · hardcoded workflows · instructions
+
+## Beat 6: The secret cost of your harness and cloud AI
 type: claim
 arc: problem
 notes:
@@ -97,7 +108,7 @@ demo:
 info:
 * Same as Terra beat 7 — visuals from Mirego presentation
 
-## Beat 6: Pick your poison
+## Beat 7: Pick your poison
 type: claim
 arc: problem
 notes:
@@ -112,7 +123,7 @@ notes:
 info:
 * Reuse Mirego slide 20 'Local vs Cloud Trade-Offs' (columns layout)
 
-## Beat 7: 95% of what you do daily runs on local AI
+## Beat 8: 95% of what you do daily runs on local AI
 type: claim
 arc: solution
 notes:
@@ -127,7 +138,7 @@ notes:
 visual:
 * Two-column task list — Local (95%): architecture, refactor, OS interaction, debug, scripts, skills composition, investigate code | Cloud (5%): deep code reasoning, deep architecture, large refactoring, obscure libraries
 
-## Beat 8: Cloud is not as fast as you think
+## Beat 9: Cloud is not as fast as you think
 type: claim
 arc: proof
 notes:
@@ -144,7 +155,7 @@ visual:
 * Two numbers big on screen: '60 tok/s' and '3-10 sec TTFT' — that's the cloud baseline
 
 
-## Beat 9: Is local for you?
+## Beat 10: Is local for you?
 type: question
 arc: solution
 notes:
@@ -164,7 +175,7 @@ demo:
 * Load os-voice skills
 * Find the ski cat picture in my download folder and open it
 
-## Beat 10: Where local AI might fall short
+## Beat 11: Where local AI might fall short
 type: claim
 arc: solution
 notes:
@@ -179,7 +190,7 @@ notes:
 visual:
 * Two-panel comparison — Left: Claude logo pointing to a fleet of agent icons (swarm, parallel, rented) | Right: PI logo pointing to interlocking cogs (architecture layer, built by you, deterministic)
 
-## Beat 11: Two types of local AI
+## Beat 12: Two types of local AI
 type: claim
 arc: proof
 notes:
@@ -199,7 +210,7 @@ demo:
 * Start OS navigation, open Panic game, control avatar: move right 2sec, after 1sec hold space 1sec, then J to shoot 1sec
 * Start the demo classifier skill
 
-## Beat 12: On local, options are limited...
+## Beat 13: On local, options are limited...
 type: claim
 arc: proof
 notes:
@@ -222,7 +233,7 @@ visual:
 info:
 * Visual: intelligence index chart — user will provide
 
-## Beat 13: You already have half the stack
+## Beat 14: You already have half the stack
 type: claim
 arc: proof
 notes:
@@ -239,7 +250,7 @@ notes:
 visual:
 * Table 5 rows (most expensive top): RTX 5090 220tok/s 240k ctx ~$15k | Mac Studio 128GB 25tok/s 1M ctx ~$7k | AMD RX 9700 165tok/s 262k ctx ~$3k | PS5 16tok/s 48k ctx <$1k | Your laptop (desktop icon) — 'runs utilities' 3GB RAM $0
 
-## Beat 14: The VRAM budget
+## Beat 15: The VRAM budget
 type: claim
 arc: proof
 notes:
@@ -256,7 +267,7 @@ visual:
 info:
 * Reuse Mirego slide 21 (single-image, vram-distribution-bg)
 
-## Beat 15: Limited VRAM? We squeeze it in.
+## Beat 16: Limited VRAM? We squeeze it in.
 type: claim
 arc: proof
 notes:
@@ -273,7 +284,7 @@ visual:
 info:
 * Reuse Mirego slide 22 (single-image, quantization-bf16-nvfp4-bg)
 
-## Beat 16: How to setup your machine
+## Beat 17: How to setup your machine
 type: story
 arc: proof
 notes:
@@ -288,7 +299,7 @@ notes:
 visual:
 * Terminal screenshots: ollama install, hex install, TTS install — clean CLI lines
 
-## Beat 17: Lightweight harness beats heavy harness
+## Beat 18: Lightweight harness beats heavy harness
 type: claim
 arc: proof
 notes:
@@ -303,7 +314,7 @@ notes:
 info:
 * Reuse Terra beat 8 slide (row-groups: bash/read/write/edit + open/inspect-media)
 
-## Beat 18: Squeeze max value from a small model
+## Beat 19: Squeeze max value from a small model
 type: claim
 arc: proof
 notes:
@@ -322,7 +333,7 @@ visual:
 demo:
 * Show me the script name of the QR code skill, very basic just the name of the scripts (QR code part 2 — proves deterministic scripts are predictable, low token, operable by smaller models)
 
-## Beat 19: Build your workflow, not your subscription
+## Beat 20: Build your workflow, not your subscription
 type: claim
 arc: proof
 notes:
@@ -342,7 +353,7 @@ demo:
 info:
 * Reuse Mirego slide 35 (row-groups, Plan → Code Tasks)
 
-## Beat 20: Local AI is...
+## Beat 21: Local AI is...
 type: transition
 arc: takeaway
 notes:
@@ -361,7 +372,7 @@ visual:
 info:
 * Reuse Mirego slide 46 layout (row-groups, bigtitle style, step reveal)
 
-## Beat 21: Now go break something local. It's free.
+## Beat 22: Now go break something local. It's free.
 type: transition
 arc: takeaway
 notes:
