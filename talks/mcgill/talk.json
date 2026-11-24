@@ -7,7 +7,7 @@
       "content": {
         "title": "Running AI Locally: Myths vs. Reality",
         "image": "squid-logo",
-        "subtext": "[Local AI|gold] · McHacks 2026"
+        "subtext": "[Local AI|gold] \u00b7 McHacks 2026"
       },
       "title": "Running AI Locally: Myths vs. Reality"
     },
@@ -15,7 +15,7 @@
       "id": 2,
       "layout": "bio",
       "content": {
-        "name": "JF René",
+        "name": "JF Ren\u00e9",
         "items": [
           "Tech Advisor",
           "Former CTO",
@@ -70,8 +70,8 @@
     "s3-rigstack": {
       "file": "assets/images/s3-rigstack.png",
       "type": "ai-image",
-      "bg": "alpha",
-      "prompt": "",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek desktop gaming rig tower with a large GPU / graphics card visible through a glass side panel, glowing subtly, representing a local AI inference server.\n\nStyle: match the attached reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set.\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the rig centered, clean and simple, generous negative space around it. The words 'RIG STACK' rendered large and clear as the focal text above or beside the rig. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Rig Stack is my local inference server \u2014 it serves local models on my own hardware. The visual should feel like a neat, powerful personal machine, not a data center.",
       "refs": [
         "draft/data/s3-rigstack-notes.txt",
         "draft/data/s3-rigstack-reference.png"
@@ -80,8 +80,8 @@
     "s3-runngun": {
       "file": "assets/images/s3-runngun.png",
       "type": "ai-image",
-      "bg": "alpha",
-      "prompt": "",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a dynamic hero character from a top-down arcade shooter game, in the exact style of the attached reference character (pixel-art gunslinger with red costume, black mask, rose and white plume, gold revolver) \u2014 but rendered as a clean presentation illustration matching our deck's visual identity.\n\nStyle: match the attached deck reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK slide image made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). The character keeps her own red/black costume colors from the reference, but the overall scene uses the deck palette. Keep the palette tight.\n\nComposition: the character in an action pose (aiming/shooting) centered or slightly off-center, with the words 'RUN N GUN' rendered large and clear as the focal text. Generous negative space so slide text can sit nearby. Focal point uncluttered.\n\nBrand: the gold squid mark may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Run N Gun is a game I'm building to prove local AI works \u2014 a top-down shooter where a local model controls the character. The visual should feel like a polished game hero shot for a presentation.",
       "refs": [
         "draft/data/s3-runngun-reference.png"
       ]
@@ -90,10 +90,25 @@
       "file": "assets/images/s3-squidos.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek modern laptop, open and facing the viewer, with a glowing gold squid mark centered in the middle of its screen \u2014 representing an AI harness running on the machine.\n\nStyle: match the attached reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK and RUN N GUN slide images made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the laptop centered, clean and simple, generous negative space around it. The words 'SQUID OS' rendered large and clear as the focal text above or beside the laptop. The gold squid mark glows in the center of the laptop screen. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: use the attached gold squid mark accurately for the on-screen glow. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Squid OS is the harness I built to control my operating system with local AI. The visual should feel like a personal machine empowered by an AI layer, consistent with the RIG STACK inference-server image.",
       "refs": [
         "draft/data/s3-squidos-notes.txt"
       ]
+    },
+    "qr-linkedin": {
+      "file": "assets/images/qr-linkedin.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-mark": {
+      "file": "assets/images/squid-mark.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "jf-avatar-crop": {
+      "file": "assets/images/jf-avatar-crop.png",
+      "prompt": "",
+      "type": "provided"
     }
   }
 }
