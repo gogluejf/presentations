@@ -15,7 +15,7 @@ Subcommands:
   new-chat   [--chat-url URL]              navigate to chatgpt.com (fresh chat) or an existing conversation
   upload     --file /abs/path.png          attach ONE reference image to the composer (clears stale chips first)
   send       --prompt "..." [--chat-url URL]
-  wait       [--timeout 60] [--expected-srcs N]
+  wait       [--timeout 90] [--max-total 270] [--expected-srcs N]
   download   --output /path/file.png
   screenshot --output /tmp/shot.png
 """
@@ -176,8 +176,13 @@ JS_IMG_COUNT = r"""
 (() => {
   const imgs=[...document.querySelectorAll('img')].filter(i=>{const r=i.getBoundingClientRect();return r.width>80&&r.height>80;});
   const srcs=new Set(imgs.map(i=>i.src));
+  // 'generating' via stop-button is UNRELIABLE (ChatGPT DOM changes) — kept for
+  // reference only. Completion is detected by: a new unique image present AND
+  // the composer input empty (see cmd_wait). Do not gate on this flag alone.
   const generating=!!document.querySelector('.stop-button, [data-testid*="generating"], button[aria-label*="Stop"], [data-testid*="stop"]');
-  return JSON.stringify({count:imgs.length, uniqueSrcs:srcs.size, generating});
+  const el=document.querySelector('[contenteditable="true"],textarea');
+  const inputLen=el?(el.innerText||el.value||'').length:0;
+  return JSON.stringify({count:imgs.length, uniqueSrcs:srcs.size, generating, inputLen});
 })()
 """
 
@@ -374,18 +379,18 @@ def cmd_wait(args):
     sid = h.attach_chatgpt()
     start = time.time()
     poll = 0
-    while time.time() - start < args.timeout:
+    while time.time() - start < args.max_total:
         poll += 1
         info = h.js(JS_IMG_COUNT, sid)
         d = json.loads(info) if info else {}
         elapsed = int(time.time() - start)
         print(f"poll {poll} ({elapsed}s): {info}", flush=True)
-        if not d.get("generating") and d.get("uniqueSrcs", 0) >= expected:
+        # Completion = a new unique image is present AND the composer is empty.
+        # (The 'generating' stop-button flag is unreliable in current ChatGPT DOM.)
+        if d.get("uniqueSrcs", 0) >= expected and d.get("inputLen", 99) <= 2:
             print(f"DONE: Generation complete after {elapsed}s"); return
-        if not d.get("generating"):
-            print(f"Generation stopped at {elapsed}s (uniqueSrcs={d.get('uniqueSrcs')})."); return
         time.sleep(5)
-    print(f"TIMEOUT after {args.timeout}s", file=sys.stderr); sys.exit(1)
+    print(f"GAVE UP after {args.max_total}s total - image may still be generating; re-run wait.", file=sys.stderr); sys.exit(1)
 
 
 def cmd_download(args):
@@ -425,7 +430,7 @@ def main():
     p = sub.add_parser("new-chat"); p.add_argument("--chat-url")
     p = sub.add_parser("upload"); p.add_argument("--file", required=True)
     p = sub.add_parser("send"); p.add_argument("--prompt", required=True); p.add_argument("--chat-url")
-    p = sub.add_parser("wait"); p.add_argument("--timeout", type=int, default=60); p.add_argument("--expected-srcs", type=int)
+    p = sub.add_parser("wait"); p.add_argument("--timeout", type=int, default=90); p.add_argument("--max-total", type=int, default=270); p.add_argument("--expected-srcs", type=int)
     p = sub.add_parser("download"); p.add_argument("--output", required=True)
     p = sub.add_parser("screenshot"); p.add_argument("--output", required=True)
     args = parser.parse_args()

@@ -16,7 +16,7 @@ notes:
 * Title + name on screen
 * No speech, just let it land for 5 seconds
 
-## Beat 2: I'm an ex-CTO, strongly ADHD and obsessed with UX
+## Beat 2: I'm an ex-CTO, a builder and I'm obsessed with UX
 type: personal
 arc: hook
 notes:

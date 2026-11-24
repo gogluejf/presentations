@@ -177,26 +177,82 @@ def _data_dir(talk):
     return Path(talk) / "draft" / "data"
 
 
+_KINDS = ("reference", "data", "notes")
+
+
+def _ref_filename(asset_id, kind, ext):
+    """Deterministic name for a provided context file: <asset-id>-<kind><ext>."""
+    return f"{asset_id}-{kind}{ext}"
+
+
+def _record_ref(data, asset_id, rel_name):
+    """Link a draft/data file to its asset in the registry (single source of truth)."""
+    data.setdefault("assets", {}).setdefault(asset_id, {})["refs"] = \
+        list(dict.fromkeys((data["assets"][asset_id].get("refs") or []) + [rel_name]))
+
+
 def cmd_provide_file(args):
     src = Path(args.src).expanduser().resolve()
     if not src.exists():
         print(f"error: source file not found: {src}", file=sys.stderr)
         sys.exit(1)
-    name = args.name or src.name
+
+    data = tj.load(args.talk)
     dest_dir = _data_dir(args.talk)
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / name
-    shutil.copy2(src, dest)
-    print(f"Provided: {dest} ({dest.stat().st_size} bytes)")
+
+    if args.for_asset:
+        # Deterministic naming + registry link: <asset-id>-<kind>.<ext>
+        if args.for_asset not in data.get("assets", {}):
+            print(f"error: asset '{args.for_asset}' is not registered. Register it first.",
+                  file=sys.stderr)
+            sys.exit(1)
+        kind = args.kind or "reference"
+        if kind not in _KINDS:
+            print(f"error: --kind must be one of {', '.join(_KINDS)}", file=sys.stderr)
+            sys.exit(1)
+        name = args.name or _ref_filename(args.for_asset, kind, src.suffix.lower())
+        dest = dest_dir / name
+        shutil.copy2(src, dest)
+        _record_ref(data, args.for_asset, f"draft/data/{name}")
+        tj.validate(data)
+        tj.save(args.talk, data)
+        print(f"Provided: {dest} ({dest.stat().st_size} bytes) → linked to asset '{args.for_asset}'")
+    else:
+        name = args.name or src.name
+        dest = dest_dir / name
+        shutil.copy2(src, dest)
+        print(f"Provided: {dest} ({dest.stat().st_size} bytes)")
+        print("Not linked to an asset. Use --for <asset-id> to attach it to a specific asset.")
     print("The AI inspects provided data before generating — it feeds ai-image uploads, svg/screenshot context, and qr targets.")
 
 
 def cmd_provide_text(args):
+    data = tj.load(args.talk)
     dest_dir = _data_dir(args.talk)
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / f"{args.name}.txt"
-    dest.write_text(args.text.rstrip() + "\n")
-    print(f"Provided: {dest}")
+
+    if args.for_asset:
+        if args.for_asset not in data.get("assets", {}):
+            print(f"error: asset '{args.for_asset}' is not registered. Register it first.",
+                  file=sys.stderr)
+            sys.exit(1)
+        kind = args.kind or "notes"
+        if kind not in _KINDS:
+            print(f"error: --kind must be one of {', '.join(_KINDS)}", file=sys.stderr)
+            sys.exit(1)
+        stem = args.name or _ref_filename(args.for_asset, kind, "")
+        dest = dest_dir / f"{stem}.txt"
+        dest.write_text(args.text.rstrip() + "\n")
+        _record_ref(data, args.for_asset, f"draft/data/{dest.name}")
+        tj.validate(data)
+        tj.save(args.talk, data)
+        print(f"Provided: {dest} → linked to asset '{args.for_asset}'")
+    else:
+        dest = dest_dir / f"{args.name}.txt"
+        dest.write_text(args.text.rstrip() + "\n")
+        print(f"Provided: {dest}")
+        print("Not linked to an asset. Use --for <asset-id> to attach it to a specific asset.")
 
 
 def cmd_list_data(args):
@@ -204,13 +260,108 @@ def cmd_list_data(args):
     if not d.exists():
         print("No provided data yet. Use provide-file / provide-text.")
         return
-    files = sorted(d.iterdir())
+    files = sorted(f for f in d.iterdir() if f.is_file())
     if not files:
         print("No provided data yet. Use provide-file / provide-text.")
         return
+
+    data = tj.load(args.talk)
+    # Map file → asset from the registry (source of truth), fallback to name prefix.
+    file_to_asset = {}
+    for asset_id, asset in data.get("assets", {}).items():
+        for ref in asset.get("refs") or []:
+            file_to_asset[Path(ref).name] = asset_id
+
+    linked, unlinked = [], []
     for f in files:
-        if f.is_file():
-            print(f"  {f.name:<40} {f.stat().st_size} bytes")
+        size = f.stat().st_size
+        owner = file_to_asset.get(f.name)
+        if owner:
+            linked.append((owner, f.name, size))
+        else:
+            prefix = f.name.split("-")[0] + "-" + f.name.split("-")[1] if f.name.count("-") >= 1 else None
+            guess = prefix if prefix in data.get("assets", {}) else None
+            if guess:
+                linked.append((guess, f.name, size))
+            else:
+                unlinked.append((f.name, size))
+
+    if linked:
+        print("Linked to assets:")
+        by_asset = {}
+        for owner, name, size in linked:
+            by_asset.setdefault(owner, []).append((name, size))
+        for owner in sorted(by_asset):
+            print(f"  [{owner}]")
+            for name, size in by_asset[owner]:
+                print(f"    {name:<40} {size} bytes")
+    if unlinked:
+        print("Unlinked (general context):")
+        for name, size in unlinked:
+            print(f"  {name:<40} {size} bytes")
+
+
+def _slide_bg_colors(talk_dir, variant="A"):
+    """Read the slide bg gradient colors for a variant from the built CSS.
+
+    Falls back to variant A defaults if the deck hasn't been built yet.
+    """
+    import re
+    css = Path(talk_dir) / "deck" / "css" / "style.css"
+    defaults = {"A": ("#231924", "#251b26"), "B": ("#1e1420", "#231924"),
+                "C": ("#251b26", "#2a1f28")}
+    if not css.exists():
+        return defaults.get(variant, defaults["A"])
+    text = css.read_text()
+    top = re.search(rf"--bg-{variant.lower()}-top:\s*(#[0-9a-fA-F]{{6}})", text)
+    bot = re.search(rf"--bg-{variant.lower()}-bot:\s*(#[0-9a-fA-F]{{6}})", text)
+    return ((top.group(1) if top else defaults[variant][0]),
+            (bot.group(1) if bot else defaults[variant][1]))
+
+
+def cmd_edit(args):
+    data = tj.load(args.talk)
+    if "assets" not in data or args.id not in data["assets"]:
+        print(f"error: asset '{args.id}' not found", file=sys.stderr)
+        sys.exit(1)
+    asset = data["assets"][args.id]
+    talk_dir = Path(args.talk)
+    src = talk_dir / asset["file"]
+    if not src.exists():
+        print(f"error: asset file missing on disk: {src}", file=sys.stderr)
+        sys.exit(1)
+
+    if args.method == "bg-match":
+        # Determine the slide bg variant: explicit flag, else the first slide
+        # that uses this asset, else A.
+        variant = args.bg_variant
+        if not variant:
+            variant = "A"
+            for s in data["slides"]:
+                content = json.dumps(s.get("content", {}))
+                if args.id in content:
+                    variant = s.get("bg", "A")
+                    break
+        top, bot = _slide_bg_colors(talk_dir, variant)
+        script = Path(__file__).resolve().parent / "bg_match.py"
+        cmd = [sys.executable, str(script), str(src), str(src),
+               "--top", top, "--bot", bot]
+        if args.lo is not None:
+            cmd += ["--lo", str(args.lo)]
+        if args.hi is not None:
+            cmd += ["--hi", str(args.hi)]
+        if args.feather is not None:
+            cmd += ["--feather", str(args.feather)]
+        result = subprocess.run(cmd, text=True)
+        sys.exit(result.returncode)
+
+    elif args.method == "gradient":
+        print("gradient-seamless is a manual recipe — see references/gradient-seamless.md.")
+        print(f"Input: {src}")
+        return
+
+    print(f"error: unknown edit method '{args.method}'", file=sys.stderr)
+    sys.exit(1)
 
 
 def cmd_remove(args):
@@ -257,19 +408,37 @@ def main():
     p.add_argument("--id", required=True, help="Asset ID")
     p.add_argument("--purge", action="store_true", help="Also delete the file on disk")
 
+    p = sub.add_parser("edit", help="Post-process an asset's image (bg-match, gradient)")
+    p.add_argument("--id", required=True, help="Asset ID")
+    p.add_argument("--method", required=True, choices=["bg-match", "gradient"],
+                   help="bg-match = recolor bg to exact slide gradient; gradient = seamless recipe (manual)")
+    p.add_argument("--bg-variant", choices=["A", "B", "C"], default=None,
+                   help="Slide bg variant (default: auto from the slide using this asset, else A)")
+    p.add_argument("--lo", type=float, default=None, help="bg-match: dist below = background (default 25)")
+    p.add_argument("--hi", type=float, default=None, help="bg-match: dist above = content (default 60)")
+    p.add_argument("--feather", type=float, default=None, help="bg-match: seam blur radius (default 3)")
+
     p = sub.add_parser("provide-file", help="Copy a file into draft/data/ (generation context)")
     p.add_argument("--src", required=True, help="Source file path")
-    p.add_argument("--name", default=None, help="Name inside draft/data/ (default: source name)")
+    p.add_argument("--for", dest="for_asset", default=None, metavar="ASSET-ID",
+                   help="Link to a registered asset; names the file <asset-id>-<kind>.<ext>")
+    p.add_argument("--kind", choices=list(_KINDS), default=None,
+                   help="Context kind with --for (default: reference for files, notes for text)")
+    p.add_argument("--name", default=None, help="Override the destination filename")
 
     p = sub.add_parser("provide-text", help="Save provided text as draft/data/<name>.txt")
-    p.add_argument("--name", required=True, help="File stem (e.g. brand-context)")
+    p.add_argument("--name", default=None, help="File stem (default: derived from --for + kind)")
+    p.add_argument("--for", dest="for_asset", default=None, metavar="ASSET-ID",
+                   help="Link to a registered asset; names the file <asset-id>-<kind>.txt")
+    p.add_argument("--kind", choices=list(_KINDS), default=None,
+                   help="Context kind with --for (default: notes)")
     p.add_argument("--text", required=True, help="The text content")
 
     sub.add_parser("list-data", help="List provided context in draft/data/")
 
     args = parser.parse_args()
     {"list": cmd_list, "register": cmd_register, "set-prompt": cmd_set_prompt,
-     "generate": cmd_generate, "remove": cmd_remove,
+     "generate": cmd_generate, "remove": cmd_remove, "edit": cmd_edit,
      "provide-file": cmd_provide_file, "provide-text": cmd_provide_text,
      "list-data": cmd_list_data}[args.cmd](args)
 

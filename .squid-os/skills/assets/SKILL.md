@@ -28,24 +28,23 @@ python3 <skill-folder>/scripts/assets.py --talk talks/<name> register --id <firs
 
 Source material you provide to steer generation lives in `<talk>/draft/data/` —
 a PRIVATE working folder, NEVER shipped to the deck (deck-builder copies only
-`assets/`). One file = one thing: text saved as `.txt`, other files copied
-as-is (CSVs, reference PNGs, anything). Name files for their content
-(`latency.csv`, not `file1.csv`) — the AI picks relevant files per generation
-by reading names.
+`assets/`). One file = one thing. **Context files are linked to the asset they
+steer via `--for <asset-id>`** — the script names them deterministically
+(`<asset-id>-<kind>.<ext>`) and records the link in talk.json under the asset's
+`refs`. The registry is the source of truth for "which file belongs to which
+asset"; never rename these files by hand.
+
+Kinds: `reference` (visual reference image) · `data` (CSVs, anything data-like)
+· `notes` (text context). Default: `reference` for files, `notes` for text.
 
 ```
-assets.py --talk talks/<name> provide-file --src /path/to/latency.csv [--name latency.csv]
-assets.py --talk talks/<name> provide-text --name brand-context --text "..."
-assets.py --talk talks/<name> list-data
+assets.py --talk talks/<name> provide-file --src /path/to/ref.png --for s3-runngun
+assets.py --talk talks/<name> provide-text --for s3-rigstack --text "..."
+assets.py --talk talks/<name> list-data        # grouped by owning asset
 ```
 
-Consumption at generation time (AI judges which files are relevant per asset):
-- **ai-image** — relevant data files uploaded into the ChatGPT conversation ALONGSIDE the 2 style refs; relevant .txt content woven into the prompt as context
-- **svg / screenshot** — read the data BEFORE building: chart values from CSVs, layout inspiration from reference images, constraints from .txt
-- **qr** — target URL read from provided text/files
-
-Data flows ONE way: draft/data/ → generation step → assets/images/. Nothing in
-the deck references draft/ at render time; the generated file is self-contained.
+Files provided WITHOUT `--for` are general context (unlinked); use `--for`
+whenever a file steers a specific asset.
 
 ### 2. Produce by type
 
@@ -56,9 +55,9 @@ the deck references draft/ at render time; the generated file is self-contained.
 **screenshot** — full recipe in `references/screenshot.md`: self-contained HTML widget (inline CSS, design-system tokens, fixed 1920×1080 canvas, real data hardcoded, no slide chrome) saved to assets/widgets/, captured headless at exact canvas size (or via @skill:os-vision when live state matters). For deterministic data-viz too rich for clean SVG.
 
 **ai-image** — full procedure in `references/generate.md` (prerequisites, session reuse, per-step verification, failure table). The short form:
-1. Prereqs once per session: @skill:browser-use harness bootstrapped (daemon socket present), ChatGPT logged in via the visible Chrome window
-2. **One conversation per talk** — first asset: `new-chat`, save the resulting URL as the talk's `<chat-url>` (e.g. talks/<name>/.asset-chat-url); every later asset passes `--chat-url` so GPT matches prior deck images
-3. Per asset: `upload` guide-style-art.png ALWAYS + the type-specific guide (icon→guide-style-logo, chart→guide-style-chart, diagram→guide-style-diagram, avatar→guide-style-squid-os-avatar) → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 120 --expected-srcs N` (N = unique large images so far in this conversation) → `download --output <registered file>` → `screenshot` + inspect_media to verify
+1. Prereqs once per session (full details + failure table in references/generate.md §0): bootstrap (`bash ~/.config/squid-os/skills/browser-use/scripts/bootstrap.sh` — a dedicated visible Chrome appears, that's expected) → **wake the daemon with `BU_CDP_WS`** read from `~/.config/squid-os/browser-use.json` (without this the daemon auto-launches extra browsers — never launch Chrome by hand) → verify ChatGPT logged in via the visible window
+2. **One conversation per talk** — first asset: `new-chat`, save the resulting URL as the talk's `<chat-url>` (e.g. talks/<name>/.asset-chat-url); every later asset passes `--chat-url` so GPT matches prior deck images. **All ai-images of a slide are generated back-to-back in that same conversation** — never split one slide's visuals across threads, or they won't match each other.
+3. Per asset: `upload` guide-style-art.png ALWAYS + the type-specific guide (icon→guide-style-logo, chart→guide-style-chart, diagram→guide-style-diagram, avatar→guide-style-squid-os-avatar) → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 90 --max-total 270 --expected-srcs N` (N = unique large images so far in this conversation; auto-retries every ~5s until the image lands or 270s elapses — a timeout is NOT a failure, just re-run wait) → `download --output <registered file>` → `screenshot` + inspect_media to verify
 4. Prompt styles (ALWAYS start from one, never freehand): `references/prompts/art.md` · `icon.md` · `chart.md` (chart: data stated explicitly, verify rendered numbers after download)
 5. Every prompt states: presentation-slide context, ref-consistency, design-system palette, explicit background (theme color OR alpha)
 
@@ -76,9 +75,17 @@ After ANY produced/imported raster image lands:
 
 ### 4. Modify existing assets
 
-- **Resize/crop** — PIL one-liners; keep aspect unless the layout demands otherwise
-- **Seamless-bg variants** — the gradient recipe (references/gradient-seamless.md); input = original, output = -bg variant
-- **Recolor** — rare; prefer regenerating with the corrected prompt (prompt is the source of truth for ai-image)
+Post-process an asset's image via the `edit` subcommand:
+
+```bash
+assets.py --talk talks/<name> edit --id <ID> --method bg-match [--bg-variant A|B|C] [--lo N] [--hi N] [--feather N]
+assets.py --talk talks/<name> edit --id <ID> --method gradient   # prints the manual recipe
+```
+
+- **bg-match** — recolors a baked-in background to the EXACT slide gradient (seamless, no size change). Auto-reads the slide's bg variant from the built CSS (or `--bg-variant`). Full technique + tuning in `references/bg-match.md`. **Skip for alpha/transparent assets.**
+- **gradient** — the elliptical seamless-fade recipe (`references/gradient-seamless.md`); printed as a manual recipe since it needs per-image inspection.
+
+Other tweaks (resize/crop, recolor) — PIL one-liners; keep aspect unless the layout demands otherwise.
 
 ## Rules
 - Register in talk.json BEFORE producing the file — the registry is the single source of truth

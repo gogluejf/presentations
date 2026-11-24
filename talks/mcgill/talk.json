@@ -1,0 +1,99 @@
+{
+  "title": "Running AI Locally: Myths vs. Reality",
+  "slides": [
+    {
+      "id": 1,
+      "layout": "cover",
+      "content": {
+        "title": "Running AI Locally: Myths vs. Reality",
+        "image": "squid-logo",
+        "subtext": "[Local AI|gold] · McHacks 2026"
+      },
+      "title": "Running AI Locally: Myths vs. Reality"
+    },
+    {
+      "id": 2,
+      "layout": "bio",
+      "content": {
+        "name": "JF René",
+        "items": [
+          "Tech Advisor",
+          "Former CTO",
+          "Builder",
+          "Entrepreneur",
+          "OSS Enthusiast",
+          "UX OCD"
+        ],
+        "image": "jf-avatar-crop",
+        "qr": "qr-linkedin"
+      },
+      "title": "I'm an ex-CTO, a builder and I'm obsessed with UX"
+    },
+    {
+      "id": 3,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-rigstack",
+              "subtext": "I built an inference server to empower my OS with local AI"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-squidos",
+              "subtext": "The harness, how I control my OS"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-runngun",
+              "subtext": "A game I'm building to prove it works"
+            }
+          }
+        ],
+        "width": "80%"
+      },
+      "title": "What I'm building now"
+    }
+  ],
+  "assets": {
+    "squid-logo": {
+      "file": "assets/images/squid-logo.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "s3-rigstack": {
+      "file": "assets/images/s3-rigstack.png",
+      "type": "ai-image",
+      "bg": "alpha",
+      "prompt": "",
+      "refs": [
+        "draft/data/s3-rigstack-notes.txt",
+        "draft/data/s3-rigstack-reference.png"
+      ]
+    },
+    "s3-runngun": {
+      "file": "assets/images/s3-runngun.png",
+      "type": "ai-image",
+      "bg": "alpha",
+      "prompt": "",
+      "refs": [
+        "draft/data/s3-runngun-reference.png"
+      ]
+    },
+    "s3-squidos": {
+      "file": "assets/images/s3-squidos.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "",
+      "refs": [
+        "draft/data/s3-squidos-notes.txt"
+      ]
+    }
+  }
+}
