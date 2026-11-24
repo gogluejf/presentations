@@ -11,6 +11,8 @@ Run:  python3 decision_demo.py            (serves http://localhost:8790)
 import json
 import time
 import urllib.request
+import threading
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 OLLAMA = "http://localhost:11434"
@@ -18,6 +20,12 @@ GEN_MODEL = "qwen3:1.7b"        # proposes questions
 DECIDE_MODEL = "tev1:0.8b-q8_0" # scores them
 KEEP_ALIVE = "1h"               # keep both warm through the talk
 PORT = 8790
+
+# In-memory command queue for remote triggering (CLI/skill -> server -> page).
+# The page polls /poll every 200ms and drains pending commands. Thread-safe:
+# triggers append from one handler thread, /poll drains from another.
+_CMD_LOCK = threading.Lock()
+_CMD_QUEUE = deque()            # each item: {"cmd": "generate"|"score", "statement": str|None}
 
 
 def ollama_post(path, payload):
@@ -310,6 +318,53 @@ stmtEl.addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&stage===1&&document.activeElement!==stmtEl){ e.preventDefault(); decide(); }
 });
+
+// Remote trigger: poll the server every 200ms for queued commands pushed via
+// the CLI/skill (POST /trigger/generate, /trigger/score, or /trigger/reset).
+// On a command, run the exact same code path as a manual click.
+let polling = false;
+let lastPoll = Date.now();            // heartbeat: proves the loop is alive
+function doReset(){
+  stmtEl.value = '';
+  questions = [];
+  stage = 0;
+  $('questions').innerHTML = '';      // clear question cards
+  $('probs').innerHTML = '';          // clear probability bars
+  $('qBlock').classList.add('hidden');
+  $('pBlock').classList.add('hidden');
+  $('genErr').classList.add('hidden');
+  $('decideErr').classList.add('hidden');
+  hideLoader(); setBusy(false);       // guarantee a clean, non-busy state
+}
+async function pollTriggers(){
+  if(polling) return;                 // don't stack polls while busy
+  polling = true;
+  try{
+    const r = await fetch('/poll');
+    const d = await r.json();
+    for(const c of (d.commands||[])){
+      try{
+        if(c.cmd === 'generate'){
+          doReset();                   // clear any prior run first
+          if(c.statement){ stmtEl.value = c.statement; }
+          await gen();                 // await so the guard holds until done
+        } else if(c.cmd === 'score'){
+          await decide();
+        } else if(c.cmd === 'reset'){
+          doReset();
+        }
+      }catch(e){ /* one bad command must not kill the loop */ }
+    }
+  }catch(e){ /* server briefly unavailable; ignore */ }
+  finally{ polling = false; lastPoll = Date.now(); }
+}
+// Heartbeat / liveness probe: call demoStatus() to confirm the loop is running.
+function demoStatus(){
+  const ago = Date.now() - lastPoll;
+  return { stage: stage, polling: polling, lastPollAgoMs: ago,
+           loopAlive: ago < 1500, questions: questions.length };
+}
+setInterval(pollTriggers, 200);
 </script>
 </body></html>
 """
@@ -329,6 +384,12 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, HTML, "text/html; charset=utf-8")
         elif self.path == "/health":
             self._send(200, json.dumps({"ok": True}))
+        elif self.path == "/poll":
+            # Drain all pending commands (the page calls this every 200ms).
+            with _CMD_LOCK:
+                cmds = list(_CMD_QUEUE)
+                _CMD_QUEUE.clear()
+            self._send(200, json.dumps({"commands": cmds}))
         else:
             self._send(404, json.dumps({"error": "not found"}))
 
@@ -354,6 +415,24 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, json.dumps({"results": res, "ms": int((time.time()-t0)*1000)}))
             except Exception as e:
                 self._send(500, json.dumps({"error": str(e)}))
+        elif self.path == "/trigger/generate":
+            # Queue a "fill the box + generate" command for the page's poller.
+            stmt = (payload.get("statement") or "").strip()
+            if not stmt:
+                return self._send(400, json.dumps({"error": "statement required"}))
+            with _CMD_LOCK:
+                _CMD_QUEUE.append({"cmd": "generate", "statement": stmt})
+            self._send(200, json.dumps({"queued": "generate"}))
+        elif self.path == "/trigger/score":
+            # Queue a "score" command for the page's poller.
+            with _CMD_LOCK:
+                _CMD_QUEUE.append({"cmd": "score", "statement": None})
+            self._send(200, json.dumps({"queued": "score"}))
+        elif self.path == "/trigger/reset":
+            # Queue a "reset" command: clear box + hide results, back to stage 0.
+            with _CMD_LOCK:
+                _CMD_QUEUE.append({"cmd": "reset", "statement": None})
+            self._send(200, json.dumps({"queued": "reset"}))
         else:
             self._send(404, json.dumps({"error": "not found"}))
 

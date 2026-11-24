@@ -110,7 +110,7 @@ def cmd_current_slide(args):
 
 def cmd_slide(args):
     """Return one slide's object: title, demos (+ prompts), notes."""
-    data = tj.load(args.talk)
+    data = tj.load(Path("talks") / args.talk)
     try:
         slide = tj.get_slide(data, args.n)
     except (ValueError, IndexError):
@@ -190,7 +190,7 @@ def _current_pos(port: int):
 
 def cmd_goto(args):
     """Jump the open deck to slide N; wait for the page's ack."""
-    data = tj.load(args.talk)
+    data = tj.load(Path("talks") / args.talk)
     total = len(data["slides"])
     if not (1 <= args.n <= total):
         print(f"Slide {args.n} out of range (1..{total})", file=sys.stderr)
@@ -211,7 +211,7 @@ def cmd_step(args):
               "(it reports its position a moment after load)", file=sys.stderr)
         sys.exit(1)
     target = pos + (1 if args.direction == "next" else -1)
-    data = tj.load(args.talk)
+    data = tj.load(Path("talks") / args.talk)
     total = len(data["slides"])
     if not (1 <= target <= total):
         print(f"Already at the {'last' if args.direction == 'next' else 'first'} slide ({pos}/{total}).")
@@ -246,7 +246,7 @@ def _slide_text(slide):
 
 def cmd_search(args):
     """Search slide titles/content/demo names for the given words (case-insensitive)."""
-    data = tj.load(args.talk)
+    data = tj.load(Path("talks") / args.talk)
     needles = args.words.lower().split()
     hits = []
     for s in data["slides"]:
@@ -268,7 +268,7 @@ def cmd_search(args):
 
 def cmd_list_demos(args):
     """Whole-talk demo rhythm: every demo name with its slide number."""
-    data = tj.load(args.talk)
+    data = tj.load(Path("talks") / args.talk)
     any_demo = False
     for s in data["slides"]:
         for d in s.get("demos", []):

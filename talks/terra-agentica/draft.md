@@ -113,12 +113,14 @@ notes:
 * Workflow should not be hardcoded in the harness
 * Skills own the workflows
 * One very strong skill can replace a whole coding harness
+* One prompt, 32 tool calls, ~10k tokens — full game plan. Versus 50k+ on Claude just to say hello
 
 info:
 * Reuse Mirego slide 35 (row-groups, Plan → Code Tasks)
 
 demo:
-* Generate a plan to build a clone of Super Mario Bros 1 level 1
+* I generated a plan for a Mario Bros One clone game in HTML games. Please open it. (plan pre-generated — opening takes ~5 sec, live generation would take ~1 min)
+
 
 ## Beat 10: Your Dream Harness with 3 Skills
 type: claim
@@ -155,8 +157,6 @@ notes:
 * 100ms / 220tok on 5090 + Qwen 3.8 27b
 * STT and TTS models both under 100M parameters — run on the same GPU
 * 95% is local inference, use a 0 account for the big engineering deep debug
-
-
 
 
 
