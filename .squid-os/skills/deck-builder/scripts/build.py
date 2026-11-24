@@ -184,12 +184,15 @@ def _copy_assets(talk_dir, deck_dir, data=None):
     # If we have a registry, copy only registered assets
     if data and "assets" in data:
         for asset_id, asset in data["assets"].items():
+            fname = Path(asset["file"]).name
             src = talk_dir / asset["file"]
+            if not src.exists():
+                src = talk_dir / "assets" / "images" / fname
             if src.exists():
-                dest = images_dir / Path(asset["file"]).name
+                dest = images_dir / fname
                 shutil.copy2(src, dest)
             else:
-                print(f"  warning: asset '{asset_id}' not found at {src}")
+                print(f"  warning: asset '{asset_id}' not found at {talk_dir / asset['file']}")
         return
     
     # Fallback: copy everything from assets folder

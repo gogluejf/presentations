@@ -36,9 +36,10 @@ All three optional, but a cover with none of them is an empty slide — use at l
 ## CLI args
 ```
 slide.py --talk TALK add --layout cover \
-  --image squid-logo --title "Superpowerize Your OS" [--item "Local AI · Mirego 2026"]
+  --image squid-logo --title "Superpowerize Your OS" [--subtext "Local AI · Mirego 2026"]
 ```
-(For cover, `--item` maps to `content.subtext` in the CLI.)
+
+(Cover uses `--subtext` for the dim line under the title; `--title` becomes `content.title`.)
 
 ## Mirego example (s1)
 ```jsonc

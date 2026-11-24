@@ -5,7 +5,37 @@ allowed-tools: bash read_file edit_file
 ---
 
 ## Overview
-The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 7 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then invoke @skill:deck-builder to rebuild and screenshot via @skill:os-vision to verify the render. Sibling skills: @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
+The slide skill turns a decided beat into a concrete slide in talk.json. It knows all 8 layouts (what each renders, what it's best at, its content schema and CLI args — one reference doc per layout), the text markup system (colors, code, highlight), and the coaching rules that keep slides clear: one idea per slide, title is the claim not a label, max ~6 visible elements, reveal only for escalating arguments. Workflow: propose the slide to the user in plain language (layout + why + content preview), get agreement, execute with slide.py, then invoke @skill:deck-builder to rebuild and screenshot via @skill:os-vision to verify the render. Sibling skills: @skill:draft (beats come from there), @skill:notes (speaker notes), @skill:assets (visuals), @skill:deck-builder (rebuild/verify).
+
+### CLI quick reference
+
+Each layout has its OWN flag set (enforced by argparse — wrong flags are rejected). Run `slide.py layouts` for the full table.
+
+```
+slide.py --talk talks/<name> add --layout <L> [flags for L]
+slide.py --talk talks/<name> set-layout --slide N --layout <L> [flags for L]
+slide.py --talk talks/<name> show [--slide N]
+slide.py --talk talks/<name> remove --slide N
+slide.py --talk talks/<name> move --from N --to M
+slide.py layouts                        # no --talk needed
+```
+
+Common flags (all layouts): `--title "..."`, `--ai-notes "..."`.
+
+| Layout | Flags |
+|--------|-------|
+| cover | `--image ID` · `--subtext TEXT` (title comes from `--title`) |
+| bio | `--name TEXT` (req) · `--item TEXT` (repeatable) · `--image ID` · `--qr ID` |
+| single-image | `--image ID` (req) · `--reveal all\|step` |
+| columns | `--col SPEC` (repeatable) · `--weight N` (per col) · `--width auto\|N%` · `--reveal` |
+| title-rows | `--row TEXT` (repeatable, max 4) · `--reveal` |
+| full-screen | `--image ID` (req) |
+| code-steps | `--chunk TEXT` (repeatable) · `--language LANG` · `--reveal` |
+| row-groups | `--line "style=...;text=..."` (repeatable) · `--new-group` · `--reveal` |
+
+Column spec types: `type=list;title=X;items=a|b|c` · `type=image;image=ID;title=X;subtext=Y` · `type=code;language=bash;text=...` · `type=paragraph;text=...` (add `align=center` for centered).
+
+Row line styles: `title` · `code` · `subtle` · `text`.
 
 ## Variables
 - `<skill-folder>` — directory containing this SKILL.md
