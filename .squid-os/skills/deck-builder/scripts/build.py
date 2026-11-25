@@ -48,6 +48,23 @@ def cmd_build(args):
         _write_css(talk_dir, deck_dir, data)
         print(f"Built deck → {deck_dir / 'index.html'} ({len(data['slides'])} slides)")
 
+        # Always regenerate the companion alongside the deck — it is a static
+        # snapshot of talk.json (notes/demos/titles baked into HTML), so any
+        # content change that rebuilds the deck must rebuild it too.
+        try:
+            import subprocess as _sp
+            companion_gen = talk_dir.parent.parent / "engine" / "scripts" / "companion.py"
+            r = _sp.run(["python3", str(companion_gen), str(talk_dir),
+                         str(deck_dir / "companion.html")],
+                        capture_output=True, text=True, timeout=30)
+            if r.returncode == 0:
+                print(f"Built companion → {deck_dir / 'companion.html'}")
+            else:
+                print(f"WARNING: companion build failed: {r.stderr.strip()}",
+                      file=sys.stderr)
+        except (OSError, _sp.TimeoutExpired) as e:
+            print(f"WARNING: companion build skipped: {e}", file=sys.stderr)
+
 
 def cmd_validate(args):
     data = tj.load(args.talk)  # validates schema
