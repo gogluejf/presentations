@@ -19,7 +19,7 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 2. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
 3. Reply PUNCHY — max ~8 lines, glanceable in 5 seconds:
    - line 1: 📍 Slide N — Title
-   - **Demos:** header, then numbered short phrases (verb first, no full sentences)
+   - **Demos:** header, then numbered demo names only (e.g. "1. Panic game control") — NEVER show prompt text in the help readout
    - **Notes:** header, then bullet list with each note summarized to ≤5 words
    - one italic one-liner (joke/bridge for the audience), max 1 line
    - no demo on the slide → omit the Demos section entirely; say "no demo here — just talk" instead
