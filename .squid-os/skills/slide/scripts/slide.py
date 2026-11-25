@@ -232,7 +232,16 @@ def _content_title_rows(a):
     c = {"rows": rows}
     if a.reveal:
         c["reveal"] = a.reveal
+    # The slide's real title is the FIRST row (markers stripped). If the user
+    # passed an explicit --title it wins; otherwise we derive it so every
+    # downstream artifact (companion, draft, search) sees a genuine title.
+    import re as _re
+    derived = _re.sub(r'\[([^\]|]+)\|([^\]]+)\]', r'\1', rows[0]).strip()
+    TITLE_OVERRIDE['value'] = a.title or derived
     return c
+
+
+TITLE_OVERRIDE = {'value': None}
 
 
 def _content_full_screen(a):
@@ -344,7 +353,9 @@ def cmd_init(args):
 def cmd_add(args):
     data = tj.load(args.talk)
     content = _BUILDERS[args.layout](args)
-    slide = tj.add_slide(data, args.layout, content, title=args.title)
+    title = TITLE_OVERRIDE['value'] if args.layout == 'title-rows' else args.title
+    TITLE_OVERRIDE['value'] = None
+    slide = tj.add_slide(data, args.layout, content, title=title)
     data = _register_assets(data, content, Path(args.talk))
     if args.ai_notes:
         slide["ai_notes"] = args.ai_notes

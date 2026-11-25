@@ -51,3 +51,10 @@ slide.py --talk TALK add --layout title-rows \
     "reveal": "step" },
   "title": "" }
 ```
+
+
+## Title handling
+The slide's `title` field is REAL (first row, markers stripped; explicit
+`--title` wins). The renderer does NOT print it as an h2 — the rows ARE the
+slide. CSS `.break-body` slides simply never show `h2.tl-title`. This keeps
+companion/draft/search working with a genuine title, no per-artifact hacks.

@@ -7,7 +7,7 @@
       "content": {
         "title": "Running AI Locally: Myths vs. Reality",
         "image": "squid-logo",
-        "subtext": "[Local AI|gold] \u00b7 McHacks 2026"
+        "subtext": "[Local AI|gold] · McHacks 2026"
       },
       "title": "Running AI Locally: Myths vs. Reality",
       "notes": [
@@ -19,7 +19,7 @@
       "id": 2,
       "layout": "bio",
       "content": {
-        "name": "JF Ren\u00e9",
+        "name": "JF René",
         "items": [
           "Tech Advisor",
           "Former CTO",
@@ -70,9 +70,9 @@
       "title": "What I'm building now",
       "notes": [
         "I am deep in AI local",
-        "Rig Stack \u2014 local inference, the engine under everything",
-        "Squid OS \u2014 the harness that controls my OS",
-        "Run N Gun \u2014 a game I'm building to prove it works"
+        "Rig Stack — local inference, the engine under everything",
+        "Squid OS — the harness that controls my OS",
+        "Run N Gun — a game I'm building to prove it works"
       ]
     },
     {
@@ -84,7 +84,7 @@
         "reveal": "all"
       },
       "title": "What's inside your agent?",
-      "ai_notes": "Who uses Claude, Codex? Cursor? DeepSeek? /pi? Hermes? \u00b7 Does anyone know what system prompt they inject? \u00b7 Do you know what's happening between your keystroke and the response?",
+      "ai_notes": "Who uses Claude, Codex? Cursor? DeepSeek? /pi? Hermes? · Does anyone know what system prompt they inject? · Do you know what's happening between your keystroke and the response?",
       "notes": [
         "Who uses Claude, Codex? Cursor? DeepSeek? Hermes?",
         "What system prompt do they inject?",
@@ -119,8 +119,8 @@
       },
       "title": "Your harness does 2 jobs",
       "notes": [
-        "Loop \u2014 responsible for inference execution and resilience",
-        "Workflow \u2014 manage the workflows and how the agent behaves",
+        "Loop — responsible for inference execution and resilience",
+        "Workflow — manage the workflows and how the agent behaves",
         "Today both are stuffed into one product you rent"
       ]
     },
@@ -200,7 +200,7 @@
       },
       "title": "Pick your poison",
       "notes": [
-        "Let's dig into the cons first \u2014 each side eats the other",
+        "Let's dig into the cons first — each side eats the other",
         "Local: you deal with constrained resources",
         "Cloud: you deal with instability, the price to rent"
       ]
@@ -247,7 +247,7 @@
               },
               {
                 "style": "text",
-                "text": "[60 tok/s|gold] \u00b7 [3\u201310 sec TTFT|gold]"
+                "text": "[60 tok/s|gold] · [3–10 sec TTFT|gold]"
               }
             ]
           }
@@ -286,7 +286,8 @@
             "Find the ski cat picture in my downloads folder and open it"
           ]
         }
-      ]
+      ],
+      "title": "Is local for you?"
     },
     {
       "id": 11,
@@ -298,9 +299,9 @@
       },
       "title": "Where local AI might fall short",
       "notes": [
-        "You won't run a fleet of parallel multi-agents \u2014 but do you need it?",
+        "You won't run a fleet of parallel multi-agents — but do you need it?",
         "Local: you need to learn how the harness works",
-        "Learn the foundations \u2014 the career ROI is massive",
+        "Learn the foundations — the career ROI is massive",
         "Local models fail in Claude Code"
       ]
     },
@@ -322,7 +323,7 @@
             "content": {
               "type": "image",
               "image": "s12-cpu",
-              "subtext": "Text to Speech [99M|gold] \u00b7 Speech to Text [600M|gold] \u00b7 Casual Language [1.7B-8B|gold] \u00b7 Classifier [0.8B-4B|gold]"
+              "subtext": "Text to Speech [99M|gold] · Speech to Text [600M|gold] · Casual Language [1.7B-8B|gold] · Classifier [0.8B-4B|gold]"
             },
             "title": "Small Models",
             "align": "center"
@@ -334,7 +335,7 @@
       "notes": [
         "Medium: intelligence, coding, reasoning",
         "Medium: similar to cloud",
-        "Small: utility \u2014 voice, STT, TTS, classifier",
+        "Small: utility — voice, STT, TTS, classifier",
         "Small: run under 3GB on my setup"
       ],
       "demos": [
@@ -366,7 +367,8 @@
       "notes": [
         "See notes on slide 14",
         "Qwen 3.8 27B achieves close to Fable 5"
-      ]
+      ],
+      "title": "On local, options are limited..."
     },
     {
       "id": 14,
@@ -391,7 +393,7 @@
       "title": "You already have half the stack",
       "notes": [
         "Reasoning runs separate from your workstation",
-        "PS5 still runs useful local AI \u2014 16 tok/s is real",
+        "PS5 still runs useful local AI — 16 tok/s is real",
         "Mac Studio's 1M context is the wildcard for long-document work",
         "Utility models: 3GB RAM, your laptop qualifies"
       ]
@@ -428,9 +430,9 @@
       "layout": "code-steps",
       "content": {
         "chunks": [
-          "$ \ud83e\udde0 > curl -fsSL https://ollama.com/install.sh | sh\n$ \ud83e\udde0 > ollama pull qwen3:1.7b\n$ \ud83e\udde0 > ollama pull tev1:0.8b",
-          "$ \ud83d\udde3\ufe0f > curl -fsSL https://anoma.ly/hex/files/install-linux.sh | sh\n$ \ud83d\udde3\ufe0f > hex model install parakeet_v3",
-          "$ \ud83d\udce2 > uv tool install supertonic"
+          "$ 🧠 > curl -fsSL https://ollama.com/install.sh | sh\n$ 🧠 > ollama pull qwen3:1.7b\n$ 🧠 > ollama pull tev1:0.8b",
+          "$ 🗣️ > curl -fsSL https://anoma.ly/hex/files/install-linux.sh | sh\n$ 🗣️ > hex model install parakeet_v3",
+          "$ 📢 > uv tool install supertonic"
         ],
         "language": "bash",
         "reveal": "step"
@@ -451,7 +453,7 @@
             "lines": [
               {
                 "style": "code",
-                "text": "[@tool:|dim]`bash` \u00b7 [@tool:|dim]`read` \u00b7 [@tool:|dim]`write` \u00b7 [@tool:|dim]`edit`"
+                "text": "[@tool:|dim]`bash` · [@tool:|dim]`read` · [@tool:|dim]`write` · [@tool:|dim]`edit`"
               },
               {
                 "style": "subtle",
@@ -463,7 +465,7 @@
             "lines": [
               {
                 "style": "code",
-                "text": "[@tool:|dim]`[open|gold]` \u00b7 [@tool:|dim]`[inspect-media|gold]`"
+                "text": "[@tool:|dim]`[open|gold]` · [@tool:|dim]`[inspect-media|gold]`"
               },
               {
                 "style": "subtle",
@@ -477,8 +479,8 @@
       "title": "Lightweight harness beats heavy harness",
       "notes": [
         "Less tools = less confusion = fewer tokens = better behavior",
-        "Your system prompt is a cost \u2014 every tool you add taxes every single interaction",
-        "6 tools did everything I needed \u2014 Claude has over 50"
+        "Your system prompt is a cost — every tool you add taxes every single interaction",
+        "6 tools did everything I needed — Claude has over 50"
       ]
     },
     {
@@ -523,7 +525,7 @@
             "lines": [
               {
                 "style": "bigtitle",
-                "text": "Plan \u2192 Code Tasks"
+                "text": "Plan → Code Tasks"
               }
             ]
           },
@@ -535,7 +537,7 @@
               },
               {
                 "style": "code",
-                "text": "[@skill:|dim]`[plan-generator|gold]` \u00b7 [@skill:|dim]`[task-worker|gold]`"
+                "text": "[@skill:|dim]`[plan-generator|gold]` · [@skill:|dim]`[task-worker|gold]`"
               }
             ]
           }
@@ -544,10 +546,10 @@
       },
       "title": "Build your workflow, not your subscription",
       "notes": [
-        "Stop using a coding harness like Claude \u2014 it burns tokens and limits your AI",
-        "Build your workflow as a skill \u2014 save tokens, more efficient",
-        "Size it to your need \u2014 not a one-size-fits-all subscription",
-        "One prompt, 32 tool calls, ~10k tokens \u2014 full game plan. Versus 50k+ on Claude just to say hello"
+        "Stop using a coding harness like Claude — it burns tokens and limits your AI",
+        "Build your workflow as a skill — save tokens, more efficient",
+        "Size it to your need — not a one-size-fits-all subscription",
+        "One prompt, 32 tool calls, ~10k tokens — full game plan. Versus 50k+ on Claude just to say hello"
       ],
       "demos": [
         {
@@ -608,7 +610,7 @@
       },
       "title": "Local AI is...",
       "notes": [
-        "One line at a time, no explanation \u2014 let them land",
+        "One line at a time, no explanation — let them land",
         "The list IS the slide",
         "'Fun!' in gold as the last hit"
       ]
@@ -649,6 +651,14 @@
       "notes": [
         "QR codes: Squid-OS repo, Rig-Stack repo, LinkedIn",
         "Setup instructions loaded here if they want to follow along"
+      ],
+      "demos": [
+        {
+          "name": "Show the companion",
+          "prompts": [
+            "Open the companion image in the current presentation assets"
+          ]
+        }
       ]
     }
   ],
@@ -662,7 +672,7 @@
       "file": "assets/images/s3-rigstack.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek desktop gaming rig tower with a large GPU / graphics card visible through a glass side panel, glowing subtly, representing a local AI inference server.\n\nStyle: match the attached reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set.\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the rig centered, clean and simple, generous negative space around it. The words 'RIG STACK' rendered large and clear as the focal text above or beside the rig. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Rig Stack is my local inference server \u2014 it serves local models on my own hardware. The visual should feel like a neat, powerful personal machine, not a data center.",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek desktop gaming rig tower with a large GPU / graphics card visible through a glass side panel, glowing subtly, representing a local AI inference server.\n\nStyle: match the attached reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set.\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the rig centered, clean and simple, generous negative space around it. The words 'RIG STACK' rendered large and clear as the focal text above or beside the rig. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Rig Stack is my local inference server — it serves local models on my own hardware. The visual should feel like a neat, powerful personal machine, not a data center.",
       "refs": [
         "draft/data/s3-rigstack-notes.txt",
         "draft/data/s3-rigstack-reference.png"
@@ -672,7 +682,7 @@
       "file": "assets/images/s3-runngun.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (16:9 landscape) showing a dynamic hero character from a top-down arcade shooter game, in the exact style of the attached reference character (pixel-art gunslinger with red costume, black mask, rose and white plume, gold revolver) \u2014 but rendered as a clean presentation illustration matching our deck's visual identity.\n\nStyle: match the attached deck reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK slide image made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). The character keeps her own red/black costume colors from the reference, but the overall scene uses the deck palette. Keep the palette tight.\n\nComposition: the character in an action pose (aiming/shooting) centered or slightly off-center, with the words 'RUN N GUN' rendered large and clear as the focal text. Generous negative space so slide text can sit nearby. Focal point uncluttered.\n\nBrand: the gold squid mark may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Run N Gun is a game I'm building to prove local AI works \u2014 a top-down shooter where a local model controls the character. The visual should feel like a polished game hero shot for a presentation.",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a dynamic hero character from a top-down arcade shooter game, in the exact style of the attached reference character (pixel-art gunslinger with red costume, black mask, rose and white plume, gold revolver) — but rendered as a clean presentation illustration matching our deck's visual identity.\n\nStyle: match the attached deck reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK slide image made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). The character keeps her own red/black costume colors from the reference, but the overall scene uses the deck palette. Keep the palette tight.\n\nComposition: the character in an action pose (aiming/shooting) centered or slightly off-center, with the words 'RUN N GUN' rendered large and clear as the focal text. Generous negative space so slide text can sit nearby. Focal point uncluttered.\n\nBrand: the gold squid mark may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Run N Gun is a game I'm building to prove local AI works — a top-down shooter where a local model controls the character. The visual should feel like a polished game hero shot for a presentation.",
       "refs": [
         "draft/data/s3-runngun-reference.png"
       ]
@@ -681,7 +691,7 @@
       "file": "assets/images/s3-squidos.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek modern laptop, open and facing the viewer, with a glowing gold squid mark centered in the middle of its screen \u2014 representing an AI harness running on the machine.\n\nStyle: match the attached reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK and RUN N GUN slide images made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the laptop centered, clean and simple, generous negative space around it. The words 'SQUID OS' rendered large and clear as the focal text above or beside the laptop. The gold squid mark glows in the center of the laptop screen. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: use the attached gold squid mark accurately for the on-screen glow. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Squid OS is the harness I built to control my operating system with local AI. The visual should feel like a personal machine empowered by an AI layer, consistent with the RIG STACK inference-server image.",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek modern laptop, open and facing the viewer, with a glowing gold squid mark centered in the middle of its screen — representing an AI harness running on the machine.\n\nStyle: match the attached reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK and RUN N GUN slide images made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the laptop centered, clean and simple, generous negative space around it. The words 'SQUID OS' rendered large and clear as the focal text above or beside the laptop. The gold squid mark glows in the center of the laptop screen. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: use the attached gold squid mark accurately for the on-screen glow. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Squid OS is the harness I built to control my operating system with local AI. The visual should feel like a personal machine empowered by an AI layer, consistent with the RIG STACK inference-server image.",
       "refs": [
         "draft/data/s3-squidos-notes.txt"
       ]
@@ -705,7 +715,7 @@
       "file": "assets/images/s4-logowall.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (16:9 landscape) showing a dense wall of seven glowing agent-tool emblems \u2014 a stylized logo wall representing the overwhelming sprawl of AI coding agents.\n\nThe seven emblems, each rendered as a clean glowing badge with its recognizable mark from the attached logo references: Claude Code (sparkle/asterisk), Cursor (chevron arrow), Codex (terminal bracket), DeepSeek (while fin), OpenCode (open brace), Pi (the pi glyph), Hermes (winged helmet). Under each emblem, its small wordmark label: 'claude code', 'cursor', 'codex', 'deepseek', 'opencode', 'pi', 'hermes' \u2014 these seven labels are the ONLY text allowed in the image.\n\nStyle: the attached deck image is a STYLE REFERENCE ONLY \u2014 match its rendering style, lighting, and mood, but do NOT copy its subject, layout, or any text it contains. The attached logo files are SHAPE REFERENCES ONLY \u2014 take each tool's mark shape from them, restyled into the deck visual identity. This is part of a presentation deck with a consistent visual identity; the attached style example defines that identity \u2014 match it.\n\nTheme & colors: dark plum background (#2a1f28 family), emblems in gold (#f0c040) and orange (#f08912) gradients with soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the seven emblems in a dense asymmetric cluster filling most of the frame \u2014 a chaotic marketplace pile, not a rigid grid. Vary sizes slightly for organic feel. Center-lower area slightly darker and calmer so slide title text can sit above. Focal point: the sheer quantity of marks.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nText rule: ONLY the seven listed wordmarks under the emblems. No other words, letters, or text anywhere \u2014 never reproduce text visible in the attached reference images.\n\nContext provided by the speaker: this slide asks the audience 'What's inside your agent?' \u2014 the wall should feel impressive but slightly overwhelming, a crowded marketplace of tools nobody fully understands.",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a dense wall of seven glowing agent-tool emblems — a stylized logo wall representing the overwhelming sprawl of AI coding agents.\n\nThe seven emblems, each rendered as a clean glowing badge with its recognizable mark from the attached logo references: Claude Code (sparkle/asterisk), Cursor (chevron arrow), Codex (terminal bracket), DeepSeek (while fin), OpenCode (open brace), Pi (the pi glyph), Hermes (winged helmet). Under each emblem, its small wordmark label: 'claude code', 'cursor', 'codex', 'deepseek', 'opencode', 'pi', 'hermes' — these seven labels are the ONLY text allowed in the image.\n\nStyle: the attached deck image is a STYLE REFERENCE ONLY — match its rendering style, lighting, and mood, but do NOT copy its subject, layout, or any text it contains. The attached logo files are SHAPE REFERENCES ONLY — take each tool's mark shape from them, restyled into the deck visual identity. This is part of a presentation deck with a consistent visual identity; the attached style example defines that identity — match it.\n\nTheme & colors: dark plum background (#2a1f28 family), emblems in gold (#f0c040) and orange (#f08912) gradients with soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the seven emblems in a dense asymmetric cluster filling most of the frame — a chaotic marketplace pile, not a rigid grid. Vary sizes slightly for organic feel. Center-lower area slightly darker and calmer so slide title text can sit above. Focal point: the sheer quantity of marks.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nText rule: ONLY the seven listed wordmarks under the emblems. No other words, letters, or text anywhere — never reproduce text visible in the attached reference images.\n\nContext provided by the speaker: this slide asks the audience 'What's inside your agent?' — the wall should feel impressive but slightly overwhelming, a crowded marketplace of tools nobody fully understands.",
       "refs": [
         "draft/data/s4-logowall-reference-cursor.png",
         "draft/data/s4-logowall-reference-opencode.png",
@@ -720,19 +730,19 @@
       "file": "assets/images/s5-execution.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (4:3 landscape) showing the execution architecture of an AI agent harness \u2014 a clean system diagram where the components interconnect: a central inference loop (circular arrow cycle) connected by pipes and conduits to five modules arranged around it: TOOLS, MCP, AGENTS, SKILLS, and the model itself. Each module is a simple labeled node; the pipes show data/execution flowing between them. The message: one machine orchestrating many parts.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects, no excessive reflections. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content.\n\nComposition: central loop slightly left-of-center, modules distributed around it, pipes connecting them in a readable flow. Keep it uncluttered \u2014 5 nodes max, thick enough pipes to read at slide scale. Labels in small cream caps under each node.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the five module labels (TOOLS, MCP, AGENTS, SKILLS, MODEL) and nothing else."
+      "prompt": "Create a presentation slide image (4:3 landscape) showing the execution architecture of an AI agent harness — a clean system diagram where the components interconnect: a central inference loop (circular arrow cycle) connected by pipes and conduits to five modules arranged around it: TOOLS, MCP, AGENTS, SKILLS, and the model itself. Each module is a simple labeled node; the pipes show data/execution flowing between them. The message: one machine orchestrating many parts.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects, no excessive reflections. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: central loop slightly left-of-center, modules distributed around it, pipes connecting them in a readable flow. Keep it uncluttered — 5 nodes max, thick enough pipes to read at slide scale. Labels in small cream caps under each node.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the five module labels (TOOLS, MCP, AGENTS, SKILLS, MODEL) and nothing else."
     },
     "s5-behavior": {
       "file": "assets/images/s5-behavior.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (4:3 landscape) showing how behavior is managed in an AI agent harness \u2014 a layered stack of three documents/rulesets feeding downward into a single output: SYSTEM PROMPT (base layer, largest), WORKFLOWS (middle layer, hardcoded process flows with small arrows), INSTRUCTIONS (top layer, highlighted lines). Arrows flow from the stack down into a small model silhouette at the bottom, showing that all three layers constrain what the model does. The message: invisible rules stacked on top of the model.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects, no excessive reflections. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content.\n\nComposition: vertical stack centered, three document layers clearly separated, arrows converging down to the model at the bottom. Document layers slightly offset for depth. Highlighted lines on the documents in gold to suggest \"rules\". Labels in small cream caps beside each layer.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the three layer labels (SYSTEM PROMPT, WORKFLOWS, INSTRUCTIONS) and nothing else."
+      "prompt": "Create a presentation slide image (4:3 landscape) showing how behavior is managed in an AI agent harness — a layered stack of three documents/rulesets feeding downward into a single output: SYSTEM PROMPT (base layer, largest), WORKFLOWS (middle layer, hardcoded process flows with small arrows), INSTRUCTIONS (top layer, highlighted lines). Arrows flow from the stack down into a small model silhouette at the bottom, showing that all three layers constrain what the model does. The message: invisible rules stacked on top of the model.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects, no excessive reflections. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: vertical stack centered, three document layers clearly separated, arrows converging down to the model at the bottom. Document layers slightly offset for depth. Highlighted lines on the documents in gold to suggest \"rules\". Labels in small cream caps beside each layer.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the three layer labels (SYSTEM PROMPT, WORKFLOWS, INSTRUCTIONS) and nothing else."
     },
     "s6-tokens": {
       "file": "assets/images/s6-tokens.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (4:3 landscape) showing a system prompt token count comparison between two AI agent harnesses \u2014 a clean architecture diagram rendered as illustration.\n\nLeft side: a compact, tidy document labeled \"SQUID OS\" with a small token counter badge showing \"~700 tokens\". The document is neat, minimal, few lines.\n\nRight side: a massive, bloated document labeled \"CLAUDE CODE\" with a large token counter badge showing \"~50k tokens\". The document is huge, overflowing, many dense lines, visually overwhelming compared to the left.\n\nA small arrow or equals sign connects them to a label at the bottom: \"just saying hello\".\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content.\n\nComposition: two documents side by side, left small and neat, right large and bloated. Clear size contrast tells the story. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the labels SQUID OS, CLAUDE CODE, ~700 tokens, ~50k tokens, and just saying hello. Nothing else.",
+      "prompt": "Create a presentation slide image (4:3 landscape) showing a system prompt token count comparison between two AI agent harnesses — a clean architecture diagram rendered as illustration.\n\nLeft side: a compact, tidy document labeled \"SQUID OS\" with a small token counter badge showing \"~700 tokens\". The document is neat, minimal, few lines.\n\nRight side: a massive, bloated document labeled \"CLAUDE CODE\" with a large token counter badge showing \"~50k tokens\". The document is huge, overflowing, many dense lines, visually overwhelming compared to the left.\n\nA small arrow or equals sign connects them to a label at the bottom: \"just saying hello\".\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: two documents side by side, left small and neat, right large and bloated. Clear size contrast tells the story. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the labels SQUID OS, CLAUDE CODE, ~700 tokens, ~50k tokens, and just saying hello. Nothing else.",
       "refs": [
         "draft/data/s6-tokens-reference.png"
       ]
@@ -741,7 +751,7 @@
       "file": "assets/images/s6-latency.png",
       "type": "ai-image",
       "bg": "theme",
-      "prompt": "Create a presentation slide image (4:3 landscape) showing a latency and speed comparison between cloud and local AI inference \u2014 a clean architecture diagram rendered as illustration.\n\nLeft side: a slow, heavy bus-like machine labeled \"GPT 5.6 CLOUD\" with a timer badge showing \"~8s TTFT\" and a speed badge \"~70 tok/s\". The machine looks sluggish, maybe a small exhaust pipe or slow gear icon.\n\nRight side: a fast, sleek car-like machine labeled \"QWEN 3.8 LOCAL\" with a timer badge showing \"~150ms TTFT\" and a speed badge \"~200 tok/s\". The machine looks fast, streamlined, maybe a small lightning bolt.\n\nA small \"VS\" or comparison arrow between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content.\n\nComposition: two machines side by side, left slow/heavy, right fast/sleek. Clear speed contrast. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the labels GPT 5.6 CLOUD, QWEN 3.8 LOCAL, ~8s TTFT, ~70 tok/s, ~150ms TTFT, ~200 tok/s. Nothing else.",
+      "prompt": "Create a presentation slide image (4:3 landscape) showing a latency and speed comparison between cloud and local AI inference — a clean architecture diagram rendered as illustration.\n\nLeft side: a slow, heavy bus-like machine labeled \"GPT 5.6 CLOUD\" with a timer badge showing \"~8s TTFT\" and a speed badge \"~70 tok/s\". The machine looks sluggish, maybe a small exhaust pipe or slow gear icon.\n\nRight side: a fast, sleek car-like machine labeled \"QWEN 3.8 LOCAL\" with a timer badge showing \"~150ms TTFT\" and a speed badge \"~200 tok/s\". The machine looks fast, streamlined, maybe a small lightning bolt.\n\nA small \"VS\" or comparison arrow between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: two machines side by side, left slow/heavy, right fast/sleek. Clear speed contrast. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the labels GPT 5.6 CLOUD, QWEN 3.8 LOCAL, ~8s TTFT, ~70 tok/s, ~150ms TTFT, ~200 tok/s. Nothing else.",
       "refs": [
         "draft/data/s6-latency-reference.png"
       ]
@@ -750,7 +760,7 @@
       "file": "assets/images/s11-fleet.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (4:3 landscape) showing a comparison between two approaches to AI agents \u2014 a clean architecture diagram rendered as illustration.\n\nLeft side: a single large cloud icon labeled \"CLOUD\" with an arrow pointing to a swarm of many small agent icons scattered around it (5-6 small robot/agent figures), suggesting a rented fleet of parallel agents. The swarm looks chaotic, numerous, dependent on one source.\n\nRight side: a single gear/cog icon labeled \"LOCAL\" with an arrow pointing to 2-3 large interlocking cogs/gears, suggesting a deterministic architecture built by you. The cogs look precise, interconnected, self-contained.\n\nA small \"VS\" or comparison marker between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content. Do NOT include any squid/octopus marks or logos.\n\nComposition: left half shows the cloud+swarm, right half shows the cogs. Clear contrast between chaotic dependency and precise self-containment. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the labels CLOUD, LOCAL, and VS. Nothing else."
+      "prompt": "Create a presentation slide image (4:3 landscape) showing a comparison between two approaches to AI agents — a clean architecture diagram rendered as illustration.\n\nLeft side: a single large cloud icon labeled \"CLOUD\" with an arrow pointing to a swarm of many small agent icons scattered around it (5-6 small robot/agent figures), suggesting a rented fleet of parallel agents. The swarm looks chaotic, numerous, dependent on one source.\n\nRight side: a single gear/cog icon labeled \"LOCAL\" with an arrow pointing to 2-3 large interlocking cogs/gears, suggesting a deterministic architecture built by you. The cogs look precise, interconnected, self-contained.\n\nA small \"VS\" or comparison marker between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content. Do NOT include any squid/octopus marks or logos.\n\nComposition: left half shows the cloud+swarm, right half shows the cogs. Clear contrast between chaotic dependency and precise self-containment. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the labels CLOUD, LOCAL, and VS. Nothing else."
     },
     "s12-gpu": {
       "file": "assets/images/s12-gpu.png",
@@ -772,7 +782,7 @@
       "file": "assets/images/s15-hardware-chart.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (16:9 landscape) showing a hardware comparison for running local AI \u2014 five machines, most expensive at the top down to free at the bottom.\n\nData (render these numbers exactly, nothing else):\n- RTX 5090 \u00b7 220 tok/s \u00b7 240k context \u00b7 ~$15k\n- Mac Studio 128GB \u00b7 25 tok/s \u00b7 1M context \u00b7 ~$7k\n- AMD RX 9700 \u00b7 165 tok/s \u00b7 262k context \u00b7 ~$3k\n- PS5 \u00b7 16 tok/s \u00b7 48k context \u00b7 under $1k\n- Your laptop \u00b7 runs utility models \u00b7 3GB RAM \u00b7 $0\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a composition or content reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28, accents in gold #f0c040 and orange #f08912, warm cream typography #f4e8e0, dimmed elements #a89aa2). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Do NOT reproduce the reference's content.\n\nComposition: the five machines as simple, light, easily recognizable silhouettes (gaming GPU card, studio desktop tower, graphics card, game console, slim laptop) stacked vertically, each row paired with its numbers. The last row (Your laptop, $0) is the hero \u2014 make it land softly, e.g. in green (#40d880) or gold, clearly the takeaway. Everything must be effortless to read from across a room: large clean type, airy spacing, zero clutter. Light on the eyes \u2014 no heavy borders, no dense grid, no thick table rules.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nFinish: avoid glossy 3D rendering, metallic effects, decorative ribbons, heavy borders, and unnecessary visual complexity.\n\nText: ONLY the machine names and the data numbers listed above may appear, rendered cleanly and legibly. NEVER reproduce or copy any text visible in the attached reference images."
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a hardware comparison for running local AI — five machines, most expensive at the top down to free at the bottom.\n\nData (render these numbers exactly, nothing else):\n- RTX 5090 · 220 tok/s · 240k context · ~$15k\n- Mac Studio 128GB · 25 tok/s · 1M context · ~$7k\n- AMD RX 9700 · 165 tok/s · 262k context · ~$3k\n- PS5 · 16 tok/s · 48k context · under $1k\n- Your laptop · runs utility models · 3GB RAM · $0\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a composition or content reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28, accents in gold #f0c040 and orange #f08912, warm cream typography #f4e8e0, dimmed elements #a89aa2). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Do NOT reproduce the reference's content.\n\nComposition: the five machines as simple, light, easily recognizable silhouettes (gaming GPU card, studio desktop tower, graphics card, game console, slim laptop) stacked vertically, each row paired with its numbers. The last row (Your laptop, $0) is the hero — make it land softly, e.g. in green (#40d880) or gold, clearly the takeaway. Everything must be effortless to read from across a room: large clean type, airy spacing, zero clutter. Light on the eyes — no heavy borders, no dense grid, no thick table rules.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nFinish: avoid glossy 3D rendering, metallic effects, decorative ribbons, heavy borders, and unnecessary visual complexity.\n\nText: ONLY the machine names and the data numbers listed above may appear, rendered cleanly and legibly. NEVER reproduce or copy any text visible in the attached reference images."
     },
     "s16-vram-budget": {
       "file": "assets/images/s16-vram-budget.png",
@@ -786,13 +796,13 @@
       "file": "assets/images/s20-small-orchestrated.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (1:1 square) showing a small AI model at the center of a clean circuit, orchestrating its tools.\n\nCenter: a compact chip labeled 'Qwen 3 \u00b7 1.7B' \u2014 small, neat, confident. Around it, connected by thin glowing circuit lines with small node dots (circuit-board style), four simple recognizable icons: a code bracket icon </>, a script file icon, a skill/gear icon, and a classifier/funnel icon. Each line flows FROM the small chip TO an icon \u2014 the small model is directing them, feeding each one a focused task. The whole composition reads as 'small brain + orchestrated tools'.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Stylized 3D cartoon illustration with clean defined contours. Semi-realistic proportions with slightly exaggerated geometry. Dark plum materials, gold and orange accents, warm cream highlights (exact palette: dark plum #231924 \u2192 #251b26, gold #f0c040, orange #f08912, cream #f4e8e0, dim #a89aa2). Smooth gradients, rich dimensional shading, crisp surface details. Controlled warm lighting, subtle ambient shadows. Restrained glow on the circuit lines only. Premium video game illustration aesthetic. Do NOT reproduce the reference's content.\n\nComposition: centered chip, icons in a loose ring around it, generous negative space, clear visual hierarchy \u2014 the small chip is the hero. Clean and simple, effortless to read from across a room.\n\nText: ONLY 'Qwen 3 \u00b7 1.7B' on the chip may appear. No other words. NEVER copy text from the reference images.\n\nBackground: fully transparent PNG with real alpha channel \u2014 ALWAYS."
+      "prompt": "Create a presentation slide image (1:1 square) showing a small AI model at the center of a clean circuit, orchestrating its tools.\n\nCenter: a compact chip labeled 'Qwen 3 · 1.7B' — small, neat, confident. Around it, connected by thin glowing circuit lines with small node dots (circuit-board style), four simple recognizable icons: a code bracket icon </>, a script file icon, a skill/gear icon, and a classifier/funnel icon. Each line flows FROM the small chip TO an icon — the small model is directing them, feeding each one a focused task. The whole composition reads as 'small brain + orchestrated tools'.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Stylized 3D cartoon illustration with clean defined contours. Semi-realistic proportions with slightly exaggerated geometry. Dark plum materials, gold and orange accents, warm cream highlights (exact palette: dark plum #231924 → #251b26, gold #f0c040, orange #f08912, cream #f4e8e0, dim #a89aa2). Smooth gradients, rich dimensional shading, crisp surface details. Controlled warm lighting, subtle ambient shadows. Restrained glow on the circuit lines only. Premium video game illustration aesthetic. Do NOT reproduce the reference's content.\n\nComposition: centered chip, icons in a loose ring around it, generous negative space, clear visual hierarchy — the small chip is the hero. Clean and simple, effortless to read from across a room.\n\nText: ONLY 'Qwen 3 · 1.7B' on the chip may appear. No other words. NEVER copy text from the reference images.\n\nBackground: fully transparent PNG with real alpha channel — ALWAYS."
     },
     "s20-big-solo": {
       "file": "assets/images/s20-big-solo.png",
       "type": "ai-image",
       "bg": "alpha",
-      "prompt": "Create a presentation slide image (1:1 square) showing a large AI model alone, trying to do everything itself \u2014 no tools, no help.\n\nCenter: one big chunky chip labeled 'Qwen 3.8 \u00b7 27B' \u2014 large, powerful, but isolated. Around it: faint, broken or disconnected circuit stubs leading NOWHERE \u2014 no icons, no connections, just dead ends. A few faded document/page icons float nearby, unconnected, suggesting it must handle documents, code, and tasks all by itself. The composition reads as 'big brain, solo, overloaded'.\n\nStyle: match the previous image in this conversation EXACTLY \u2014 same rendering style, lighting, palette, material treatment, glow level. Same strict style reference as before. Stylized 3D cartoon, clean contours, dark plum materials, gold and orange accents, cream highlights (palette: dark plum #231924 \u2192 #251b26, gold #f0c040, orange #f08912, cream #f4e8e0, dim #a89aa2). Smooth gradients, dimensional shading, restrained glow. Premium video game illustration aesthetic.\n\nComposition: centered big chip, more empty space around it than the first image (emphasize isolation), generous negative space. Clean and simple.\n\nText: ONLY 'Qwen 3.8 \u00b7 27B' on the chip may appear. No other words. NEVER copy text from the reference images.\n\nBackground: fully transparent PNG with real alpha channel \u2014 ALWAYS."
+      "prompt": "Create a presentation slide image (1:1 square) showing a large AI model alone, trying to do everything itself — no tools, no help.\n\nCenter: one big chunky chip labeled 'Qwen 3.8 · 27B' — large, powerful, but isolated. Around it: faint, broken or disconnected circuit stubs leading NOWHERE — no icons, no connections, just dead ends. A few faded document/page icons float nearby, unconnected, suggesting it must handle documents, code, and tasks all by itself. The composition reads as 'big brain, solo, overloaded'.\n\nStyle: match the previous image in this conversation EXACTLY — same rendering style, lighting, palette, material treatment, glow level. Same strict style reference as before. Stylized 3D cartoon, clean contours, dark plum materials, gold and orange accents, cream highlights (palette: dark plum #231924 → #251b26, gold #f0c040, orange #f08912, cream #f4e8e0, dim #a89aa2). Smooth gradients, dimensional shading, restrained glow. Premium video game illustration aesthetic.\n\nComposition: centered big chip, more empty space around it than the first image (emphasize isolation), generous negative space. Clean and simple.\n\nText: ONLY 'Qwen 3.8 · 27B' on the chip may appear. No other words. NEVER copy text from the reference images.\n\nBackground: fully transparent PNG with real alpha channel — ALWAYS."
     },
     "s23-qr-squid-os": {
       "file": "assets/images/s23-qr-squid-os.png",
@@ -804,6 +814,10 @@
     },
     "s23-qr-linkedin": {
       "file": "assets/images/s23-qr-linkedin.png",
+      "type": "provided"
+    },
+    "s23-companion": {
+      "file": "assets/images/s23-companion.png",
       "type": "provided"
     }
   },
