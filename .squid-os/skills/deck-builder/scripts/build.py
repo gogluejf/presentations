@@ -230,7 +230,7 @@ def _write_css(talk_dir, deck_dir, data=None):
 /* Title placement: centered on every slide (design decision 2026-11-21) */
 section > h2.tl-title { position: absolute; top: 76px; left: 0; right: 0; margin: 0 auto; max-width: 85%; z-index: 5; text-align: center; }
 /* Rows/code-steps slides: title top-left, matching original (#s34 > h2 { top:76px; left:96px }) */
-.rows-slide > h2.tl-title, .code-slide > h2.tl-title { left: 96px; right: auto; max-width: 80%; margin: 0; text-align: left; }
+.code-slide > h2.tl-title { left: 96px; right: auto; max-width: 80%; margin: 0; text-align: left; }
 .center-title { position: absolute; top: 76px; left: 0; right: 0; text-align: center; margin: 0; z-index: 5; }
 .big { font-size: 64px; text-align: center; margin: 0; }
 .center-body { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
