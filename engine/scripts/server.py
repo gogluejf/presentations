@@ -15,6 +15,7 @@ Voice channel (companion hold-to-talk):
   POST /voice/stop    → shells out to `squid-voice-gw stop`
   GET  /voice/status  → gateway status passthrough
 """
+from collections import deque
 import http.server
 import json
 import os
@@ -29,6 +30,7 @@ TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.ab
 DIR = os.path.join(TALK_DIR, "deck")
 TOTAL_SLIDES = int(os.environ.get("TOTAL_SLIDES", "999"))
 
+_reveal_commands = deque(maxlen=32)  # Separate from whole-slide /nav.
 _lock = threading.Lock()
 _nav_target = None   # e.g. 15 — the slide the deck should be on
 _pos = 1             # start at slide 1 by default
@@ -138,6 +140,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
                 self._json({"ok": False, "error": str(e)}, 502)
             return
+        if path == "/reveal":
+            with _lock:
+                while _reveal_commands and time.monotonic() - _reveal_commands[0][1] > 3:
+                    _reveal_commands.popleft()
+                command = {"dir": _reveal_commands.popleft()[0]} if _reveal_commands else {}
+            self._json(command)
+            return
         if path == "/nav":
             target = _get_nav()
             self._json({"slide": target} if target else {})
@@ -171,6 +180,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             ok = _voice_cmd(action)
             self._json({"ok": ok, "action": action,
                         **({} if ok else {"error": "busy"})})
+            return
+        if path == "/reveal":
+            direction = self._read_json().get("dir")
+            if type(direction) is not int or direction not in (-1, 1):
+                self._json({"ok": False, "error": "dir must be -1 or 1"}, 400)
+                return
+            with _lock:
+                _reveal_commands.append((direction, time.monotonic()))
+            self._json({"ok": True})
             return
         if path == "/nav":
             cmd = self._read_json()

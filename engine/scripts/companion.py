@@ -295,6 +295,22 @@ body {{
   0%, 100% {{ box-shadow: 0 0 0 6px rgba(240,137,18,0.25), 0 0 24px rgba(240,137,18,0.5); }}
   50% {{ box-shadow: 0 0 0 10px rgba(240,137,18,0.35), 0 0 34px rgba(240,137,18,0.7); }}
 }}
+/* Reveal arrows flank the voice button; slide Prev/Next remain separate. */
+.step-btn {{
+  position: fixed;
+  bottom: calc(111px + env(safe-area-inset-bottom, 0px));
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(23,24,31,0.97);
+  border: 1.5px solid rgba(240,192,64,0.55);
+  color: var(--gold); display: flex;
+  align-items: center; justify-content: center;
+  z-index: 110; cursor: pointer; touch-action: manipulation;
+}}
+.step-btn:active {{ background: rgba(240,192,64,0.25); }}
+.step-btn svg {{ width: 20px; height: 20px; fill: none;
+  stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }}
+.step-btn.prev {{ left: calc(50% - 104px); }}
+.step-btn.next {{ left: calc(50% + 58px); }}
 </style>
 </head>
 <body>
@@ -315,6 +331,12 @@ body {{
   <div id="demos-list"></div>
 </div>
 
+<button class="step-btn prev" id="step-prev" onclick="step(-1)" aria-label="Previous reveal step" title="Previous reveal step">
+  <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+</button>
+<button class="step-btn next" id="step-next" onclick="step(1)" aria-label="Next reveal step" title="Next reveal step">
+  <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+</button>
 <!-- Voice FAB — hold to talk (sponge-style gold outline avatar) -->
 <button class="voice-fab" id="voice-btn" aria-label="Hold to talk">
   <img src="images/squid-mark.png" alt="squid">
@@ -378,6 +400,16 @@ function render(n, since, start) {{
   }} else {{
     demosList.innerHTML = `<div class="no-demo">No demo here — just talk</div>`;
   }}
+}}
+
+// Reveal steps use a separate API; the deck applies native Reveal next/prev.
+async function step(dir) {{
+  try {{
+    const r = await fetch("/reveal", {{ method: "POST",
+      headers: {{ "Content-Type": "application/json" }},
+      body: JSON.stringify({{dir}}) }});
+    if (!r.ok) console.error("Reveal command failed:", r.status);
+  }} catch (e) {{ console.error("Reveal command failed:", e); }}
 }}
 
 // Navigation

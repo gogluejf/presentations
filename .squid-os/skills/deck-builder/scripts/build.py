@@ -190,6 +190,23 @@ def _get_footer():
       reportPos();
     });
     window.addEventListener('load', reportPos);
+    // Independent reveal channel: native arrow behavior, never a slide index.
+    // Sequential polling prevents overlapping requests or reordered clicks.
+    function pollReveal() {
+      if (!Reveal.isReady()) {
+        setTimeout(pollReveal, 200);
+        return;
+      }
+      fetch('/reveal')
+        .then(function (r) { return r.json(); })
+        .then(function (cmd) {
+          if (cmd.dir === 1) Reveal.next();
+          else if (cmd.dir === -1) Reveal.prev();
+        })
+        .catch(function () {})
+        .finally(function () { setTimeout(pollReveal, 200); });
+    }
+    pollReveal();
   })();
 </script>
 </body>
