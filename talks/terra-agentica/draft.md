@@ -75,17 +75,19 @@ notes:
 * I wanted to learn
 * I made many discoveries during the process
 
-## Beat 7: The secret cost of your harness
+## Beat 7: The secret cost of your harness and cloud AI
 type: claim
 arc: problem
 notes:
 * Just saying hello in Claude Code costs ~50k tokens
-* The speed of cloud AI (TTFT)
+* TTFT is a hidden cost most people neglect
 * QR code: 5sec / 700 tokens here vs 90sec / 50k on Claude
 
 visual:
-* System prompt comparison — Squid OS vs Claude (from Mirego)
-* Latency/TTFT — GPT vs Qwen local (from Mirego)
+* Two columns (80% width, 1:2.5 ratio)
+* Left "Token Tax" — system prompt token count comparison (s6-tokens)
+* Right "Latency / Inference Speed Cost" — GPT-5.6-sol vs Qwen local TTFT/speed (s6-latency)
+
 demo:
 * Generate a QR code for squid os git repo — 5sec, 700 tokens locally vs 90sec, 50k on Claude
 
