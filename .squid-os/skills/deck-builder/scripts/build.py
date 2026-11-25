@@ -192,19 +192,21 @@ def _get_footer():
     window.addEventListener('load', reportPos);
     // Independent reveal channel: native arrow behavior, never a slide index.
     // Sequential polling prevents overlapping requests or reordered clicks.
+    // Long-poll /reveal?wait=1 so commands are delivered immediately and no
+    // repeated requests occur while idle.
     function pollReveal() {
       if (!Reveal.isReady()) {
-        setTimeout(pollReveal, 200);
+        setTimeout(pollReveal, 50);
         return;
       }
-      fetch('/reveal')
+      fetch('/reveal?wait=1', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (cmd) {
           if (cmd.dir === 1) Reveal.next();
           else if (cmd.dir === -1) Reveal.prev();
         })
         .catch(function () {})
-        .finally(function () { setTimeout(pollReveal, 200); });
+        .finally(function () { setTimeout(pollReveal, 50); });
     }
     pollReveal();
   })();

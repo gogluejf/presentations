@@ -141,11 +141,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self._json({"ok": False, "error": str(e)}, 502)
             return
         if path == "/reveal":
-            with _lock:
-                while _reveal_commands and time.monotonic() - _reveal_commands[0][1] > 3:
-                    _reveal_commands.popleft()
-                command = {"dir": _reveal_commands.popleft()[0]} if _reveal_commands else {}
-            self._json(command)
+            wait = "wait" in self.path.split("?", 1)[1].split("&") if "?" in self.path else False
+            deadline = time.monotonic() + (5 if wait else 0)
+            while True:
+                with _lock:
+                    while _reveal_commands and time.monotonic() - _reveal_commands[0][1] > 3:
+                        _reveal_commands.popleft()
+                    if _reveal_commands:
+                        command = {"dir": _reveal_commands.popleft()[0]}
+                    else:
+                        command = None
+                if command is not None:
+                    self._json(command)
+                    return
+                if not wait or time.monotonic() >= deadline:
+                    self._json({})
+                    return
+                time.sleep(0.05)
             return
         if path == "/nav":
             target = _get_nav()
