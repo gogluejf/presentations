@@ -410,8 +410,14 @@ function render(n, since, start) {{
   }}
 }}
 
+// Basic haptic feedback, matching Petal Panic's touch fallback.
+function buzz(pattern) {{
+  try {{ navigator.vibrate?.(pattern); }} catch {{}}
+}}
+
 // Reveal steps use a separate API; the deck applies native Reveal next/prev.
 async function step(dir) {{
+  buzz(15);
   try {{
     const r = await fetch("/reveal", {{ method: "POST",
       headers: {{ "Content-Type": "application/json" }},
@@ -442,6 +448,7 @@ async function nav(dir) {{
     e.preventDefault();
     if (holding) return;
     holding = true;
+    buzz(20);
     btn.classList.add("recording");
     voiceCmd("start");
   }}
@@ -449,6 +456,7 @@ async function nav(dir) {{
     e.preventDefault();
     if (!holding) return;
     holding = false;
+    buzz([20,40,20]);
     btn.classList.remove("recording");
     voiceCmd("stop");
   }}
