@@ -1,0 +1,206 @@
+{
+  "title": "Your Harness Doesn't Need to Be Smart",
+  "slides": [
+    {
+      "id": 1,
+      "layout": "cover",
+      "content": {
+        "title": "Your Harness Doesn't Need to Be Smart",
+        "image": "squid-logo",
+        "subtext": "[Local AI|gold] · Terra Agentica 2026"
+      },
+      "title": "Your Harness Doesn't Need to Be Smart",
+      "notes": [
+        "Title + name on screen",
+        "No speech, let it land for 5 seconds"
+      ]
+    },
+    {
+      "id": 2,
+      "layout": "bio",
+      "content": {
+        "name": "JF René",
+        "items": [
+          "Tech Advisor",
+          "Former CTO",
+          "Builder",
+          "Entrepreneur",
+          "OSS Enthusiast",
+          "UX OCD"
+        ],
+        "image": "jf-avatar-crop",
+        "qr": "qr-linkedin"
+      },
+      "title": "I'm an ex-CTO, a builder and I'm obsessed with UX",
+      "notes": [
+        "Ex-CTO",
+        "Builder and serial entrepreneur",
+        "ADHD and obsessed with UX"
+      ]
+    },
+    {
+      "id": 3,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-rigstack",
+              "subtext": "I built an inference server to empower my OS with local AI"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-squidos",
+              "subtext": "The harness, how I control my OS"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s3-runngun",
+              "subtext": "A game I'm building to prove it works"
+            }
+          }
+        ],
+        "width": "80%"
+      },
+      "title": "What I'm building now",
+      "notes": [
+        "I am deep in AI local",
+        "Rig Stack — local inference, the engine under everything",
+        "Squid OS — the harness that controls my OS",
+        "Run N Gun — a game I'm building to prove it works"
+      ]
+    },
+    {
+      "id": 4,
+      "layout": "single-image",
+      "content": {
+        "image": "s4-logowall",
+        "width": "50%",
+        "reveal": "all"
+      },
+      "title": "Personal vs Coding Agent?",
+      "notes": [
+        "Claude, Codex?",
+        "Cursor, DeepSeek?",
+        "Hermes, OpenClaw — or anything similar?",
+        "opencode, pi — or build your own?",
+        "Does anyone understand the distinction of each?"
+      ]
+    },
+    {
+      "id": 5,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "s5-inside",
+              "subtext": "Reinventing the world in your harness"
+            },
+            "title": "Cramped",
+            "align": "center"
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s5-outside",
+              "subtext": "Classic dependency inversion"
+            },
+            "title": "In control",
+            "align": "center"
+          }
+        ],
+        "width": "80%"
+      },
+      "title": "We're customizing in the wrong place",
+      "notes": [
+        "We customize inside the harness",
+        "It can do anything in your OS",
+        "Harness stays thin, controls the outside (dip)"
+      ]
+    },
+    {
+      "id": 6,
+      "layout": "title-rows",
+      "content": {
+        "rows": [
+          "I can't delegate my OS to a cloud AI",
+          "[... so I built a local AI OS harness|gold]"
+        ],
+        "reveal": "step"
+      },
+      "title": "I can't delegate my OS to a cloud AI",
+      "notes": [
+        "Lack of transparency",
+        "Behavior changes all the time",
+        "I wanted to learn",
+        "I made many discoveries during the process"
+      ]
+    }
+  ],
+  "duration": 10,
+  "assets": {
+    "jf-avatar-crop": {
+      "file": "assets/images/jf-avatar-crop.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "qr-linkedin": {
+      "file": "assets/images/qr-linkedin.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-logo": {
+      "file": "assets/images/squid-logo.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-mark": {
+      "file": "assets/images/squid-mark.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "s3-rigstack": {
+      "file": "assets/images/s3-rigstack.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek desktop gaming rig tower with a large GPU / graphics card visible through a glass side panel, glowing subtly, representing a local AI inference server.\n\nStyle: match the attached reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set.\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the rig centered, clean and simple, generous negative space around it. The words 'RIG STACK' rendered large and clear as the focal text above or beside the rig. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Rig Stack is my local inference server — it serves local models on my own hardware. The visual should feel like a neat, powerful personal machine, not a data center."
+    },
+    "s3-squidos": {
+      "file": "assets/images/s3-squidos.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek modern laptop, open and facing the viewer, with a glowing gold squid mark centered in the middle of its screen — representing an AI harness running on the machine.\n\nStyle: match the attached reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK and RUN N GUN slide images made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the laptop centered, clean and simple, generous negative space around it. The words 'SQUID OS' rendered large and clear as the focal text above or beside the laptop. The gold squid mark glows in the center of the laptop screen. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: use the attached gold squid mark accurately for the on-screen glow. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Squid OS is the harness I built to control my operating system with local AI. The visual should feel like a personal machine empowered by an AI layer, consistent with the RIG STACK inference-server image."
+    },
+    "s3-runngun": {
+      "file": "assets/images/s3-runngun.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a dynamic hero character from a top-down arcade shooter game, in the exact style of the attached reference character (pixel-art gunslinger with red costume, black mask, rose and white plume, gold revolver) — but rendered as a clean presentation illustration matching our deck's visual identity.\n\nStyle: match the attached deck reference images exactly — same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set (like the RIG STACK slide image made earlier in this conversation).\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). The character keeps her own red/black costume colors from the reference, but the overall scene uses the deck palette. Keep the palette tight.\n\nComposition: the character in an action pose (aiming/shooting) centered or slightly off-center, with the words 'RUN N GUN' rendered large and clear as the focal text. Generous negative space so slide text can sit nearby. Focal point uncluttered.\n\nBrand: the gold squid mark may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Run N Gun is a game I'm building to prove local AI works — a top-down shooter where a local model controls the character. The visual should feel like a polished game hero shot for a presentation."
+    },
+    "s4-logowall": {
+      "file": "assets/images/s4-logowall.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (16:9 landscape) showing a dense wall of seven glowing agent-tool emblems — a stylized logo wall representing the overwhelming sprawl of AI coding agents.\n\nThe seven emblems, each rendered as a clean glowing badge with its recognizable mark from the attached logo references: Claude Code (sparkle/asterisk), Cursor (chevron arrow), Codex (terminal bracket), DeepSeek (while fin), OpenCode (open brace), Pi (the pi glyph), Hermes (winged helmet). Under each emblem, its small wordmark label: 'claude code', 'cursor', 'codex', 'deepseek', 'opencode', 'pi', 'hermes' — these seven labels are the ONLY text allowed in the image.\n\nStyle: the attached deck image is a STYLE REFERENCE ONLY — match its rendering style, lighting, and mood, but do NOT copy its subject, layout, or any text it contains. The attached logo files are SHAPE REFERENCES ONLY — take each tool's mark shape from them, restyled into the deck visual identity. This is part of a presentation deck with a consistent visual identity; the attached style example defines that identity — match it.\n\nTheme & colors: dark plum background (#2a1f28 family), emblems in gold (#f0c040) and orange (#f08912) gradients with soft cream highlights (#f4e8e0). Keep the palette tight — no other hues.\n\nComposition: the seven emblems in a dense asymmetric cluster filling most of the frame — a chaotic marketplace pile, not a rigid grid. Vary sizes slightly for organic feel. Center-lower area slightly darker and calmer so slide title text can sit above. Focal point: the sheer quantity of marks.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nText rule: ONLY the seven listed wordmarks under the emblems. No other words, letters, or text anywhere — never reproduce text visible in the attached reference images.\n\nContext provided by the speaker: this slide asks the audience 'What's inside your agent?' — the wall should feel impressive but slightly overwhelming, a crowded marketplace of tools nobody fully understands."
+    },
+    "s5-inside": {
+      "file": "assets/images/s5-inside.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": ""
+    },
+    "s5-outside": {
+      "file": "assets/images/s5-outside.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": ""
+    }
+  }
+}

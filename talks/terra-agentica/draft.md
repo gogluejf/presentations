@@ -55,13 +55,13 @@ notes:
 visual:
 * AI-generated logo wall — opencode, claude code, deepseek, codex, cursor, pi, hermes — visually attractive, representing the overwhelming offer
 
-## Beat 5: You're customizing in the wrong place
+## Beat 5: We're customizing in the wrong place
 type: claim
 arc: problem
 notes:
-* Tendency is to customize inside the harness (PI, DeepSeek)
-* Agent can do approximately anything you have in mind
-* The harness should be minimal and interact with the environment around it
+* We customize inside the harness
+* It can do anything in your OS
+* Harness stays thin, controls the outside (dip)
 
 visual:
 * Internal workflow representation — things happening inside the harness, cramped and crowded
