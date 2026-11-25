@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import threading
+import time
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8470
 TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "talks", "mirego")
@@ -25,7 +26,8 @@ DIR = os.path.join(TALK_DIR, "deck")
 
 _lock = threading.Lock()
 _nav_target = None   # e.g. 15 — the slide the deck should be on
-_pos = None          # last slide number reported by the deck page
+_pos = 1             # start at slide 1 by default
+_pos_since = time.time()
 
 
 def _set_nav(slide):
@@ -40,14 +42,15 @@ def _get_nav():
 
 
 def _set_pos(slide):
-    global _pos
+    global _pos, _pos_since
     with _lock:
         _pos = slide
+        _pos_since = time.time()
 
 
 def _get_pos():
     with _lock:
-        return _pos
+        return _pos, _pos_since
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -84,8 +87,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json({"slide": target} if target else {})
             return
         if path == "/pos":
-            pos = _get_pos()
-            self._json({"slide": pos} if pos else {})
+            pos, since = _get_pos()
+            if pos:
+                self._json({"slide": pos, "since": since})
+            else:
+                self._json({})
             return
         if path == "/companion":
             companion_path = os.path.join(os.path.abspath(DIR), "companion.html")
@@ -121,7 +127,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json({"ok": True})
             return
         if path == "/next" or path == "/prev":
-            current = _get_pos()
+            current, _ = _get_pos()
             if current is None:
                 self._json({"ok": False, "error": "no position yet"}, 400)
                 return

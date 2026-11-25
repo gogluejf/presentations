@@ -143,11 +143,9 @@ def _get_footer():
     });
   });
   // Live-run nav channel: poll /nav every 200ms; if target != current, go there.
-  // Report pos ONLY on user-initiated changes (keyboard/click), not on nav-driven moves.
+  // Always report pos on slide change so server knows where we are + when we got here.
   (function () {
-    var navDriven = false;
     function reportPos() {
-      if (navDriven) { navDriven = false; return; }
       var i = Reveal.getIndices();
       fetch('/pos', { method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -161,7 +159,6 @@ def _get_footer():
           if (cmd && cmd.slide != null) {
             var current = Reveal.getIndices().h + 1;
             if (cmd.slide !== current) {
-              navDriven = true;
               Reveal.slide(cmd.slide - 1);
             }
           }

@@ -35,7 +35,18 @@ def _norm_talk(talk: str) -> str:
 
 
 def _open_in_chromium(url: str):
-    """Open the deck in a Chromium app window (per README). Returns True if launched."""
+    """Open the deck in a Chromium app window. Skip if already open."""
+    port = url.rsplit(":", 1)[-1]
+    # Check if an --app window for this port is already running
+    try:
+        import urllib.request, json as _json
+        tabs = _json.load(urllib.request.urlopen("http://localhost:9222/json", timeout=2))
+        for t in tabs:
+            if f":{port}" in t.get("url", ""):
+                print(f"deck already open at {t['url']}")
+                return True
+    except Exception:
+        pass
     for binary in ("chromium", "chromium-browser"):
         path = shutil.which(binary)
         if not path:
@@ -45,6 +56,7 @@ def _open_in_chromium(url: str):
                 [path, f"--app={url}"],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
+            print(f"opened {url} in chromium --app")
             return True
         except OSError:
             continue
@@ -62,9 +74,7 @@ def cmd_serve(args):
         sys.exit(1)
     if args.open:
         url = f"http://localhost:{args.port}"
-        if _open_in_chromium(url):
-            print(f"opened {url} in chromium --app")
-        else:
+        if not _open_in_chromium(url):
             print(f"could not find chromium — open manually: {url}", file=sys.stderr)
 
 

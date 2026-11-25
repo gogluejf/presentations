@@ -262,15 +262,19 @@ const SLIDES = {slides_json};
 let lastPos = -1;
 let slideStart = Date.now();
 
-function render(n) {{
+function render(n, since) {{
   const s = SLIDES[n - 1];
   if (!s) return;
   document.getElementById("snum").textContent = "SLIDE " + n;
   document.getElementById("stitle").textContent = s.title;
   document.getElementById("indicator").textContent = n + " / " + SLIDES.length;
 
-  // Reset timer on slide change
-  slideStart = Date.now();
+  // Reset timer from server timestamp
+  if (since) {{
+    slideStart = since * 1000;
+  }} else {{
+    slideStart = Date.now();
+  }}
   updateTimer();
 
   // Notes — one card each
@@ -331,7 +335,7 @@ async function poll() {{
     if (d.slide) {{
       if (d.slide !== lastPos) {{
         lastPos = d.slide;
-        render(lastPos);
+        render(lastPos, d.since);
       }}
     }}
   }} catch(e) {{}}
