@@ -86,6 +86,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 pos = _pos
             self._json({"slide": pos} if pos else {})
             return
+        if path == "/companion":
+            companion_path = os.path.join(os.path.abspath(DIR), "companion.html")
+            if os.path.exists(companion_path):
+                with open(companion_path, "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                self.send_error(404, "companion.html not found — run companion.py first")
+            return
         super().do_GET()
 
     def do_POST(self):
