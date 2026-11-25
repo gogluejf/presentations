@@ -411,8 +411,16 @@ function render(n, since, start) {{
 }}
 
 // Basic haptic feedback, matching Petal Panic's touch fallback.
+let _vibrateWarned = false;
 function buzz(pattern) {{
-  try {{ navigator.vibrate?.(pattern); }} catch {{}}
+  if (!navigator.vibrate) {{
+    if (!_vibrateWarned) {{
+      _vibrateWarned = true;
+      console.warn("companion: vibration not available in this browser/context");
+    }}
+    return;
+  }}
+  try {{ navigator.vibrate(pattern); }} catch {{}}
 }}
 
 // Reveal steps use a separate API; the deck applies native Reveal next/prev.
@@ -428,8 +436,10 @@ async function step(dir) {{
 
 // Navigation
 async function nav(dir) {{
-  const endpoint = dir === 1 ? "/next" : "/prev";
-  await fetch(endpoint, {{ method: "POST" }});
+  buzz(15);
+  try {{
+    await fetch(dir === 1 ? "/next" : "/prev", {{ method: "POST" }});
+  }} catch (e) {{ console.error("Slide navigation failed:", e); }}
 }}
 
 // Voice — hold to talk. touchstart → /voice/start, touchend/cancel →
@@ -561,8 +571,14 @@ async function poll() {{
     const r = await fetch("/pos");
     const d = await r.json();
     if (d.slide && d.slide !== lastPos) {{
+      const previous = lastPos;
       lastPos = d.slide;
       render(lastPos, d.since, d.start);
+      // Haptic confirmation only for whole-slide changes, not reveal steps.
+      if (previous > 0) {{
+        console.log("companion: slide changed", previous, "→", d.slide);
+        buzz([25,40,25]);
+      }}
     }}
   }} catch(e) {{}}
   setTimeout(poll, 200);
