@@ -65,12 +65,15 @@ def validate(data):
     jsonschema.validate(instance=data, schema=schema)
 
 
-def new_talk(title):
+def new_talk(title, duration=None):
     """Return a minimal valid talk structure."""
-    return {
+    data = {
         "title": title,
         "slides": []
     }
+    if duration:
+        data["duration"] = duration
+    return data
 
 
 # --- Slide CRUD helpers ------------------------------------------------------

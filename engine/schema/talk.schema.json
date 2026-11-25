@@ -12,6 +12,11 @@
       "type": "string",
       "minLength": 1
     },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total talk duration in minutes."
+    },
     "meta": {
       "type": "object",
       "description": "Deck-level metadata (bio, logo, final slide).",

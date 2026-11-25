@@ -61,6 +61,7 @@ Keep the tag set small. If a beat doesn't fit these five, it's `story` or `claim
 ### 2. Shape the Story (the important part)
 
 **Meta — non-negotiable before any beats:**
+- **Duration:** Total talk length in minutes (e.g. 10, 20, 30). Always in minutes.
 - **Audience:** Who exactly? What do they already know/believe? What do they resist?
 - **Goal:** After this talk, what should they FEEL, THINK, or DO? (pick one primary)
 - **Core message:** If they remember ONE thing, what is it? (one sentence)

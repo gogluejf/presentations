@@ -3,6 +3,7 @@
 Running AI Locally: Myths vs. Reality
 
 ## Meta
+- **Duration:** 30 min
 - **Audience:** Students and early builders from McHacks, The AI Collective, and AI Practitioners MTL. Choosing tools for hackathons and projects. They know cloud AI well; local AI is new territory — they suspect it's slow or a toy.
 - **Goal:** Convince students that local AI covers 95% of their daily work — big reasoning models AND tiny utility models — on hardware they can actually afford. Leave knowing exactly what to install for their next project.
 - **Core message:** You don't need a frontier model or a frontier price tag — 95% of what you do runs locally, fast, on decent hardware.

@@ -364,7 +364,8 @@
         "reveal": "step"
       },
       "notes": [
-        "See notes on slide 14"
+        "See notes on slide 14",
+        "Qwen 3.8 27B achieves close to Fable 5"
       ]
     },
     {
@@ -377,7 +378,6 @@
       "notes": [
         "Open-weight is ~3 months behind frontier models",
         "Dense models are exceptionally close to frontier",
-        "Qwen 3.8 27B achieves close to Fable 5",
         "Inkling 2 mini 26.4B (apparently between Qwen 3.8)",
         "Qwen 4 27B is coming (rumor: close to Opus 5.5)"
       ]
@@ -806,5 +806,6 @@
       "file": "assets/images/s23-qr-linkedin.png",
       "type": "provided"
     }
-  }
+  },
+  "duration": 30
 }

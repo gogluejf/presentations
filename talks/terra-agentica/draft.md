@@ -1,6 +1,7 @@
 # Your Harness Doesn't Need to Be Smart
 
 ## Meta
+- **Duration:** 10 min
 - **Audience:** 30 seasoned CTOs integrating AI agents in teams. They've shipped solo with AI — the question is organizational: how do agents fit where multiple humans collaborate?
 - **Goal:** Make them think: local AI + minimal harness = powerful workflows at near-zero token cost, instead of depending on cloud AI and hardcoded harnesses. Sensitize that simple local workflows are more powerful than they expect.
 - **Core message:** Everyone customizes inside their AI harness — but the harness is the wrong place. I built my own minimal one that controls my actual environment, and it runs 95% on my own hardware with minimal token consumption.

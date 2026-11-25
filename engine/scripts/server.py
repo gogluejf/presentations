@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Deck HTTP server — serves the deck/ folder with no-cache headers.
 
-Nav channel for live-run (poll + ack, nothing lost):
-  GET  /nav           → pending command {"id": N, "slide": M} or {}
-                        (deck page polls every ~500ms; command stays pending until acked)
-  POST /nav           → body {"slide": M}: new command; returns {"id": N}
-  POST /nav/ack       → body {"id": N}: client confirms it navigated; server flushes
-One slot: a new POST overwrites any pending (unacked) command.
+Nav channel (simple, no ack):
+  GET  /nav           → pending command {"slide": M} or {}
+                        (deck polls every ~200ms; if slide != current, it goes there)
+  POST /nav           → body {"slide": M}: set the target; overwrites any previous
+  POST /next          → advance one slide from current pos
+  POST /prev          → go back one slide from current pos
+  POST /pos           → body {"slide": M}: deck reports its position (user-initiated only)
+  GET  /pos           → current known position {"slide": M} or {}
+
+No ack, no flush. Command persists until a new one overwrites it.
+Deck ignores the command if it's already on that slide.
 """
 import http.server
 import json
@@ -18,33 +23,31 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8470
 TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "talks", "mirego")
 DIR = os.path.join(TALK_DIR, "deck")
 
-_nav_lock = threading.Lock()
-_nav_cmd = None   # e.g. {"id": 7, "slide": 15}
-_nav_seq = 0
-_pos = None       # last slide number reported by the open deck page
+_lock = threading.Lock()
+_nav_target = None   # e.g. 15 — the slide the deck should be on
+_pos = None          # last slide number reported by the deck page
 
 
-def _post(cmd_body):
-    global _nav_cmd, _nav_seq
-    with _nav_lock:
-        _nav_seq += 1
-        _nav_cmd = {"id": _nav_seq, **cmd_body}
-        return _nav_cmd["id"]
+def _set_nav(slide):
+    global _nav_target
+    with _lock:
+        _nav_target = slide
 
 
-def _ack(cmd_id):
-    global _nav_cmd
-    with _nav_lock:
-        if _nav_cmd and _nav_cmd["id"] == cmd_id:
-            _nav_cmd = None
-            return True
-        return False
+def _get_nav():
+    with _lock:
+        return _nav_target
 
 
 def _set_pos(slide):
     global _pos
-    with _nav_lock:
+    with _lock:
         _pos = slide
+
+
+def _get_pos():
+    with _lock:
+        return _pos
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -77,13 +80,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/nav":
-            with _nav_lock:
-                cmd = dict(_nav_cmd) if _nav_cmd else {}
-            self._json(cmd)
+            target = _get_nav()
+            self._json({"slide": target} if target else {})
             return
         if path == "/pos":
-            with _nav_lock:
-                pos = _pos
+            pos = _get_pos()
             self._json({"slide": pos} if pos else {})
             return
         if path == "/companion":
@@ -105,15 +106,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/nav":
             cmd = self._read_json()
-            if "slide" not in cmd:
-                self._json({"ok": False, "error": "missing slide"}, 400)
+            slide = cmd.get("slide")
+            if not isinstance(slide, int) or slide < 1:
+                self._json({"ok": False, "error": "missing valid slide"}, 400)
                 return
-            cmd_id = _post(cmd)
-            self._json({"ok": True, "id": cmd_id})
-            return
-        if path == "/nav/ack":
-            body = self._read_json()
-            self._json({"ok": _ack(body.get("id"))})
+            _set_nav(slide)
+            self._json({"ok": True, "slide": slide})
             return
         if path == "/pos":
             body = self._read_json()
@@ -121,6 +119,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if isinstance(slide, int) and slide > 0:
                 _set_pos(slide)
             self._json({"ok": True})
+            return
+        if path == "/next" or path == "/prev":
+            current = _get_pos()
+            if current is None:
+                self._json({"ok": False, "error": "no position yet"}, 400)
+                return
+            delta = 1 if path == "/next" else -1
+            target = current + delta
+            if target < 1:
+                self._json({"ok": False, "error": "already at first slide"}, 400)
+                return
+            _set_nav(target)
+            self._json({"ok": True, "slide": target})
             return
         self.send_error(405)
 

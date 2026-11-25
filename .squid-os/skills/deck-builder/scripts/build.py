@@ -142,10 +142,12 @@ def _get_footer():
       hljs.highlightElement(block);
     });
   });
-  // Live-run nav channel: poll /nav every 500ms; on a command, jump and ack.
-  // Also reports the current slide to /pos so the server always knows where we are.
+  // Live-run nav channel: poll /nav every 200ms; if target != current, go there.
+  // Report pos ONLY on user-initiated changes (keyboard/click), not on nav-driven moves.
   (function () {
+    var navDriven = false;
     function reportPos() {
+      if (navDriven) { navDriven = false; return; }
       var i = Reveal.getIndices();
       fetch('/pos', { method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -157,15 +159,15 @@ def _get_footer():
         .then(function (r) { return r.json(); })
         .then(function (cmd) {
           if (cmd && cmd.slide != null) {
-            Reveal.slide(cmd.slide - 1);
-            fetch('/nav/ack', { method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ id: cmd.id })
-            }).catch(function () {});
+            var current = Reveal.getIndices().h + 1;
+            if (cmd.slide !== current) {
+              navDriven = true;
+              Reveal.slide(cmd.slide - 1);
+            }
           }
         })
         .catch(function () {});
-    }, 500);
+    }, 200);
     Reveal.on('slidechanged', reportPos);
     window.addEventListener('load', reportPos);
   })();

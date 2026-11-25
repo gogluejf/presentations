@@ -323,7 +323,7 @@ def cmd_init(args):
     if talk_path.exists():
         print(f"Refusing to init: {talk_path} already exists", file=sys.stderr)
         sys.exit(1)
-    data = tj.new_talk(args.title)
+    data = tj.new_talk(args.title, duration=args.duration)
     # Instantiate engine chrome assets (footer mark, cover logo, bio avatar)
     import shutil
     tpl_images = ENGINE_DIR / "template-deck" / "images"
@@ -565,6 +565,7 @@ def _build_base_parser():
 
     p = sub.add_parser("init", help="Create a new empty talk.json")
     p.add_argument("--title", required=True)
+    p.add_argument("--duration", type=int, help="Total talk duration in minutes")
 
     p = sub.add_parser("layouts", help="Show the layout reference table")
 
