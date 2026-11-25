@@ -156,6 +156,14 @@
         "Just saying hello costs you 50k tokens",
         "TTFT is a cost to productivity",
         "QR code: 90 sec and 50k on Claude"
+      ],
+      "demos": [
+        {
+          "name": "QR code local vs cloud",
+          "prompts": [
+            "Generate a QR code for squid-os.com"
+          ]
+        }
       ]
     },
     {
@@ -269,6 +277,15 @@
         "No software factory, just an operating layer",
         "The demo I do is way too slow on cloud AI to be interesting",
         "Voice and speech should belong to your machine"
+      ],
+      "demos": [
+        {
+          "name": "Voice to OS Action",
+          "prompts": [
+            "Load os-voice",
+            "Find the ski cat picture in my downloads folder and open it"
+          ]
+        }
       ]
     },
     {
@@ -319,6 +336,21 @@
         "Small models can run on laptop",
         "They can fit on 32GB",
         "I run small models under 3B"
+      ],
+      "demos": [
+        {
+          "name": "Panic game control",
+          "prompts": [
+            "Start os navigation",
+            "Open Panic game, control avatar: move right 2sec, after 1sec hold space 1sec, then J to shoot 1sec"
+          ]
+        },
+        {
+          "name": "Classifier demo",
+          "prompts": [
+            "Start the demo classifier skill"
+          ]
+        }
       ]
     },
     {
