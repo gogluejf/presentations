@@ -73,8 +73,8 @@ arc: problem
 notes:
 * Lack of transparency
 * Behavior changes all the time
-* I wanted to learn
-* I made many discoveries during the process
+* Can't YOLO with cloud AI
+* I wanted to learn — I made many discoveries
 
 ## Beat 7: The secret cost of your harness and cloud AI
 type: claim

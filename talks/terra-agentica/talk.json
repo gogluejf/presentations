@@ -139,8 +139,80 @@
       "notes": [
         "Lack of transparency",
         "Behavior changes all the time",
-        "I wanted to learn",
-        "I made many discoveries during the process"
+        "Can't YOLO with cloud AI",
+        "I wanted to learn — I made many discoveries"
+      ]
+    },
+    {
+      "id": 7,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "s6-tokens"
+            },
+            "title": "Token Tax",
+            "align": "center",
+            "weight": 1.0
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s6-latency"
+            },
+            "title": "Latency / Inference Speed Cost",
+            "align": "center",
+            "weight": 2.5
+          }
+        ],
+        "width": "80%"
+      },
+      "title": "The secret cost of your harness and cloud AI",
+      "notes": [
+        "Just saying hello in Claude Code costs ~50k tokens",
+        "TTFT is a hidden cost most people neglect",
+        "QR code: 5sec / 700 tokens here vs 90sec / 50k on Claude"
+      ]
+    },
+    {
+      "id": 8,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "code",
+                "text": "[@tool:|dim]`bash` · [@tool:|dim]`read` · [@tool:|dim]`write` · [@tool:|dim]`edit`"
+              },
+              {
+                "style": "subtle",
+                "text": "all it needs to code"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "code",
+                "text": "[@tool:|dim]`[open|gold]` · [@tool:|dim]`[inspect-media|gold]`"
+              },
+              {
+                "style": "subtle",
+                "text": "[changes your entire OS experience|gold]"
+              }
+            ]
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Less is more",
+      "notes": [
+        "bash, read, write, edit — enough to code",
+        "open, inspect-media — a door on your OS",
+        "Open new doors on your OS"
       ]
     }
   ],
@@ -201,6 +273,18 @@
       "type": "ai-image",
       "bg": "theme",
       "prompt": ""
+    },
+    "s6-tokens": {
+      "file": "assets/images/s6-tokens.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (4:3 landscape) showing a system prompt token count comparison between two AI agent harnesses — a clean architecture diagram rendered as illustration.\n\nLeft side: a compact, tidy document labeled \"SQUID OS\" with a small token counter badge showing \"~700 tokens\". The document is neat, minimal, few lines.\n\nRight side: a massive, bloated document labeled \"CLAUDE CODE\" with a large token counter badge showing \"~50k tokens\". The document is huge, overflowing, many dense lines, visually overwhelming compared to the left.\n\nA small arrow or equals sign connects them to a label at the bottom: \"just saying hello\".\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: two documents side by side, left small and neat, right large and bloated. Clear size contrast tells the story. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the labels SQUID OS, CLAUDE CODE, ~700 tokens, ~50k tokens, and just saying hello. Nothing else."
+    },
+    "s6-latency": {
+      "file": "assets/images/s6-latency.png",
+      "type": "ai-image",
+      "bg": "theme",
+      "prompt": "Create a presentation slide image (4:3 landscape) showing a latency and speed comparison between cloud and local AI inference — a clean architecture diagram rendered as illustration.\n\nLeft side: a slow, heavy bus-like machine labeled \"GPT 5.6 CLOUD\" with a timer badge showing \"~8s TTFT\" and a speed badge \"~70 tok/s\". The machine looks sluggish, maybe a small exhaust pipe or slow gear icon.\n\nRight side: a fast, sleek car-like machine labeled \"QWEN 3.8 LOCAL\" with a timer badge showing \"~150ms TTFT\" and a speed badge \"~200 tok/s\". The machine looks fast, streamlined, maybe a small lightning bolt.\n\nA small \"VS\" or comparison arrow between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE — not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 → #251b26, variants B #1e1420 → #231924 and C #251b26 → #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow — no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference — do NOT reproduce its content.\n\nComposition: two machines side by side, left slow/heavy, right fast/sleek. Clear speed contrast. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel — ALWAYS. The slide provides the background.\n\nText: only the labels GPT 5.6 CLOUD, QWEN 3.8 LOCAL, ~8s TTFT, ~70 tok/s, ~150ms TTFT, ~200 tok/s. Nothing else."
     }
   }
 }
