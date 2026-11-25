@@ -143,8 +143,9 @@ def _get_footer():
     });
   });
   // Live-run nav channel: poll /nav every 200ms; if target != current, go there.
-  // Always report pos on slide change so server knows where we are + when we got here.
+  // Track last executed target to avoid re-triggering during transitions.
   (function () {
+    var lastExecuted = null;
     function reportPos() {
       var i = Reveal.getIndices();
       fetch('/pos', { method: 'POST',
@@ -157,15 +158,20 @@ def _get_footer():
         .then(function (r) { return r.json(); })
         .then(function (cmd) {
           if (cmd && cmd.slide != null) {
+            if (cmd.slide === lastExecuted) return;
             var current = Reveal.getIndices().h + 1;
             if (cmd.slide !== current) {
+              lastExecuted = cmd.slide;
               Reveal.slide(cmd.slide - 1);
             }
           }
         })
         .catch(function () {});
     }, 200);
-    Reveal.on('slidechanged', reportPos);
+    Reveal.on('slidechanged', function () {
+      lastExecuted = null;
+      reportPos();
+    });
     window.addEventListener('load', reportPos);
   })();
 </script>

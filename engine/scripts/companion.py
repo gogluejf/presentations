@@ -352,14 +352,19 @@ function updateBars() {{
     const pct = Math.min((elapsed / DURATION_SEC) * 100, 100);
     topFill.style.width = pct + "%";
 
-    // Pace check: expected vs actual
-    const expectedProgress = curSlide / TOTAL_SLIDES;
+    // Smooth pace check: fraction of current slide used
+    const remainingTime = Math.max(DURATION_SEC - elapsed, 1);
+    const remainingSlides = Math.max(TOTAL_SLIDES - curSlide, 1);
+    const budget = remainingTime / remainingSlides;
+    const timeOnSlide = slideSince ? (now - slideSince) : 0;
+    const slideFraction = Math.min(timeOnSlide / budget, 1);
+    const expectedProgress = (curSlide - 1 + slideFraction) / TOTAL_SLIDES;
     const actualProgress = elapsed / DURATION_SEC;
     const behind = actualProgress - expectedProgress;
 
     if (behind > 0.15) {{
       topFill.style.background = "var(--red)";
-    }} else if (behind > 0) {{
+    }} else if (behind > 0.05) {{
       topFill.style.background = "#e8b93d";
     }} else {{
       topFill.style.background = "var(--green)";

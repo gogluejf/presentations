@@ -22,6 +22,8 @@ if [ -f "$PIDFILE" ]; then
 fi
 
 export DECK_DIR="$ROOT/talks/$TALK"
+TOTAL_SLIDES=$(python3 -c "import json; print(len(json.load(open('$ROOT/talks/$TALK/talk.json'))['slides']))" 2>/dev/null || echo "999")
+export TOTAL_SLIDES
 nohup python3 "$SCRIPT_DIR/server.py" "$PORT" > "$LOGFILE" 2>&1 &
 SERVER_PID=$!
 echo "$SERVER_PID" > "$PIDFILE"

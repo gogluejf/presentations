@@ -23,6 +23,7 @@ import time
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8470
 TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "talks", "mirego")
 DIR = os.path.join(TALK_DIR, "deck")
+TOTAL_SLIDES = int(os.environ.get("TOTAL_SLIDES", "999"))
 
 _lock = threading.Lock()
 _nav_target = None   # e.g. 15 — the slide the deck should be on
@@ -43,12 +44,15 @@ def _get_nav():
 
 
 def _set_pos(slide):
-    global _pos, _pos_since, _start
+    global _pos, _pos_since, _start, _nav_target
     with _lock:
         if _start is None and slide != 1:
             _start = time.time()
         _pos = slide
         _pos_since = time.time()
+        # Clear nav target if deck arrived at it
+        if _nav_target == slide:
+            _nav_target = None
 
 
 def _get_pos():
@@ -119,6 +123,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not isinstance(slide, int) or slide < 1:
                 self._json({"ok": False, "error": "missing valid slide"}, 400)
                 return
+            if slide > TOTAL_SLIDES:
+                self._json({"ok": False, "error": "slide out of range"}, 400)
+                return
             _set_nav(slide)
             self._json({"ok": True, "slide": slide})
             return
@@ -138,6 +145,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             target = current + delta
             if target < 1:
                 self._json({"ok": False, "error": "already at first slide"}, 400)
+                return
+            if target > TOTAL_SLIDES:
+                self._json({"ok": False, "error": "already at last slide"}, 400)
                 return
             _set_nav(target)
             self._json({"ok": True, "slide": target})
