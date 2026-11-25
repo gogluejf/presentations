@@ -28,6 +28,7 @@ _lock = threading.Lock()
 _nav_target = None   # e.g. 15 — the slide the deck should be on
 _pos = 1             # start at slide 1 by default
 _pos_since = time.time()
+_start = None       # epoch of first slide change (timer start), None until then
 
 
 def _set_nav(slide):
@@ -42,15 +43,17 @@ def _get_nav():
 
 
 def _set_pos(slide):
-    global _pos, _pos_since
+    global _pos, _pos_since, _start
     with _lock:
+        if _start is None and slide != 1:
+            _start = time.time()
         _pos = slide
         _pos_since = time.time()
 
 
 def _get_pos():
     with _lock:
-        return _pos, _pos_since
+        return _pos, _pos_since, _start
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -87,11 +90,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json({"slide": target} if target else {})
             return
         if path == "/pos":
-            pos, since = _get_pos()
-            if pos:
-                self._json({"slide": pos, "since": since})
-            else:
-                self._json({})
+            pos, since, start = _get_pos()
+            result = {"slide": pos, "since": since}
+            if start:
+                result["start"] = start
+            self._json(result)
             return
         if path == "/companion":
             companion_path = os.path.join(os.path.abspath(DIR), "companion.html")
@@ -127,7 +130,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json({"ok": True})
             return
         if path == "/next" or path == "/prev":
-            current, _ = _get_pos()
+            current, _, _ = _get_pos()
             if current is None:
                 self._json({"ok": False, "error": "no position yet"}, 400)
                 return

@@ -3,7 +3,9 @@
 
 Usage: python3 companion.py <talk-dir> <output-path>
 Reads talk.json and generates a self-contained HTML file that polls /pos
-and displays notes + demos as readable cards.
+and displays notes + demos as readable cards, plus two timer bars:
+  - Top bar: presentation progress (elapsed / duration)
+  - Bottom bar: per-slide budget (dynamic: remaining_time / remaining_slides)
 """
 import json
 import os
@@ -15,7 +17,7 @@ def generate(talk_dir: str, output_path: str):
     with open(talk_json) as f:
         talk = json.load(f)
 
-    duration_min = talk.get("duration", 20)
+    duration_min = talk.get("duration", 30)
     slides_data = []
     for i, s in enumerate(talk["slides"], 1):
         slides_data.append({
@@ -29,6 +31,8 @@ def generate(talk_dir: str, output_path: str):
         })
 
     slides_json = json.dumps(slides_data)
+    total_slides = len(slides_data)
+    duration_sec = duration_min * 60
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -59,7 +63,34 @@ html, body {{
 }}
 body {{
   padding: 20px 16px;
+  padding-top: 14px;
   padding-bottom: 130px;
+}}
+
+/* Top progress bar */
+.top-bar {{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  z-index: 200;
+}}
+.top-bar-fill {{
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width 0.2s linear, background-color 0.5s;
+}}
+.top-bar-label {{
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  z-index: 200;
 }}
 
 /* Header */
@@ -98,7 +129,7 @@ body {{
 .section-label.notes {{ color: var(--gold); }}
 .section-label.demos {{ color: var(--orange); }}
 
-/* Note cards — one per note */
+/* Note cards */
 .note-card {{
   background: rgba(240,192,64,0.06);
   border-left: 4px solid var(--gold);
@@ -110,7 +141,7 @@ body {{
   color: var(--title);
 }}
 
-/* Demo cards — one per demo */
+/* Demo cards */
 .demo-card {{
   background: rgba(240,137,18,0.06);
   border-left: 4px solid var(--orange);
@@ -142,7 +173,6 @@ body {{
   font-weight: 400;
 }}
 
-/* No demo state */
 .no-demo {{
   font-size: 16px;
   color: var(--dim);
@@ -223,10 +253,13 @@ body {{
   margin-left: 8px;
   color: var(--green);
 }}
-
 </style>
 </head>
 <body>
+<!-- Top presentation progress bar -->
+<div class="top-bar"><div class="top-bar-fill" id="top-fill"></div></div>
+<div class="top-bar-label" id="top-label"></div>
+
 <div class="header">
   <div class="slide-num" id="snum">—</div>
   <div class="slide-title" id="stitle">Loading…</div>
@@ -259,25 +292,24 @@ body {{
 
 <script>
 const SLIDES = {slides_json};
+const TOTAL_SLIDES = {total_slides};
+const DURATION_SEC = {duration_sec};
 let lastPos = -1;
-let slideStart = Date.now();
+let slideSince = null;   // epoch seconds when we arrived on current slide
+let presStart = null;    // epoch seconds of first slide change
 
-function render(n, since) {{
+function render(n, since, start) {{
   const s = SLIDES[n - 1];
   if (!s) return;
   document.getElementById("snum").textContent = "SLIDE " + n;
   document.getElementById("stitle").textContent = s.title;
-  document.getElementById("indicator").textContent = n + " / " + SLIDES.length;
+  document.getElementById("indicator").textContent = n + " / " + TOTAL_SLIDES;
 
-  // Reset timer from server timestamp
-  if (since) {{
-    slideStart = since * 1000;
-  }} else {{
-    slideStart = Date.now();
-  }}
-  updateTimer();
+  slideSince = since ? since : Date.now() / 1000;
+  presStart = start ? start : null;
+  updateBars();
 
-  // Notes — one card each
+  // Notes
   const notesSection = document.getElementById("notes-section");
   const notesList = document.getElementById("notes-list");
   if (s.notes && s.notes.length) {{
@@ -287,7 +319,7 @@ function render(n, since) {{
     notesSection.style.display = "none";
   }}
 
-  // Demos — one card each
+  // Demos
   const demosList = document.getElementById("demos-list");
   if (s.demos && s.demos.length) {{
     demosList.innerHTML = s.demos.map(d => {{
@@ -301,47 +333,90 @@ function render(n, since) {{
   }}
 }}
 
-// Navigation via /next and /prev endpoints
+// Navigation
 async function nav(dir) {{
   const endpoint = dir === 1 ? "/next" : "/prev";
   await fetch(endpoint, {{ method: "POST" }});
 }}
 
-// Timer bar — green → yellow (60s) → red (90s)
-function updateTimer() {{
-  const elapsed = (Date.now() - slideStart) / 1000;
-  const pct = Math.min((elapsed / 90) * 100, 100);
-  const fill = document.getElementById("timer-fill");
-  fill.style.width = pct + "%";
-  const timerEl = document.getElementById("slide-timer");
-  timerEl.textContent = Math.floor(elapsed) + "s";
-  if (elapsed >= 75) {{
-    fill.style.background = "var(--red)";
-    timerEl.style.color = "var(--red)";
-  }} else if (elapsed >= 45) {{
-    fill.style.background = "#e8b93d";
-    timerEl.style.color = "#e8b93d";
+// Bars update every 200ms
+function updateBars() {{
+  const now = Date.now() / 1000;
+  const curSlide = lastPos;
+
+  // --- Top bar: presentation progress ---
+  const topFill = document.getElementById("top-fill");
+  const topLabel = document.getElementById("top-label");
+  if (presStart && curSlide > 1) {{
+    const elapsed = now - presStart;
+    const pct = Math.min((elapsed / DURATION_SEC) * 100, 100);
+    topFill.style.width = pct + "%";
+
+    // Pace check: expected vs actual
+    const expectedProgress = curSlide / TOTAL_SLIDES;
+    const actualProgress = elapsed / DURATION_SEC;
+    const behind = actualProgress - expectedProgress;
+
+    if (behind > 0.15) {{
+      topFill.style.background = "var(--red)";
+    }} else if (behind > 0) {{
+      topFill.style.background = "#e8b93d";
+    }} else {{
+      topFill.style.background = "var(--green)";
+    }}
+
+    const elapsedMin = Math.floor(elapsed / 60);
+    const elapsedSec = Math.floor(elapsed % 60);
+    const totalMin = Math.floor(DURATION_SEC / 60);
+    topLabel.textContent = `${{elapsedMin}}:${{String(elapsedSec).padStart(2,'0')}} / ${{totalMin}}:00`;
   }} else {{
-    fill.style.background = "var(--green)";
-    timerEl.style.color = "var(--green)";
+    topFill.style.width = "0%";
+    topLabel.textContent = "";
+  }}
+
+  // --- Bottom bar: per-slide dynamic budget ---
+  const botFill = document.getElementById("timer-fill");
+  const timerEl = document.getElementById("slide-timer");
+  if (presStart && curSlide > 1 && slideSince) {{
+    const elapsed = now - presStart;
+    const remainingTime = Math.max(DURATION_SEC - elapsed, 1);
+    const remainingSlides = Math.max(TOTAL_SLIDES - curSlide, 1);
+    const budget = remainingTime / remainingSlides;
+    const timeOnSlide = now - slideSince;
+    const pct = Math.min((timeOnSlide / budget) * 100, 100);
+    botFill.style.width = pct + "%";
+
+    timerEl.textContent = Math.floor(timeOnSlide) + "s / " + Math.round(budget) + "s";
+
+    if (timeOnSlide > budget * 0.85) {{
+      botFill.style.background = "var(--red)";
+      timerEl.style.color = "var(--red)";
+    }} else if (timeOnSlide > budget * 0.7) {{
+      botFill.style.background = "#e8b93d";
+      timerEl.style.color = "#e8b93d";
+    }} else {{
+      botFill.style.background = "var(--green)";
+      timerEl.style.color = "var(--green)";
+    }}
+  }} else {{
+    botFill.style.width = "0%";
+    timerEl.textContent = "";
   }}
 }}
-setInterval(updateTimer, 200);
+setInterval(updateBars, 200);
 
+// Poll server
 async function poll() {{
   try {{
     const r = await fetch("/pos");
     const d = await r.json();
-    if (d.slide) {{
-      if (d.slide !== lastPos) {{
-        lastPos = d.slide;
-        render(lastPos, d.since);
-      }}
+    if (d.slide && d.slide !== lastPos) {{
+      lastPos = d.slide;
+      render(lastPos, d.since, d.start);
     }}
   }} catch(e) {{}}
   setTimeout(poll, 200);
 }}
-// Also grab initial position immediately
 poll();
 </script>
 </body>
