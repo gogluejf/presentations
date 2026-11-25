@@ -10,12 +10,16 @@ Nav channel (simple, no ack):
   POST /pos           → body {"slide": M}: deck reports its position (user-initiated only)
   GET  /pos           → current known position {"slide": M} or {}
 
-No ack, no flush. Command persists until a new one overwrites it.
-Deck ignores the command if it's already on that slide.
+Voice channel (companion hold-to-talk):
+  POST /voice/start   → shells out to `squid-voice-gw start` (sponge capture)
+  POST /voice/stop    → shells out to `squid-voice-gw stop`
+  GET  /voice/status  → gateway status passthrough
 """
 import http.server
 import json
 import os
+import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -60,6 +64,41 @@ def _get_pos():
         return _pos, _pos_since, _start
 
 
+# ── voice channel ────────────────────────────────────────────────────────────
+# The deck server is the companion's only network peer; it shells out to the
+# squid-voice-gw CLI so no HTTP-to-HTTP coupling between the two daemons.
+_voice_lock = threading.Lock()
+_voice_busy = False
+
+
+def _voice_cmd(action):
+    """Run `squid-voice-gw <action>` in a worker thread (stop can block for
+    several seconds during transcription). Returns immediately."""
+    global _voice_busy
+    cli = shutil.which('squid-voice-gw') or os.path.expanduser(
+        '~/.local/bin/squid-voice-gw')
+
+    def worker():
+        global _voice_busy
+        try:
+            r = subprocess.run([cli, action], capture_output=True, text=True,
+                               timeout=30)
+            print(f"voice/{action}: {r.stdout.strip() or r.stderr.strip()}",
+                  flush=True)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f"voice/{action} failed: {e}", flush=True)
+        finally:
+            with _voice_lock:
+                _voice_busy = False
+
+    with _voice_lock:
+        if action == 'start' and _voice_busy:
+            return False  # already capturing — ignore duplicate start
+        _voice_busy = True
+    threading.Thread(target=worker, daemon=True).start()
+    return True
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=os.path.abspath(DIR), **kwargs)
@@ -89,6 +128,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path == "/voice/status":
+            cli = shutil.which('squid-voice-gw') or os.path.expanduser(
+                '~/.local/bin/squid-voice-gw')
+            try:
+                r = subprocess.run([cli, 'status'], capture_output=True,
+                                   text=True, timeout=10)
+                self._json(json.loads(r.stdout or '{}'))
+            except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
+                self._json({"ok": False, "error": str(e)}, 502)
+            return
         if path == "/nav":
             target = _get_nav()
             self._json({"slide": target} if target else {})
@@ -117,6 +166,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0]
+        if path in ("/voice/start", "/voice/stop"):
+            action = path.rsplit("/", 1)[1]
+            ok = _voice_cmd(action)
+            self._json({"ok": ok, "action": action,
+                        **({} if ok else {"error": "busy"})})
+            return
         if path == "/nav":
             cmd = self._read_json()
             slide = cmd.get("slide")

@@ -253,6 +253,48 @@ body {{
   margin-left: 8px;
   color: var(--green);
 }}
+
+/* Voice button — sponge-style gold outline avatar, bottom-right above the
+   nav bar. Hold to talk: touchstart → /voice/start, touchend → /voice/stop. */
+.voice-fab {{
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(23,24,31,0.97);
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(240,192,64,0.12), 0 4px 18px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 110;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.1s, box-shadow 0.2s, border-color 0.2s;
+}}
+.voice-fab img {{
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+}}
+.voice-fab.recording {{
+  transform: translateX(-50%) scale(1.06);
+}}
+.voice-fab.recording {{
+  border-color: var(--orange);
+  box-shadow: 0 0 0 6px rgba(240,137,18,0.25), 0 0 24px rgba(240,137,18,0.5);
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}}
+@keyframes voice-pulse {{
+  0%, 100% {{ box-shadow: 0 0 0 6px rgba(240,137,18,0.25), 0 0 24px rgba(240,137,18,0.5); }}
+  50% {{ box-shadow: 0 0 0 10px rgba(240,137,18,0.35), 0 0 34px rgba(240,137,18,0.7); }}
+}}
 </style>
 </head>
 <body>
@@ -272,6 +314,11 @@ body {{
   <div class="section-label demos">Demos</div>
   <div id="demos-list"></div>
 </div>
+
+<!-- Voice FAB — hold to talk (sponge-style gold outline avatar) -->
+<button class="voice-fab" id="voice-btn" aria-label="Hold to talk">
+  <img src="images/squid-mark.png" alt="squid">
+</button>
 
 <!-- Bottom bar -->
 <div class="bottom-bar">
@@ -339,6 +386,50 @@ async function nav(dir) {{
   await fetch(endpoint, {{ method: "POST" }});
 }}
 
+// Voice — hold to talk. touchstart → /voice/start, touchend/cancel →
+// /voice/stop. Mouse fallback for desktop testing. The button shows a
+// pulsing orange ring while recording (polled from /voice/status).
+(function() {{
+  const btn = document.getElementById("voice-btn");
+  let holding = false;
+
+  async function voiceCmd(action) {{
+    try {{
+      await fetch("/voice/" + action, {{ method: "POST" }});
+    }} catch(e) {{}}
+  }}
+  function down(e) {{
+    e.preventDefault();
+    if (holding) return;
+    holding = true;
+    btn.classList.add("recording");
+    voiceCmd("start");
+  }}
+  function up(e) {{
+    e.preventDefault();
+    if (!holding) return;
+    holding = false;
+    btn.classList.remove("recording");
+    voiceCmd("stop");
+  }}
+  btn.addEventListener("touchstart", down, {{ passive: false }});
+  btn.addEventListener("touchend", up, {{ passive: false }});
+  btn.addEventListener("touchcancel", up, {{ passive: false }});
+  btn.addEventListener("mousedown", down);
+  window.addEventListener("mouseup", up);
+
+  // Keep the visual honest: if the gateway says we're recording (e.g. after
+  // a page reload mid-capture), mirror it.
+  setInterval(async () => {{
+    try {{
+      const r = await fetch("/voice/status");
+      const d = await r.json();
+      const rec = d.state === "recording" || d.state === "starting";
+      btn.classList.toggle("recording", rec || holding);
+    }} catch(e) {{}}
+  }}, 800);
+}})();
+
 // Bars update every 200ms
 function updateBars() {{
   const now = Date.now() / 1000;
@@ -347,7 +438,7 @@ function updateBars() {{
   // --- Top bar: presentation progress ---
   const topFill = document.getElementById("top-fill");
   const topLabel = document.getElementById("top-label");
-  if (presStart && curSlide > 1) {{
+  if (presStart) {{
     const elapsed = now - presStart;
     const pct = Math.min((elapsed / DURATION_SEC) * 100, 100);
     topFill.style.width = pct + "%";
@@ -382,7 +473,7 @@ function updateBars() {{
   // --- Bottom bar: per-slide dynamic budget ---
   const botFill = document.getElementById("timer-fill");
   const timerEl = document.getElementById("slide-timer");
-  if (presStart && curSlide > 1 && slideSince) {{
+  if (presStart && slideSince) {{
     const elapsed = now - presStart;
     const remainingTime = Math.max(DURATION_SEC - elapsed, 1);
     const remainingSlides = Math.max(TOTAL_SLIDES - curSlide, 1);
@@ -409,6 +500,12 @@ function updateBars() {{
   }}
 }}
 setInterval(updateBars, 200);
+
+// Keyboard navigation: left/right arrows
+document.addEventListener("keydown", function(e) {{
+  if (e.key === "ArrowRight") nav(1);
+  if (e.key === "ArrowLeft") nav(-1);
+}});
 
 // Poll server
 async function poll() {{
