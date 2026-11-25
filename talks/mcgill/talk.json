@@ -9,7 +9,11 @@
         "image": "squid-logo",
         "subtext": "[Local AI|gold] · McHacks 2026"
       },
-      "title": "Running AI Locally: Myths vs. Reality"
+      "title": "Running AI Locally: Myths vs. Reality",
+      "notes": [
+        "Title + name on screen",
+        "No speech, let it land for 5 seconds"
+      ]
     },
     {
       "id": 2,
@@ -27,7 +31,12 @@
         "image": "jf-avatar-crop",
         "qr": "qr-linkedin"
       },
-      "title": "I'm an ex-CTO, a builder and I'm obsessed with UX"
+      "title": "I'm an ex-CTO, a builder and I'm obsessed with UX",
+      "notes": [
+        "Ex-CTO",
+        "Builder and serial entrepreneur",
+        "ADHD and obsessed with UX"
+      ]
     },
     {
       "id": 3,
@@ -58,7 +67,13 @@
         ],
         "width": "80%"
       },
-      "title": "What I'm building now"
+      "title": "What I'm building now",
+      "notes": [
+        "I am deep in AI local",
+        "Rig Stack — local inference, the engine under everything",
+        "Squid OS — the harness that controls my OS",
+        "Run N Gun — a game I'm building to prove it works"
+      ]
     },
     {
       "id": 4,
@@ -69,7 +84,12 @@
         "reveal": "all"
       },
       "title": "What's inside your agent?",
-      "ai_notes": "Who uses Claude, Codex? Cursor? DeepSeek? /pi? Hermes? · Does anyone know what system prompt they inject? · Do you know what's happening between your keystroke and the response?"
+      "ai_notes": "Who uses Claude, Codex? Cursor? DeepSeek? /pi? Hermes? · Does anyone know what system prompt they inject? · Do you know what's happening between your keystroke and the response?",
+      "notes": [
+        "Who uses Claude, Codex? Cursor? DeepSeek? Hermes?",
+        "What system prompt do they inject?",
+        "What's happening between your keystroke and the response?"
+      ]
     },
     {
       "id": 5,
@@ -82,7 +102,7 @@
               "image": "s5-execution",
               "subtext": "[tools, MCP, agents, skills, inference loop|dim]"
             },
-            "title": "Manage the execution",
+            "title": "Manage the loop",
             "align": "center"
           },
           {
@@ -91,13 +111,18 @@
               "image": "s5-behavior",
               "subtext": "[system prompts, hardcoded workflows, instructions|dim]"
             },
-            "title": "Manage the behavior",
+            "title": "Manage the workflow",
             "align": "center"
           }
         ],
         "reveal": "all"
       },
-      "title": "Your harness does 2 jobs"
+      "title": "Your harness does 2 jobs",
+      "notes": [
+        "Loop — responsible for inference execution and resilience",
+        "Workflow — manage the workflows and how the agent behaves",
+        "Today both are stuffed into one product you rent"
+      ]
     },
     {
       "id": 6,
@@ -126,7 +151,12 @@
         "width": "80%",
         "reveal": "all"
       },
-      "title": "The secret cost of your harness and cloud AI"
+      "title": "The secret cost of your harness and cloud AI",
+      "notes": [
+        "Just saying hello costs you 50k tokens",
+        "TTFT is a cost to productivity",
+        "QR code: 90 sec and 50k on Claude"
+      ]
     },
     {
       "id": 7,
@@ -160,7 +190,12 @@
         ],
         "reveal": "all"
       },
-      "title": "Pick your poison"
+      "title": "Pick your poison",
+      "notes": [
+        "Let's dig into the cons first — each side eats the other",
+        "Local: you deal with constrained resources",
+        "Cloud: you deal with instability, the price to rent"
+      ]
     },
     {
       "id": 8,
@@ -184,7 +219,12 @@
         ],
         "reveal": "all"
       },
-      "title": "95% of what you do daily runs on local AI"
+      "title": "95% of what you do daily runs on local AI",
+      "notes": [
+        "Daily work needs fast inference, not deep reasoning",
+        "Experiment without failure anxiety",
+        "I do an entire month on a GPT Plus plan"
+      ]
     },
     {
       "id": 9,
@@ -206,7 +246,13 @@
         ],
         "reveal": "all"
       },
-      "title": "Cloud is not as fast as you think"
+      "title": "Cloud is not as fast as you think",
+      "notes": [
+        "Hidden tax: 3-10 sec on each tool step",
+        "Even when thinking is off, they still think",
+        "Sounds fast until you iterate 50 times/day",
+        "Local will embarrass this number"
+      ]
     },
     {
       "id": 10,
@@ -217,7 +263,13 @@
           "[The answer is simply: yes|gold]"
         ],
         "reveal": "step"
-      }
+      },
+      "notes": [
+        "Local AI is more accessible than you think",
+        "No software factory, just an operating layer",
+        "The demo I do is way too slow on cloud AI to be interesting",
+        "Voice and speech should belong to your machine"
+      ]
     },
     {
       "id": 11,
@@ -227,7 +279,13 @@
         "width": "50%",
         "reveal": "all"
       },
-      "title": "Where local AI might fall short"
+      "title": "Where local AI might fall short",
+      "notes": [
+        "You won't run a fleet of parallel multi-agents — but do you need it?",
+        "Local: you need to learn how the harness works",
+        "Learn the foundations — the career ROI is massive",
+        "Local models fail in Claude Code"
+      ]
     },
     {
       "id": 12,
@@ -255,7 +313,13 @@
         ],
         "reveal": "all"
       },
-      "title": "Two types of local AI"
+      "title": "Two types of local AI",
+      "notes": [
+        "Dense models are close to frontier",
+        "Small models can run on laptop",
+        "They can fit on 32GB",
+        "I run small models under 3B"
+      ]
     },
     {
       "id": 13,
@@ -308,8 +372,9 @@
       },
       "title": "The VRAM budget",
       "notes": [
-        "Your model must fit in memory",
-        "This chart shows how VRAM splits between weights + KV cache"
+        "With local, we squeeze every single GB of RAM",
+        "22GB = size for loading the model",
+        "7GB KV cache = your context window"
       ]
     },
     {
@@ -321,8 +386,9 @@
       },
       "title": "Limited VRAM? We squeeze it in.",
       "notes": [
-        "BF16 → NVFP4: half the size, minimal quality loss",
-        "This is how 27B fits in 32GB alongside system RAM"
+        "Quantization reduces size by 50%",
+        "1% or less quality loss",
+        "Less demand on long context memory"
       ]
     },
     {
@@ -339,9 +405,9 @@
       },
       "title": "How to setup your machine",
       "notes": [
-        "Pass it in 20 seconds — don't teach, just show",
-        "I'll load this at the end if you want to follow along",
-        "Ollama for classifier + casual language, Hex for STT, one command each"
+        "Pass it in 20 sec",
+        "Very simple and easy to start",
+        "This gives you inference server, TTS, STT"
       ]
     },
     {
@@ -378,9 +444,9 @@
       },
       "title": "Lightweight harness beats heavy harness",
       "notes": [
-        "Less tools = less confusion for the model = fewer tokens = better behavior",
+        "Less tools = less confusion = fewer tokens = better behavior",
         "Your system prompt is a cost — every tool you add taxes every single interaction",
-        "6 tools did everything I needed (bash, read, write, edit, open, inspect-media)"
+        "6 tools did everything I needed — Claude has over 50"
       ]
     },
     {
@@ -411,9 +477,9 @@
       },
       "title": "Squeeze max value from a small model",
       "notes": [
-        "Use a lightweight harness — less tokens wasted on boilerplate",
-        "Outsource intelligence to deterministic scripts/skills (90% of your workflow in scripts)",
-        "Use casual language + classifier to guide the model — it doesn't need to figure everything out alone"
+        "Model doesn't need to figure everything out alone",
+        "Outsource intelligence to deterministic scripts",
+        "Casual language + classifier guide it"
       ]
     },
     {
