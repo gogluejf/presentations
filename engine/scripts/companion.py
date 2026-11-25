@@ -305,8 +305,16 @@ body {{
   color: var(--gold); display: flex;
   align-items: center; justify-content: center;
   z-index: 110; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-shadow: 0 0 0 3px rgba(240,192,64,0.1), 0 4px 14px rgba(0,0,0,0.45);
+  transition: transform 0.1s ease, box-shadow 0.18s ease, background 0.18s ease;
 }}
-.step-btn:active {{ background: rgba(240,192,64,0.25); }}
+.step-btn:active {{
+  background: rgba(240,192,64,0.18);
+  transform: scale(0.95);
+  box-shadow: 0 0 0 5px rgba(240,192,64,0.22), 0 0 18px rgba(240,192,64,0.45);
+}}
 .step-btn svg {{ width: 20px; height: 20px; fill: none;
   stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }}
 .step-btn.prev {{ left: calc(50% - 104px); }}
