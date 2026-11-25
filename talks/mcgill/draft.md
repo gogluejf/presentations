@@ -1,3 +1,5 @@
+# Running AI Locally: Myths vs. Reality
+
 Running AI Locally: Myths vs. Reality
 
 ## Meta
@@ -130,6 +132,7 @@ notes:
 * Daily work needs fast inference, not deep reasoning — local wins there
 * Experiment without failure anxiety — no token meter running
 * Most of the time we iterate, not one-shot — fast efficient model beats slow deep reasoning
+* I barely use cloud AI — I can surf an entire month on a GPT Plus plan
 
 
 
@@ -194,9 +197,8 @@ visual:
 type: claim
 arc: proof
 notes:
-* Big reasoning LLMs (GPU) — Qwen 3.8 27B, Inkling 2 mini 26.4B
-* Small utility models (CPU) — TTS, STT, classifier, casual language (total: ~3GB RAM)
-* You don't need a cloud or a GPU for voice, classification, or casual interaction
+* Dense models provide impressive, close-to-frontier lab intelligence locally — they can fit on 32GB VRAM
+* Small models can run directly from your laptop — as an example I am running all those models with less than 3GB RAM
 
 
 
@@ -214,11 +216,7 @@ demo:
 type: claim
 arc: proof
 notes:
-* Open-weight is ~3 months behind frontier models
-* Dense models are exceptionally close to frontier
-* Qwen 3.8 27B achieves close to Fable 5
-* Inkling 2 mini 26.4B (apparently between Qwen 3.8)
-* Qwen 4 27B is coming (rumor: close to Opus 5.5)
+* See notes on slide 14
 
 
 
@@ -233,7 +231,28 @@ visual:
 info:
 * Visual: intelligence index chart — user will provide
 
-## Beat 14: You already have half the stack
+## Beat 14: Qwen provides exceptional intelligence for its size
+type: claim
+arc: proof
+notes:
+* Open-weight is ~3 months behind frontier models
+* Dense models are exceptionally close to frontier
+* Qwen 3.8 27B achieves close to Fable 5
+* Inkling 2 mini 26.4B (apparently between Qwen 3.8)
+* Qwen 4 27B is coming (rumor: close to Opus 5.5)
+
+
+
+
+visual:
+* Intelligence vs model size chart — reference: Mirego asset `intelligence-vs-model-size-bg` (copied into this talk as `s14-intelligence-chart`)
+
+
+info:
+* Proof slide for beat 13's claim — the chart shows Qwen sitting far above its size class
+
+
+## Beat 15: You already have half the stack
 type: claim
 arc: proof
 notes:
@@ -250,7 +269,7 @@ notes:
 visual:
 * Table 5 rows (most expensive top): RTX 5090 220tok/s 240k ctx ~$15k | Mac Studio 128GB 25tok/s 1M ctx ~$7k | AMD RX 9700 165tok/s 262k ctx ~$3k | PS5 16tok/s 48k ctx <$1k | Your laptop (desktop icon) — 'runs utilities' 3GB RAM $0
 
-## Beat 15: The VRAM budget
+## Beat 16: The VRAM budget
 type: claim
 arc: proof
 notes:
@@ -267,7 +286,7 @@ visual:
 info:
 * Reuse Mirego slide 21 (single-image, vram-distribution-bg)
 
-## Beat 16: Limited VRAM? We squeeze it in.
+## Beat 17: Limited VRAM? We squeeze it in.
 type: claim
 arc: proof
 notes:
@@ -284,7 +303,7 @@ visual:
 info:
 * Reuse Mirego slide 22 (single-image, quantization-bf16-nvfp4-bg)
 
-## Beat 17: How to setup your machine
+## Beat 18: How to setup your machine
 type: story
 arc: proof
 notes:
@@ -299,7 +318,7 @@ notes:
 visual:
 * Terminal screenshots: ollama install, hex install, TTS install — clean CLI lines
 
-## Beat 18: Lightweight harness beats heavy harness
+## Beat 19: Lightweight harness beats heavy harness
 type: claim
 arc: proof
 notes:
@@ -314,7 +333,7 @@ notes:
 info:
 * Reuse Terra beat 8 slide (row-groups: bash/read/write/edit + open/inspect-media)
 
-## Beat 19: Squeeze max value from a small model
+## Beat 20: Squeeze max value from a small model
 type: claim
 arc: proof
 notes:
@@ -333,7 +352,7 @@ visual:
 demo:
 * Show me the script name of the QR code skill, very basic just the name of the scripts (QR code part 2 — proves deterministic scripts are predictable, low token, operable by smaller models)
 
-## Beat 20: Build your workflow, not your subscription
+## Beat 21: Build your workflow, not your subscription
 type: claim
 arc: proof
 notes:
@@ -353,7 +372,7 @@ demo:
 info:
 * Reuse Mirego slide 35 (row-groups, Plan → Code Tasks)
 
-## Beat 21: Local AI is...
+## Beat 22: Local AI is...
 type: transition
 arc: takeaway
 notes:
@@ -372,7 +391,7 @@ visual:
 info:
 * Reuse Mirego slide 46 layout (row-groups, bigtitle style, step reveal)
 
-## Beat 22: Now go break something local. It's free.
+## Beat 23: Now go break something local. It's free.
 type: transition
 arc: takeaway
 notes:
