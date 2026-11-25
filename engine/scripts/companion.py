@@ -56,111 +56,130 @@ html, body {{
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }}
-body {{ padding: 16px; padding-bottom: env(safe-area-inset-bottom, 16px); }}
+body {{
+  padding: 20px 16px;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}}
 
+/* Header */
+.header {{
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(240,192,64,0.2);
+}}
 .slide-num {{
   display: inline-block;
   background: var(--orange);
   color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 2px 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
 }}
 .slide-title {{
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   color: var(--title);
-  margin-bottom: 16px;
   line-height: 1.3;
 }}
 
-.card {{
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 14px;
-}}
-.card-label {{
+/* Section labels */
+.section-label {{
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--dim);
+  letter-spacing: 2px;
   margin-bottom: 10px;
+  margin-top: 20px;
 }}
-.card.notes .card-label {{ color: var(--gold); }}
-.card.demos .card-label {{ color: var(--orange); }}
+.section-label.notes {{ color: var(--gold); }}
+.section-label.demos {{ color: var(--orange); }}
 
-.note-item {{
+/* Note cards — one per note */
+.note-card {{
+  background: rgba(240,192,64,0.06);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin-bottom: 10px;
   font-size: 17px;
   line-height: 1.5;
-  padding: 4px 0;
   color: var(--title);
 }}
-.note-item::before {{
-  content: "•";
-  color: var(--gold);
-  margin-right: 8px;
-}}
 
-.demo-block {{
+/* Demo cards — one per demo */
+.demo-card {{
+  background: rgba(240,137,18,0.06);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
   margin-bottom: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
 }}
-.demo-block:last-child {{ border-bottom: none; margin-bottom: 0; padding-bottom: 0; }}
 .demo-name {{
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
   color: var(--orange);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }}
 .demo-prompt {{
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--dim);
-  padding: 3px 0;
+  padding: 4px 0;
+  padding-left: 20px;
+  position: relative;
 }}
 .demo-prompt::before {{
-  content: attr(data-n)".";
-  color: var(--orange);
-  font-weight: 700;
-  margin-right: 6px;
+  content: attr(data-n) ".";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
 }}
 
+/* No demo state */
 .no-demo {{
-  font-size: 15px;
+  font-size: 16px;
   color: var(--dim);
   font-style: italic;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  margin-bottom: 10px;
 }}
 
+/* Status dot */
 #status {{
   position: fixed;
-  bottom: 12px;
+  bottom: 14px;
   right: 16px;
-  font-size: 11px;
-  color: var(--dim);
-  opacity: 0.6;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.7;
 }}
+#status.offline {{ background: var(--red); }}
 </style>
 </head>
 <body>
-<div id="app">
+<div class="header">
   <div class="slide-num" id="snum">—</div>
   <div class="slide-title" id="stitle">Loading…</div>
-  <div class="card notes" id="notes-card" style="display:none">
-    <div class="card-label">Notes</div>
-    <div id="notes-list"></div>
-  </div>
-  <div class="card demos" id="demos-card" style="display:none">
-    <div class="card-label">Demos</div>
-    <div id="demos-list"></div>
-  </div>
 </div>
-<div id="status">companion</div>
+<div id="notes-section" style="display:none">
+  <div class="section-label notes">Notes</div>
+  <div id="notes-list"></div>
+</div>
+<div id="demos-section">
+  <div class="section-label demos">Demos</div>
+  <div id="demos-list"></div>
+</div>
+<div id="status"></div>
 
 <script>
 const SLIDES = {slides_json};
@@ -169,32 +188,29 @@ let lastPos = -1;
 function render(n) {{
   const s = SLIDES[n - 1];
   if (!s) return;
-  document.getElementById("snum").textContent = n;
+  document.getElementById("snum").textContent = "SLIDE " + n;
   document.getElementById("stitle").textContent = s.title;
 
-  // Notes
-  const notesCard = document.getElementById("notes-card");
+  // Notes — one card each
+  const notesSection = document.getElementById("notes-section");
   const notesList = document.getElementById("notes-list");
   if (s.notes && s.notes.length) {{
-    notesCard.style.display = "";
-    notesList.innerHTML = s.notes.map(x => `<div class="note-item">${{x}}</div>`).join("");
+    notesSection.style.display = "";
+    notesList.innerHTML = s.notes.map(x => `<div class="note-card">${{x}}</div>`).join("");
   }} else {{
-    notesCard.style.display = "none";
+    notesSection.style.display = "none";
   }}
 
-  // Demos
-  const demosCard = document.getElementById("demos-card");
+  // Demos — one card each
   const demosList = document.getElementById("demos-list");
   if (s.demos && s.demos.length) {{
-    demosCard.style.display = "";
     demosList.innerHTML = s.demos.map(d => {{
       const prompts = d.prompts.map((p, i) =>
         `<div class="demo-prompt" data-n="${{i+1}}">${{p}}</div>`
       ).join("");
-      return `<div class="demo-block"><div class="demo-name">${{d.name}}</div>${{prompts}}</div>`;
+      return `<div class="demo-card"><div class="demo-name">${{d.name}}</div>${{prompts}}</div>`;
     }}).join("");
   }} else {{
-    demosCard.style.display = "";
     demosList.innerHTML = `<div class="no-demo">No demo here — just talk</div>`;
   }}
 }}
@@ -203,12 +219,15 @@ async function poll() {{
   try {{
     const r = await fetch("/pos");
     const d = await r.json();
+    document.getElementById("status").classList.remove("offline");
     if (d.slide && d.slide !== lastPos) {{
       lastPos = d.slide;
       render(lastPos);
     }}
-  }} catch(e) {{}}
-  setTimeout(poll, 500);
+  }} catch(e) {{
+    document.getElementById("status").classList.add("offline");
+  }}
+  setTimeout(poll, 200);
 }}
 poll();
 </script>
