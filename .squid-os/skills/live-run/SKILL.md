@@ -10,9 +10,11 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 
 ## Instructions
 ### 1. Talk start (before slide 1)
-1. `live.py --talk <talk> serve [--port N]` — starts the daemonized server (PID file, log, returns immediately) AND opens chromium --app exactly once at talk start. Never run server.py directly, never foreground, and never call a generic `open` tool during iteration or rebuilds.
+1. `live.py --talk <talk> serve [--port N]` — starts the daemonized server IF NOT ALREADY RUNNING (idempotent: if it's live, it just says "already live" and does nothing) AND opens chromium --app exactly once at talk start. Never run server.py directly, never foreground, and never call a generic `open` tool during iteration or rebuilds.
 2. `live.py --talk <talk> status` — confirm running + HTTP OK.
 3. Load this skill once at talk start; it stays in context for the whole talk.
+
+**Reset (ONLY on explicit request):** "restart the presentation", "reset the deck", "start over from slide 1" → `live.py --talk <talk> reset` — kills the server, starts it fresh, and jumps the open deck to slide 1. NEVER use reset as the default for "start <talk> deck" — that is `serve`. Reset only when the user explicitly asks to restart/restart-from-the-top a running presentation.
 
 ### 2. Mid-talk: "help me" / "where am I" / "what am I demoing?" (any language, any phrasing)
 1. `live.py --talk <talk> current-slide` — returns the current slide number (via server `/pos`).
@@ -26,13 +28,18 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
    - something broken → one short ⚠️ line ("server not responding — is chromium open?")
 
 ### 3. Navigation — the speaker dictates intent in their own words (any language); map to an action and EXECUTE IMMEDIATELY
-- "next" / "la suivante" / "pass to the next" → goto current+1
-- "prev" / "back one" / "précédente" → goto current−1
+- "next" / "la suivante" / "pass to the next" → `live.py --talk <talk> next`
+- "prev" / "back one" / "précédente" → `live.py --talk <talk> prev`
 - "slide 15" / "go to 15" / "va à 15" → goto 15
 - "jump to the tetris bit" / "go where we do qr" / "la partie sur les GPU" → `live.py search "<topic words>"`: exactly 1 match → goto it immediately; several matches → list them in ONE short line, ask which, then goto the chosen one.
+
+**next/prev vs goto — use the right one:**
+- Relative moves ("next", "prev", "one more", "back") → ALWAYS use `next`/`prev`. The server knows the current position and handles bounds. Never compute current±1 yourself.
+- Absolute jumps ("slide 15", "go to 3", "first", "last") → use `goto N`. For "first"/"last" you need the total: run `current-slide` + read talk.json slide count, or just `goto 1` / `goto <total>`.
+- If the speaker changes slides manually (keyboard, click) between your commands, `next`/`prev` always work off the live server position — no stale-state bug. `goto` with a hardcoded number is the only way to land wrong.
 - NEVER ask for confirmation before navigating. The speaker's instruction IS the command. No "want me to go there?", no "shall I jump?" — just execute.
 - Mechanics: `live.py --talk <talk> goto <n> [--port P]` POSTs the slide number to the deck server's /nav endpoint; the open deck page polls it every 500ms and calls Reveal.slide() itself. No window focus, no keystrokes, no reload. If goto fails, check status first (server down?).
-- To know "current" for next/prev: if you don't already know the position from context, run current-slide first.
+- `next`/`prev` hit the server's `/next`/`/prev` endpoints which compute the target from the live position — immune to stale-state if the speaker navigated manually between commands.
 
 ### 4. Demos mid-talk
 - "trigger the demo" / "do the demo" / "lance le démo" / "go" → take the current slide's first un-fired demo, prompt 1. EXECUTE it with your own tools (bash for terminal prompts, browser-use for browser prompts, open for files) — exactly like a user prompt. live.py never spawns anything.
@@ -42,6 +49,7 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 ### 5. Other intents
 - "list the demos" / "when is the tetris bit again" → `live.py list-demos` (whole-talk rhythm: slide numbers + names)
 - "is the server ok" / recovery → `live.py status`; if not running → serve again
+- "restart the presentation" / "reset" / "start over from slide 1" (explicit) → `live.py --talk <talk> reset` — NEVER as default; only when explicitly requested
 - Ambiguous intent → ask ONE short question, never guess navigation targets.
 
 ### 6. Talk end
@@ -55,5 +63,5 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 - Navigation goes through the /nav HTTP channel only (goto) — no xdotool key mashing, no URL typing, no window focus for nav
 - current-slide uses the server's /pos endpoint (no screenshots, no os-vision) — the deck page reports its position on every slide change
 - Punchy readback: max ~6 lines, glanceable in 5 seconds; never fabricate a demo cue; if broken, one short ⚠️ line
-- Server lifecycle only via serve/stop (daemonized wrapper scripts) — never run server.py directly or foreground
+- Server lifecycle only via serve/stop/reset (daemonized wrapper scripts) — never run server.py directly or foreground. `serve` is idempotent (never kills a running instance); `reset` is the explicit restart and ONLY runs when the user explicitly asks for it
 - Browser launch happens ONLY through `serve` at talk start; do not open additional browser windows after rebuilds, navigation, or slide changes. Tell the user to refresh the existing presentation window if needed.

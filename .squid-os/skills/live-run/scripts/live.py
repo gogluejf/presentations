@@ -2,12 +2,15 @@
 """Live-run skill CLI — talk-day operations.
 
 Usage:
-  live.py --talk TALK serve [--port 8470]      start server + open chromium --app
+  live.py --talk TALK serve [--port 8470]      start server if not running (idempotent) + open chromium --app
+  live.py --talk TALK reset [--port 8470]      restart the server from scratch AND jump the deck to slide 1
   live.py --talk TALK stop                     stop server
   live.py --talk TALK status                   running? + HTTP probe
   live.py --talk TALK current-slide            get current slide number from /pos
   live.py --talk TALK slide N                  print slide N: title, notes, demos+prompts
   live.py --talk TALK goto N                   jump the open deck to slide N (via /nav)
+  live.py --talk TALK next                     advance one slide (server /next endpoint)
+  live.py --talk TALK prev                     go back one slide (server /prev endpoint)
   live.py --talk TALK search "topic words"     find slides by title/content text
   live.py --talk TALK list-demos               whole-talk demo rhythm at a glance
 """
@@ -76,6 +79,38 @@ def cmd_serve(args):
         url = f"http://localhost:{args.port}"
         if not _open_in_chromium(url):
             print(f"could not find chromium — open manually: {url}", file=sys.stderr)
+
+
+def cmd_reset(args):
+    """Explicit presentation restart: kill + start server, then jump deck to slide 1."""
+    talk_name = Path(args.talk).name
+    script = ENGINE_DIR / "scripts" / "reset-talk.sh"
+    result = subprocess.run(["bash", str(script), talk_name, str(args.port)],
+                            capture_output=True, text=True)
+    print(result.stdout.strip())
+    if result.returncode != 0:
+        print(result.stderr, file=sys.stderr)
+        sys.exit(1)
+    # give the fresh server a moment, then jump the open deck to slide 1.
+    # The page auto-reloads on reconnect and reports its position via /pos once
+    # loaded; wait for that before sending nav so the ack loop has a live reporter.
+    time.sleep(2)
+    deadline = time.time() + 8
+    while _current_pos(args.port) is None and time.time() < deadline:
+        time.sleep(0.5)
+    data = tj.load(Path("talks") / _norm_talk(talk_name))
+    total = len(data["slides"])
+    cmd_id = _send_nav(args.port, {"slide": 1})
+    if _wait_ack(args.port, cmd_id, timeout=6.0):
+        print(f"→ deck reset to slide 1/{total}")
+    else:
+        # No ack — but the page may have already reloaded at slide 1 (fresh
+        # session). Verify actual position before complaining.
+        pos = _current_pos(args.port)
+        if pos == 1:
+            print(f"→ deck reset to slide 1/{total}")
+        else:
+            print(f"→ server restarted; deck not confirmed at slide 1 (pos={pos}) — is the deck window open?", file=sys.stderr)
 
 
 def cmd_stop(args):
@@ -212,18 +247,25 @@ def cmd_goto(args):
 
 
 def cmd_step(args):
-    """Next/prev slide using the server-reported position."""
-    pos = _current_pos(args.port)
-    if pos is None:
-        print("Server doesn't know the current slide yet — is the deck window open? "
-              "(it reports its position a moment after load)", file=sys.stderr)
+    """Next/prev slide using the server's /next or /prev endpoint."""
+    endpoint = args.direction  # "next" or "prev"
+    result = subprocess.run(
+        ["curl", "-s", "--max-time", "5", "-X", "POST",
+         f"http://localhost:{args.port}/{endpoint}"],
+        capture_output=True, text=True, timeout=10
+    )
+    if result.returncode != 0:
+        print(f"Could not reach server at port {args.port}", file=sys.stderr)
         sys.exit(1)
-    target = pos + (1 if args.direction == "next" else -1)
-    data = tj.load(Path("talks") / _norm_talk(args.talk))
-    total = len(data["slides"])
-    if not (1 <= target <= total):
-        print(f"Already at the {'last' if args.direction == 'next' else 'first'} slide ({pos}/{total}).")
-        return
+    try:
+        data = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        print("Server returned invalid JSON", file=sys.stderr)
+        sys.exit(1)
+    if not data.get("ok"):
+        print(data.get("error", "step failed"), file=sys.stderr)
+        sys.exit(1)
+    target = data["slide"]
     cmd_id = _send_nav(args.port, {"slide": target})
     if _wait_ack(args.port, cmd_id):
         print(f"→ deck is on slide {target}")
@@ -298,6 +340,9 @@ def main():
     p.add_argument("--no-open", dest="open", action="store_false",
                    help="don't auto-open in chromium --app")
 
+    p = sub.add_parser("reset", help="explicit restart: stop+start server and jump deck to slide 1")
+    p.add_argument("--port", type=int, default=8470)
+
     sub.add_parser("stop")
 
     p = sub.add_parser("status")
@@ -327,7 +372,7 @@ def main():
         args.direction = args.cmd
         cmd_step(args)
         return
-    {"serve": cmd_serve, "stop": cmd_stop, "status": cmd_status,
+    {"serve": cmd_serve, "reset": cmd_reset, "stop": cmd_stop, "status": cmd_status,
      "current-slide": cmd_current_slide, "slide": cmd_slide,
      "goto": cmd_goto, "search": cmd_search,
      "list-demos": cmd_list_demos}[args.cmd](args)

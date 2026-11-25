@@ -1,7 +1,8 @@
 #!/bin/bash
 # Start a talk's deck server in the BACKGROUND (daemonized).
 # Usage: ./serve-talk.sh <talk-name> [port]     (default port 8470)
-# Safe to re-run: stops any previous instance first. Returns immediately.
+# Idempotent: if an instance is already running, does nothing and reports it.
+# Returns immediately.
 set -euo pipefail
 
 TALK="${1:?usage: serve-talk.sh <talk-name> [port]}"
@@ -11,14 +12,13 @@ ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PIDFILE="/tmp/serve-deck-${TALK}.pid"
 LOGFILE="/tmp/serve-deck-${TALK}.log"
 
-# stop old tracked instance if exists
+# already running? do nothing
 if [ -f "$PIDFILE" ]; then
   OLD_PID="$(cat "$PIDFILE" 2>/dev/null || true)"
   if [ -n "${OLD_PID:-}" ] && kill -0 "$OLD_PID" 2>/dev/null; then
-    kill "$OLD_PID" 2>/dev/null || true
-    sleep 1
+    echo "already live talk=$TALK pid=$OLD_PID port=$PORT log=$LOGFILE"
+    exit 0
   fi
-  rm -f "$PIDFILE"
 fi
 
 export DECK_DIR="$ROOT/talks/$TALK"
