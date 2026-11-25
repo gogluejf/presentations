@@ -126,7 +126,7 @@ notes:
 info:
 * Reuse Mirego slide 20 'Local vs Cloud Trade-Offs' (columns layout)
 
-## Beat 8: 95% of what you do daily runs on local AI
+## Beat 8: 95% of what I do daily runs on local AI
 type: claim
 arc: solution
 notes:
