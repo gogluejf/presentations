@@ -171,7 +171,7 @@
       },
       "title": "The secret cost of your harness and cloud AI",
       "notes": [
-        "Just saying hello in Claude Code costs ~50k tokens",
+        "\"Hello\" in Claude costs 50k tok",
         "TTFT is a hidden cost most people neglect",
         "QR code: 5sec / 700 tokens here vs 90sec / 50k on Claude"
       ]
@@ -213,6 +213,77 @@
         "bash, read, write, edit — enough to code",
         "open, inspect-media — a door on your OS",
         "Open new doors on your OS"
+      ]
+    },
+    {
+      "id": 9,
+      "layout": "row-groups",
+      "content": {
+        "groups": [
+          {
+            "lines": [
+              {
+                "style": "bigtitle",
+                "text": "Plan → Code Tasks"
+              }
+            ]
+          },
+          {
+            "lines": [
+              {
+                "style": "subtle",
+                "text": "2 skills replace the whole harness"
+              },
+              {
+                "style": "code",
+                "text": "[@skill:|dim]`[plan-generator|gold]` · [@skill:|dim]`[task-worker|gold]`"
+              }
+            ]
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Workflows live in skills, not the harness",
+      "notes": [
+        "Skills own the workflows",
+        "One strong skill replaces a harness",
+        "Plan: 32 calls, 10k tok vs 50k to say hello"
+      ]
+    },
+    {
+      "id": 10,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "list",
+              "items": [
+                "1. [@skill:|dim]`[skill-builder|gold]`",
+                "2. [@skill:|dim]`[agent-builder|gold]`",
+                "3. [@skill:|dim]`[factory-builder|gold]`"
+              ]
+            },
+            "title": "Meta-skills",
+            "weight": 1.0
+          },
+          {
+            "content": {
+              "type": "code",
+              "text": "name: trader\ndescription: Researches markets, evaluates setups, and proposes risk-aware trades.\nmodel: ninfer/qwen3.8-27b\nthinking: false\nmode: final_message\nsystem: |\n  You are a careful trading research agent.\n  Separate verified facts from assumptions.\n  Define entry, invalidation, targets, position sizing.\ntools:\n  - read_file\n  - bash\nskills:\n  - browser-use\nmemory:\n  namespace: agent\n  instructions: |\n    Remember risk limits, time horizon, watchlist,\n    open positions, entry thesis, mistakes, lessons learned.\nlimits:\n  steps: 60\n  time: 30m",
+              "language": "yaml"
+            },
+            "title": "Example agent",
+            "weight": 2.0
+          }
+        ],
+        "reveal": "step"
+      },
+      "title": "Your Dream Harness with 3 Skills",
+      "notes": [
+        "Skill-Builder : Short instruction, powerful CLI",
+        "Agent-Builder: split your skill per responsabilities",
+        "Factory-Builder : Harnesss != factory, should support many"
       ]
     }
   ],
