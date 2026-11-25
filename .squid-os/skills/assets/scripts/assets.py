@@ -181,8 +181,17 @@ _KINDS = ("reference", "data", "notes")
 
 
 def _ref_filename(asset_id, kind, ext):
-    """Deterministic name for a provided context file: <asset-id>-<kind><ext>."""
-    return f"{asset_id}-{kind}{ext}"
+    """Deterministic name for a provided context file: <asset-id>-<kind><ext>.
+
+    If the deterministic name is already taken by a DIFFERENT file, append a
+    -2, -3... suffix so distinct references never overwrite each other."""
+    base = f"{asset_id}-{kind}"
+    candidate = f"{base}{ext}"
+    n = 2
+    while Path(candidate).exists():
+        candidate = f"{base}-{n}{ext}"
+        n += 1
+    return candidate
 
 
 def _record_ref(data, asset_id, rel_name):

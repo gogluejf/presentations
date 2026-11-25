@@ -19,7 +19,7 @@ Every asset starts as a registry entry in talk.json BEFORE any file exists:
 python3 <skill-folder>/scripts/assets.py --talk talks/<name> register --id <first-slide-id>-<name> --type <qr|svg|screenshot|ai-image|provided> [--file PATH] [--bg alpha|theme]
 ```
 - **ID convention:** `<first-slide-id>-<name>` — named after the FIRST slide (in order) that uses it. The asset may be reused by later slides; the name stays anchored to its birth slide. Seamless variants: `-bg` suffix.
-- **bg:** `alpha` = transparent PNG (no gradient needed later) · `theme` = design-system background baked in
+- **bg:** ai-image outputs are ALWAYS requested as transparent PNG (the slide provides the background). `bg` records the MEASURED result after download (pixel check): `alpha` = verified transparent · `baked` = GPT ignored alpha and painted a background → fix via re-ask or `edit --method bg-match`
 - ai-image assets get their prompt via `set-prompt` (prompt styles in references/prompts/)
 - Then produce the file per its type (§2), then verify + post-gen check (§3)
 - List state anytime: `assets.py list [--pending]` (MISSING / NO_PROMPT)
@@ -56,9 +56,9 @@ whenever a file steers a specific asset.
 
 **ai-image** — full procedure in `references/generate.md` (prerequisites, session reuse, per-step verification, failure table). The short form:
 1. Prereqs once per session (full details + failure table in references/generate.md §0): bootstrap (`bash ~/.config/squid-os/skills/browser-use/scripts/bootstrap.sh` — a dedicated visible Chrome appears, that's expected) → **wake the daemon with `BU_CDP_WS`** read from `~/.config/squid-os/browser-use.json` (without this the daemon auto-launches extra browsers — never launch Chrome by hand) → verify ChatGPT logged in via the visible window
-2. **One conversation per talk** — first asset: `new-chat`, save the resulting URL as the talk's `<chat-url>` (e.g. talks/<name>/.asset-chat-url); every later asset passes `--chat-url` so GPT matches prior deck images. **All ai-images of a slide are generated back-to-back in that same conversation** — never split one slide's visuals across threads, or they won't match each other.
-3. Per asset: `upload` guide-style-art.png ALWAYS + the type-specific guide (icon→guide-style-logo, chart→guide-style-chart, diagram→guide-style-diagram, avatar→guide-style-squid-os-avatar) → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 90 --max-total 270 --expected-srcs N` (N = unique large images so far in this conversation; auto-retries every ~5s until the image lands or 270s elapses — a timeout is NOT a failure, just re-run wait) → `download --output <registered file>` → `screenshot` + inspect_media to verify
-4. Prompt styles (ALWAYS start from one, never freehand): `references/prompts/art.md` · `icon.md` · `chart.md` (chart: data stated explicitly, verify rendered numbers after download)
+2. **One conversation per SLIDE** — first asset of the slide: `new-chat`, save the URL as the slide's `<chat-url>`; all other assets of THAT slide pass `--chat-url` so GPT sees its siblings and matches them. New slide = new conversation; cross-slide consistency comes from the style reference attachment + palette rules, not from one mega-conversation. Never write "made earlier in this conversation" into a prompt unless those images are actually in that thread.
+3. Per asset: `upload` ref-style-illustration.png ALWAYS (style reference ONLY — see rule below) + the type-specific guide + any asset-specific references — **every upload after the first needs `--keep`** (default clears previous chips) (icon→ref-logo, chart→ref-chart, diagram→ref-diagram, avatar→ref-squid-mark) → `send --prompt "<from prompt style>" --chat-url ...` (verify the message bubble appeared) → `wait --timeout 90 --max-total 270 --expected-srcs N` (N = unique large images so far in this conversation; auto-retries every ~5s until the image lands or 270s elapses — a timeout is NOT a failure, just re-run wait) → `download --output <registered file>` → `screenshot` + inspect_media to verify
+4. Prompt styles (ALWAYS start from one, never freehand): `references/prompts/illustration.md` · `icon.md` · `chart.md` · `drawing.md` — substitute `{{PALETTE}}` with live design-system values (`scripts/palette.py`) before sending (chart: data stated explicitly, verify rendered numbers after download)
 5. Every prompt states: presentation-slide context, ref-consistency, design-system palette, explicit background (theme color OR alpha)
 
 
@@ -91,10 +91,11 @@ Other tweaks (resize/crop, recolor) — PIL one-liners; keep aspect unless the l
 - Register in talk.json BEFORE producing the file — the registry is the single source of truth
 - ID = <first-slide-id>-<name>; reusable across slides, name anchored to birth slide; -bg suffix for seamless variants
 - Pick backend by what the slide needs: crisp+editable → svg · data-accurate chart → svg/screenshot · conceptual chart/art/icon → ai-image · scannable code → qr
-- AI prompts always start from a prompt style (art/icon/chart) — never freehand; always state presentation context, ref-consistency, palette, and explicit background
-- Attach guide-style-art.png ALWAYS + the type-specific guide (icon→logo, chart→chart, diagram→diagram, avatar→squid-os-avatar) before any ai-image generation
+- AI prompts always start from a prompt style (illustration/icon/chart) — never freehand; always state presentation context, ref-consistency, palette, and explicit background
+- Attach ref-style-illustration.png ALWAYS + the type-specific guide (icon→logo, chart→chart, diagram→diagram, avatar→squid-os-avatar) before any ai-image generation
+- The style example is a STYLE REFERENCE ONLY: match its rendering style, lighting, palette and mood — NEVER copy its subject, composition, or any text/wordmarks it contains. Every prompt must say this explicitly (the prompt styles already do).
 - Verify rendered chart numbers against the prompt after download — regenerate on drift
-- After every raster: inspect_media + @tool:open for the user, then ASK about gradient-seamless (skip if alpha); never apply it arbitrarily
+- After every raster: pixel-check the alpha channel (registry `bg` = measured reality, never intent), inspect_media + @tool:open for the user; if baked, ask about bg-match/gradient-seamless — never apply arbitrarily
 - Design-system palette only: cream/gold/orange/green/red/dim — no off-palette hues
 - Provided context lives in <talk>/draft/data/ (private, never shipped) — text as .txt, files copied as-is, named for content; the AI inspects it (list-data) and feeds relevant pieces into generation per backend
 - Data flows one way: draft/data/ → generation → assets/images/; the deck never references draft/ at render time

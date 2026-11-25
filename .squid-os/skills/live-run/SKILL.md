@@ -1,6 +1,6 @@
 ---
 name: live-run
-description: "Talk-day operations for a live presentation: serve/stop/status the deck server, open chromium --app, answer mid-talk questions (where am I, what demo fires), and navigate the open deck (next/prev/jump to slide or topic) via the /nav channel. The speaker dictates intent in their own words — any language — and the AI maps it to an action. Use during a talk or its rehearsal."
+description: "Talk-day operations for a live presentation: serve/stop/status the deck server, open chromium --app exactly once at talk start, answer mid-talk questions (where am I, what demo fires), and navigate the open deck (next/prev/jump to slide or topic) via the /nav channel. The speaker dictates intent in their own words — any language — and the AI maps it to an action. Use during a talk or its rehearsal."
 ---
 
 ## Variables
@@ -10,7 +10,7 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 
 ## Instructions
 ### 1. Talk start (before slide 1)
-1. `live.py --talk <talk> serve [--port N]` — starts the daemonized server (PID file, log, returns immediately) AND opens chromium --app. Never run server.py directly, never foreground.
+1. `live.py --talk <talk> serve [--port N]` — starts the daemonized server (PID file, log, returns immediately) AND opens chromium --app exactly once at talk start. Never run server.py directly, never foreground, and never call a generic `open` tool during iteration or rebuilds.
 2. `live.py --talk <talk> status` — confirm running + HTTP OK.
 3. Load this skill once at talk start; it stays in context for the whole talk.
 
@@ -56,3 +56,4 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 - current-slide uses the server's /pos endpoint (no screenshots, no os-vision) — the deck page reports its position on every slide change
 - Punchy readback: max ~6 lines, glanceable in 5 seconds; never fabricate a demo cue; if broken, one short ⚠️ line
 - Server lifecycle only via serve/stop (daemonized wrapper scripts) — never run server.py directly or foreground
+- Browser launch happens ONLY through `serve` at talk start; do not open additional browser windows after rebuilds, navigation, or slide changes. Tell the user to refresh the existing presentation window if needed.

@@ -12,20 +12,23 @@ Subject: <WHAT the icon represents>, rendered as a clean modern icon.
 
 Style: match the attached reference images — same rendering style and finish.
 The gold squid mark (attached) defines our brand look: smooth rounded forms,
-soft gold-to-orange gradient shading (#f0c040 → #f08912), subtle highlights,
+soft gold-to-orange gradient shading (gold → orange, exact values: {{PALETTE}}), subtle highlights,
 gentle dark outlines where needed. The icon must look like it was made by the
 same hand as the squid mark.
 
-Colors: gold/orange gradient body, cream (#f4e8e0) highlights, dark plum
-(#2a1f28) details/eyes if any. No other hues.
+Colors: gold/orange gradient body, cream highlights, dark plum
+details/eyes if any (exact values: {{PALETTE}}). No other hues.
 
 Composition: centered, generous margin around the subject, nothing touching
 the edges.
 
 Background: fully transparent (alpha channel).
 
-No text, no words, no letters.
+No text, no words, or letters — never copy any text from the attached reference images.
 ```
+
+## Placeholders (substitute before sending — never send raw)
+- `{{PALETTE}}` → run `python3 <skill-folder>/scripts/palette.py` (live values from the design system)
 
 ## Rules
 - Square canvas, subject centered with margin

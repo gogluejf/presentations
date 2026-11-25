@@ -114,19 +114,20 @@ Subcommands: `new-chat`, `upload`, `send`, `wait`, `download`, `screenshot`, `st
 
 ### 1. Session management (style consistency lives here)
 
-**All assets for one talk are generated in the SAME ChatGPT conversation.**
-GPT seeing prior images of the deck is what keeps style consistent beyond the
-reference attachments.
+**One conversation per SLIDE.** Style consistency comes from GPT seeing the
+slide's sibling images in the same thread — that only works if they're made
+back-to-back there.
 
-- First asset of a talk: `new-chat` → save the resulting URL
-  (`https://chatgpt.com/c/<uuid>`) as the talk's `<chat-url>`
-  (store it in the talk folder, e.g. `talks/<name>/.asset-chat-url`).
-- Every subsequent asset: pass `--chat-url <CHAT_URL>` to `send` (and
-  `new-chat` if the session died) so GPT continues the same conversation.
-- **One slide, multiple visuals = one conversation, back-to-back.** Generate
-  all ai-images belonging to the same slide consecutively in the same thread
-  so they match each other (same palette, line weight, mood). Only start a new
-  conversation if the old one died.
+- First asset of a slide: `new-chat` → save the resulting URL
+  (`https://chatgpt.com/c/<uuid>`) as the slide's `<chat-url>`
+  (e.g. `talks/<name>/draft/data/<slide-id>-chat-url.txt`).
+- All other assets OF THE SAME SLIDE: pass `--chat-url <CHAT_URL>` so GPT
+  continues the same conversation and sees its siblings.
+- A NEW slide = a NEW conversation (`new-chat` again), even within the same
+  talk. Cross-slide consistency comes from the attached style reference +
+  shared palette rules in the prompt — NOT from one mega-conversation.
+- Never claim in a prompt that images were "made earlier in this conversation"
+  unless they actually were — a false anchor confuses the model.
 
 ### 2. The generation sequence (per asset)
 
@@ -135,16 +136,22 @@ reference attachments.
 python3 <skill-folder>/scripts/image_gen.py new-chat --chat-url "<CHAT_URL>"
 
 # 2. attach style references (clears stale chips first)
-#    ALWAYS upload the art guide; then add the type-specific guide:
-#      ai-image (art/illustration) → guide-style-art.png (already covered)
-#      ai-image (icon)            → guide-style-art.png + guide-style-logo.png
-#      ai-image (chart)           → guide-style-art.png + guide-style-chart.png
-#      svg / screenshot reference → guide-style-diagram.png
-#      avatar / character         → guide-style-art.png + guide-style-squid-os-avatar.png
-python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/guide-style-art.png
-python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/<TYPE-SPECIFIC-GUIDE>.png
+#    ALWAYS upload the style example (STYLE REFERENCE ONLY — never copy its
+#    content or text); then add the type-specific guide:
+#      ai-image (illustration) → ref-style-illustration.png (already covered)
+#      ai-image (icon)            → ref-style-illustration.png + ref-logo.png
+#      ai-image (chart)           → ref-style-illustration.png + ref-chart.png
+#      svg / screenshot reference → ref-diagram.png
+#      avatar / character         → ref-style-illustration.png + ref-squid-mark.png
+#      drawing (3D cartoon)       → ref-style-drawing.png
+python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/ref-style-illustration.png
+# every FURTHER reference in the same composer needs --keep (default clears chips first):
+python3 <skill-folder>/scripts/image_gen.py upload --file <skill-folder>/references/images/<TYPE-SPECIFIC-GUIDE>.png --keep
+python3 <skill-folder>/scripts/image_gen.py upload --file <ASSET-REFERENCE-1> --keep
+python3 <skill-folder>/scripts/image_gen.py upload --file <ASSET-REFERENCE-N> --keep
+# final chip count must equal the number of references you intended — check the CHIPS: line
 
-# 3. send the prompt (built from a prompt style — see references/prompts/)
+# 3. send the prompt (built from a prompt style — see references/prompts/ (illustration/icon/chart/drawing; substitute {{PALETTE}} via scripts/palette.py))
 python3 <skill-folder>/scripts/image_gen.py send --prompt "<PROMPT>" --chat-url "<CHAT_URL>"
 #    verify it sent: input box empty OR a new user message bubble appeared.
 #    If not sent: press Enter while focused, then re-check.
@@ -186,7 +193,7 @@ itself fails — and say so when you do.
 ## Prompt styles (references/prompts/)
 
 ALWAYS start from a template, never freehand:
-- `art.md` — presentation art / illustration
+- `illustration.md` — presentation art / illustration
 - `icon.md` — icon-style in our visual language (squid-family look)
 - `chart.md` — single conceptual chart (data stated explicitly; verify rendered numbers)
 

@@ -318,17 +318,19 @@ def cmd_upload(args):
     if ref is None:
         print("ERROR: could not resolve composer file input nodeId.", file=sys.stderr); sys.exit(1)
 
-    # Step 2: clear stale chips (max 10, loud log)
-    for i in range(10):
-        res = h.js(JS_REMOVE_ONE_CHIP, sid)
-        if res == "CLEAR":
-            break
-        print(f"CLEARING stale chip: {res}")
+    # Step 2: clear stale chips (max 10, loud log) — skipped with --keep so
+    # multiple references can stack in the same composer
+    if not getattr(args, "keep", False):
+        for i in range(10):
+            res = h.js(JS_REMOVE_ONE_CHIP, sid)
+            if res == "CLEAR":
+                break
+            print(f"CLEARING stale chip: {res}")
+            time.sleep(1)
+        else:
+            print("ERROR: too many stale chips (>10); aborting to avoid confusion.", file=sys.stderr)
+            sys.exit(1)
         time.sleep(1)
-    else:
-        print("ERROR: too many stale chips (>10); aborting to avoid confusion.", file=sys.stderr)
-        sys.exit(1)
-    time.sleep(1)
 
     # Step 3: set the file EXACTLY ONCE
     h.cdp("DOM.setFileInputFiles", {"files": [path], "nodeId": ref}, session_id=sid)
@@ -337,14 +339,20 @@ def cmd_upload(args):
     # Step 4: mandatory sleep
     time.sleep(5)
 
-    # Step 5: verify exactly one chip
-    n = h.js(JS_COUNT_CHIPS, sid)
+    # Step 5: verify exactly one chip (fresh upload) or N+1 chips (--keep stacking)
+    n = int(h.js(JS_COUNT_CHIPS, sid) or 0)
     print(f"CHIPS: {n}")
-    if n != 1:
-        print(f"ERROR: expected exactly 1 attachment chip, found {n}. "
-              f"Composer state unknown — inspect manually before sending.", file=sys.stderr)
-        sys.exit(1)
-    print("DONE: one reference image attached.")
+    if getattr(args, "keep", False):
+        if n < 1:
+            print("ERROR: no attachment chips found after --keep upload.", file=sys.stderr)
+            sys.exit(1)
+        print(f"DONE: stacked upload, {n} chip(s) total.")
+    else:
+        if n != 1:
+            print(f"ERROR: expected exactly 1 attachment chip, found {n}. "
+                  f"Composer state unknown — inspect manually before sending.", file=sys.stderr)
+            sys.exit(1)
+        print("DONE: one reference image attached.")
 
 def cmd_send(args):
     h = Harness()
@@ -429,6 +437,8 @@ def main():
     sub = parser.add_subparsers(dest="cmd")
     p = sub.add_parser("new-chat"); p.add_argument("--chat-url")
     p = sub.add_parser("upload"); p.add_argument("--file", required=True)
+    p.add_argument("--keep", action="store_true",
+                   help="Keep existing attachments (stack multiple references); default clears them first")
     p = sub.add_parser("send"); p.add_argument("--prompt", required=True); p.add_argument("--chat-url")
     p = sub.add_parser("wait"); p.add_argument("--timeout", type=int, default=90); p.add_argument("--max-total", type=int, default=270); p.add_argument("--expected-srcs", type=int)
     p = sub.add_parser("download"); p.add_argument("--output", required=True)
