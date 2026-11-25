@@ -73,7 +73,8 @@ def render_bio(slide, data):
 def render_single_image(slide, data):
     c = slide["content"]
     reveal = ' fragment' if c.get("reveal") == "step" else ""
-    body = f'      <div class="slide-body">\n        <img class="content{reveal}" src="images/{_img(c["image"], data)}" alt="">\n      </div>\n'
+    width = c.get("width", "66%")
+    body = f'      <div class="slide-body" style="width:{width}; max-width:100%; margin-inline:auto;">\n        <img class="content{reveal}" src="images/{_img(c["image"], data)}" alt="">\n      </div>\n'
     t = slide.get("title", "")
     head = f'      <h2 class="tl-title">{markers(t)}</h2>\n' if t else ""
     return (f'    <section id="s{slide["id"]}">\n{head}{body}'

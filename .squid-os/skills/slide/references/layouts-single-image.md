@@ -12,6 +12,7 @@ ONE image carries the slide. Title above (optional), image centered in the conte
 | Where | Key | Values | Default | Effect |
 |---|---|---|---|---|
 | content | `image` | asset id | required | the image |
+| content | `width` | `auto` or `N%` | `66%` | container width (centered) |
 | content | `reveal` | `all` \| `step` | `all` | step = image appears on keypress |
 | slide | `title` | text | — | title above the image (omit for image-only slides) |
 
@@ -35,7 +36,7 @@ ONE image carries the slide. Title above (optional), image centered in the conte
 ## CLI args
 ```
 slide.py --talk TALK add --layout single-image \
-  --image rtx-5090 [--title "..."] [--reveal step]
+  --image rtx-5090 [--title "..."] [--width "66%"] [--reveal all|step]
 ```
 
 ## Mirego example (s5)

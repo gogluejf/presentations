@@ -198,6 +198,8 @@ def _content_single_image(a):
     if not a.image:
         raise ValueError("single-image: --image is required")
     c = {"image": a.image}
+    if a.width:
+        c["width"] = a.width
     if a.reveal:
         c["reveal"] = a.reveal
     return c
@@ -425,6 +427,7 @@ def _add_bio_args(p):
 
 def _add_single_image_args(p):
     p.add_argument("--image", default=None, help="Image asset id (required)")
+    p.add_argument("--width", default=None, help="Container width: auto or N%% (default 66%%)")
     _add_reveal(p)
 
 
