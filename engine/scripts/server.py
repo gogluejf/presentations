@@ -276,6 +276,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 frag = 0
             with _lock:
                 maybe_start_timer(slide)
+                # A slide-level mismatch means the deck physically is somewhere
+                # else — the speaker pressed an arrow key (or the page reloaded
+                # elsewhere). Their reality wins: adopt it as the new target so
+                # nothing ever yanks the deck back. Fragment-only mismatches on
+                # the same slide are normal mid-convergence and don't adopt.
+                if slide != _target["slide"]:
+                    _target["slide"] = slide
+                    _target["frag"] = 0
                 moved = (slide, frag) != (_actual["slide"], _actual["frag"])
                 _actual["slide"] = slide
                 _actual["frag"] = frag

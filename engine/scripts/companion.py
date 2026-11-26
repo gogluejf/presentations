@@ -112,6 +112,7 @@ body {{
   color: var(--title);
   line-height: 1.2;
 }}
+.status-value.good {{ color: var(--green); }}
 .status-value.warn {{ color: #e8b93d; }}
 .status-value.bad {{ color: var(--red); }}
 .status-key {{
@@ -379,7 +380,7 @@ function render(n, since, start) {{
   if (!s) return;
   document.getElementById("stitle").textContent = s.title;
   document.getElementById("indicator").textContent = n + " / " + TOTAL_SLIDES;
-  document.getElementById("c-slide").textContent = n + " / " + TOTAL_SLIDES;
+  document.getElementById("c-slide").textContent = n;
 
   slideSince = since ? since : Date.now() / 1000;
   presStart = start ? start : null;
@@ -535,7 +536,7 @@ function updateBars() {{
     if (behind > 0.15) color = "var(--red)";
     else if (behind > 0.05) color = "#e8b93d";
     presFill.style.background = color;
-    cTotal.className = "status-value" + (color === "var(--red)" ? " bad" : color === "#e8b93d" ? " warn" : "");
+    cTotal.className = "status-value" + (color === "var(--red)" ? " bad" : color === "#e8b93d" ? " warn" : " good");
     cTotal.textContent = fmtClock(elapsed);
 
     // --- Bottom slide budget bar ---
@@ -548,7 +549,7 @@ function updateBars() {{
     else if (timeOnSlide > budget * 0.7) scolor = "#e8b93d";
     botFill.style.background = scolor;
     timerEl.style.color = scolor;
-    cSlideSec.className = "status-value" + (scolor === "var(--red)" ? " bad" : scolor === "#e8b93d" ? " warn" : "");
+    cSlideSec.className = "status-value" + (scolor === "var(--red)" ? " bad" : scolor === "#e8b93d" ? " warn" : " good");
     cSlideSec.textContent = Math.floor(timeOnSlide) + "s";
     timerEl.textContent = Math.floor(timeOnSlide) + "s / ~" + Math.round(budget) + "s";
   }} else {{
