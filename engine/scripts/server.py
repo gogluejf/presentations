@@ -86,6 +86,7 @@ _start = None  # epoch of first slide change (timer start), None until then
 def _state():
     """Snapshot of the whole nav state (call under lock)."""
     return {
+        "talk": os.path.basename(os.path.abspath(TALK_DIR)),
         "target": dict(_target),
         "actual": dict(_actual),
         "seq": _seq,

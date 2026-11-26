@@ -39,17 +39,8 @@ def _norm_talk(talk: str) -> str:
 
 def _open_in_chromium(url: str):
     """Open the deck in a Chromium app window. Skip if already open."""
-    port = url.rsplit(":", 1)[-1]
-    # Check if an --app window for this port is already running
-    try:
-        import urllib.request, json as _json
-        tabs = _json.load(urllib.request.urlopen("http://localhost:9222/json", timeout=2))
-        for t in tabs:
-            if f":{port}" in t.get("url", ""):
-                print(f"deck already open at {t['url']}")
-                return True
-    except Exception:
-        pass
+    # A fresh talk-specific URL forces a real document load. Matching only
+    # the port incorrectly reused the previous talk's already-loaded DOM.
     for binary in ("chromium", "chromium-browser"):
         path = shutil.which(binary)
         if not path:
@@ -57,7 +48,8 @@ def _open_in_chromium(url: str):
         try:
             subprocess.Popen(
                 [path, f"--app={url}"],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                start_new_session=True,
             )
             print(f"opened {url} in chromium --app")
             return True
@@ -76,7 +68,7 @@ def cmd_serve(args):
         print(result.stderr, file=sys.stderr)
         sys.exit(1)
     if args.open:
-        url = f"http://localhost:{args.port}"
+        url = f"http://localhost:{args.port}/?talk={talk_name}&launch={time.time_ns()}"
         if not _open_in_chromium(url):
             print(f"could not find chromium — open manually: {url}", file=sys.stderr)
 
