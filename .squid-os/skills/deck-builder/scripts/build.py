@@ -159,79 +159,57 @@ def _get_footer():
       hljs.highlightElement(block);
     });
   });
-  // Live-run nav channel — converge protocol.
-  // The server owns the target (slide, frag); this page re-checks reality
-  // every cycle and moves until it matches. Fragment position is read via
-  // Reveal's fragment API (visible count), never getIndices().f, which is
-  // unreliable mid-transition. A missed poll or failed transition is caught
-  // on the next tick — no command memory, no one-shot delivery.
+  // One serialized exchange; frag is Reveal's group index + 1 (0 = hidden).
   (function () {
-    var lastReported = null;
-    function fragCount() {
-      var slides = Reveal.getSlides();
-      if (!slides || !slides.length) return 0;
-      var h = Reveal.getIndices().h;
-      var v = Reveal.getIndices().v || 0;
-      var vert = slides[h] ? slides[h].children : null;
-      var container = vert ? vert[v] : slides[h];
-      if (!container) return 0;
-      return container.querySelectorAll('.fragment').length;
-    }
-    function fragVisible() {
-      var slides = Reveal.getSlides();
-      if (!slides || !slides.length) return 0;
-      var h = Reveal.getIndices().h;
-      var v = Reveal.getIndices().v || 0;
-      var vert = slides[h] ? slides[h].children : null;
-      var container = vert ? vert[v] : slides[h];
-      if (!container) return 0;
-      return container.querySelectorAll('.fragment.visible').length;
-    }
+    var seq = null, applying = false, manual = null;
     function pos() {
       var i = Reveal.getIndices();
-      return { slide: i.h + 1, frag: fragVisible() };
+      return {slide: i.h + 1, frag: typeof i.f === 'number' ? i.f + 1 : 0};
     }
-    function report(p) {
-      var key = p.slide + ':' + p.frag;
-      if (key === lastReported) return;
-      lastReported = key;
-      fetch('/report', { method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(p)
-      }).catch(function () {});
+    function changed() {
+      if (!applying) manual = pos();
     }
-    setInterval(function () {
-      if (!Reveal.isReady()) return;
-      var p = pos();
-      report(p);
-      fetch('/state')
-        .then(function (r) { return r.json(); })
-        .then(function (st) {
-          var t = st.target || {};
-          if (t.slide == null) return;
-          if (t.slide !== p.slide) {
-            // Different slide: execute the pending command — jump there.
-            // Always land at fragment 0: Reveal otherwise restores however
-            // many fragments were visible the last time this slide was
-            // shown, which made backward navigation look like the slide
-            // "moved back" while fragments un-revealed one by one.
-            Reveal.slide(t.slide - 1, 0, 0);
-          } else if ((t.frag || 0) !== p.frag) {
-            // Same slide, different fragment count. Only use the keyboard
-            // path when we are exactly one step away — jumping N fragments
-            // via repeated next/prev is what causes the bounce-back you saw.
-            if ((t.frag || 0) === p.frag + 1) {
-              Reveal.next();
-            } else if ((t.frag || 0) === p.frag - 1) {
-              Reveal.prev();
-            }
-            // Larger gaps: no-op this tick. The server keeps the target, so
-            // we catch up one fragment per tick (smooth, no overshoot).
-          }
-        })
-        .catch(function () {});
-    }, 200);
-    window.addEventListener('load', function () { report(pos()); });
+    ['slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(function (event) {
+      Reveal.on(event, changed);
+    });
+    async function report(p, isManual, version) {
+      var r = await fetch('/report', {method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slide: p.slide, frag: p.frag,
+                              manual: isManual, seq: version})});
+      if (!r.ok) throw new Error('report failed');
+      return r.json();
+    }
+    async function tick() {
+      try {
+        if (!Reveal.isReady()) return;
+        if (manual && seq !== null) {
+          var move = manual;
+          var result = await report(move, true, seq);
+          if (manual === move && !result.stale) manual = null;
+          seq = result.seq;
+        }
+        var r = await fetch('/state');
+        var st = await r.json();
+        // A local event during the request must be reported before applying
+        // any remote state. Never undo a key press with an old response.
+        if (manual && seq !== null) return;
+        seq = st.seq;
+        var t = st.target;
+        applying = true;
+        try {
+          // Reveal uses -1 for all hidden; 0 means FIRST fragment visible.
+          Reveal.slide(t.slide - 1, 0, t.frag - 1);
+        } finally { applying = false; }
+        manual = null;
+        await report(pos(), false, seq);
+      } catch (e) {
+        console.warn('Navigation sync:', e);
+      } finally {
+        setTimeout(tick, 150);
+      }
+    }
+    tick();
   })();
 </script>
 </body>

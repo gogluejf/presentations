@@ -6,8 +6,8 @@ Nav API (single source of truth, converge-based):
   POST /go      → body {slide, frag?}: set target absolutely
   POST /step    → body {dir:±1}: advance one fragment; fall through to
                  next/prev slide when fragments are exhausted (server knows
-                 per-slide fragment counts from talk.json)
-  POST /report  → body {slide, frag}: deck reports its real position;
+                 per-slide fragment counts from the built deck)
+  POST /report  → body {slide, frag, seq, manual?}: versioned position report;
                  updates actual; sets confirmed when actual == target
 
 Voice channel (companion hold-to-talk):
@@ -34,34 +34,41 @@ TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.ab
 DIR = os.path.join(TALK_DIR, "deck")
 
 
-# ── fragment counts per slide, derived from talk.json layout content.
-# Mirrors engine/lib/layouts/render.py fragment rules:
-#   title-rows  step → rows - 1   (first row is static)
-#   code-steps  step → chunks     (every chunk is a fragment)
-#   row-groups  step → groups - 1 (first group is static)
-#   columns     step → cols - 1   (first column is static)
-# Anything else → 0.
-def _frag_count(content):
-    if not isinstance(content, dict) or content.get("reveal") != "step":
-        return 0
-    for key in ("rows", "groups", "columns"):
-        v = content.get(key)
-        if isinstance(v, list) and len(v) > 1:
-            return len(v) - 1
-    v = content.get("chunks")
-    if isinstance(v, list) and v:
-        return len(v)
-    return 0
+# Count fragment steps from the actual built markup, not layout guesses.
+from html.parser import HTMLParser
+
+
+class FragmentCounts(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.counts = {}
+        self.groups = []
+        self.depth = 0
+        self.slide = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section":
+            if self.depth == 0:
+                self.slide += 1
+                self.groups = []
+            self.depth += 1
+        if self.depth and "fragment" in attrs.get("class", "").split():
+            self.groups.append(attrs.get("data-fragment-index"))
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.depth -= 1
+            if self.depth == 0:
+                self.counts[self.slide] = (sum(g is None for g in self.groups)
+                    + len({g for g in self.groups if g is not None}))
 
 
 def _load_fragments():
-    try:
-        with open(os.path.join(TALK_DIR, "talk.json")) as f:
-            talk = json.load(f)
-        return {i: _frag_count(s.get("content", {}))
-                for i, s in enumerate(talk.get("slides", []), 1)}
-    except (OSError, json.JSONDecodeError):
-        return {}
+    parser = FragmentCounts()
+    with open(os.path.join(DIR, "index.html")) as f:
+        parser.feed(f.read())
+    return parser.counts
 
 
 FRAGMENTS = _load_fragments()
@@ -241,10 +248,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self._json({"ok": False, "error": "dir must be ±1"}, 400)
                 return
             with _lock:
-                # Step from ACTUAL (where the deck physically is), not target:
-                # actual is what the speaker sees, so fast taps always move
-                # one real step forward/back with no stale-target races.
-                slide, frag = _actual["slide"], _actual["frag"]
+                # Queue rapid commands from the pending target, not stale actual.
+                slide, frag = _target["slide"], _target["frag"]
                 total_frags = FRAGMENTS.get(slide, 0)
                 if direction == 1:
                     if frag < total_frags:
@@ -275,23 +280,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not isinstance(frag, int) or frag < 0:
                 frag = 0
             with _lock:
-                maybe_start_timer(slide)
-                # A slide-level mismatch means the deck physically is somewhere
-                # else — the speaker pressed an arrow key (or the page reloaded
-                # elsewhere). Their reality wins: adopt it as the new target so
-                # nothing ever yanks the deck back. Fragment-only mismatches on
-                # the same slide are normal mid-convergence and don't adopt.
-                if slide != _target["slide"]:
-                    _target["slide"] = slide
-                    _target["frag"] = 0
-                moved = (slide, frag) != (_actual["slide"], _actual["frag"])
-                _actual["slide"] = slide
-                _actual["frag"] = frag
-                if moved:
-                    set_pos_since()
                 global _confirmed
-                _confirmed = (slide == _target["slide"] and frag == _target["frag"])
-            self._json({"ok": True, "confirmed": _confirmed})
+                # A delayed acknowledgement must never overwrite a newer command.
+                if body.get("seq") != _seq:
+                    self._json({"ok": False, "stale": True, **_state()})
+                    return
+                if body.get("manual") is True:
+                    _target.update(slide=slide, frag=frag)
+                    _bump_seq()
+                maybe_start_timer(slide)
+                slide_changed = slide != _actual["slide"]
+                _actual.update(slide=slide, frag=frag)
+                if slide_changed:
+                    set_pos_since()
+                _confirmed = _actual == _target
+                result = {"ok": True, **_state()}
+            self._json(result)
             return
         self.send_error(405)
 
