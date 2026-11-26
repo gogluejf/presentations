@@ -220,6 +220,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self._json({"ok": ok, "action": action,
                         **({} if ok else {"error": "busy"})})
             return
+        if path == "/reset":
+            # Keep sequence monotonic: reports in flight before reset are stale.
+            global _start
+            with _lock:
+                _target.update(slide=1, frag=0)
+                _start = None
+                _bump_seq()
+                _mark_unconfirmed()
+                set_pos_since()
+                result = _state()
+            self._json({"ok": True, **result})
+            return
         if path == "/go":
             cmd = self._read_json()
             slide = cmd.get("slide")
@@ -289,7 +301,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if body.get("manual") is True:
                     _target.update(slide=slide, frag=frag)
                     _bump_seq()
-                maybe_start_timer(slide)
+                if _actual["slide"] != slide and _target == {"slide": slide, "frag": frag}:
+                    maybe_start_timer(slide)
                 slide_changed = slide != _actual["slide"]
                 _actual.update(slide=slide, frag=frag)
                 if slide_changed:

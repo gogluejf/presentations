@@ -562,6 +562,10 @@ function updateBars() {{
     slideFill.style.width = "0%";
     [cTotal, cSlideSec].forEach(el => el.closest(".status-cell").className = "status-cell good");
     document.getElementById("timer-fill").style.width = "0%";
+    cSlideSec.className = "status-value";
+    cTotal.className = "status-value";
+    [cTotal, cSlideSec].forEach(el => el.closest(".status-cell").className = "status-cell");
+    document.getElementById("slide-timer").style.color = "";
     cSlideSec.textContent = "";
     cTotal.textContent = "0:00";
     document.getElementById("slide-timer").textContent = "";
@@ -578,9 +582,13 @@ document.addEventListener("keydown", function(e) {{
 // Poll server — /state is the single source of truth.
 async function poll() {{
   try {{
-    const r = await fetch("/state");
+    const r = await fetch("/state", {{cache: "no-store"}});
     const d = await r.json();
     const a = d.actual || {{}};
+    // Reset can change timestamps without changing the slide number.
+    slideSince = d.since || Date.now() / 1000;
+    presStart = d.start || null;
+    updateBars();
     if (a.slide && a.slide !== lastPos) {{
       const previous = lastPos;
       lastPos = a.slide;

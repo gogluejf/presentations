@@ -74,35 +74,14 @@ def cmd_serve(args):
 
 
 def cmd_reset(args):
-    """Explicit presentation restart: kill + start server, then jump deck to slide 1."""
-    talk_name = Path(args.talk).name
-    script = ENGINE_DIR / "scripts" / "reset-talk.sh"
-    result = subprocess.run(["bash", str(script), talk_name, str(args.port)],
-                            capture_output=True, text=True)
-    print(result.stdout.strip())
-    if result.returncode != 0:
-        print(result.stderr, file=sys.stderr)
-        sys.exit(1)
-    # give the fresh server a moment, then jump the open deck to slide 1.
-    # The page auto-reloads on reconnect and reports its position via /report;
-    # wait for a live reporter before sending the go command.
-    time.sleep(2)
-    deadline = time.time() + 8
-    while _current_pos(args.port) is None and time.time() < deadline:
-        time.sleep(0.5)
-    data = tj.load(Path("talks") / _norm_talk(talk_name))
-    total = len(data["slides"])
-    result = _post(args.port, "/go", {"slide": 1})
+    """Reset position and timers atomically, without restarting the server."""
+    data = tj.load(Path("talks") / _norm_talk(args.talk))
+    result = _post(args.port, "/reset", {})
     if _wait_confirmed(args.port, result["target"], timeout=6.0):
-        print(f"→ deck reset to slide 1/{total}")
+        print(f"→ deck reset to slide 1/{len(data['slides'])}; timer stopped until leaving cover")
     else:
-        # No confirmation — but the page may have already reloaded at slide 1
-        # (fresh session). Verify actual position before complaining.
-        pos = _current_pos(args.port)
-        if pos == 1:
-            print(f"→ deck reset to slide 1/{total}")
-        else:
-            print(f"→ server restarted; deck not confirmed at slide 1 (pos={pos}) — is the deck window open?", file=sys.stderr)
+        print("→ reset sent; waiting for deck to reach cover", file=sys.stderr)
+        sys.exit(1)
 
 
 def cmd_stop(args):
