@@ -105,6 +105,9 @@ body {{
   border-radius: 8px;
   padding: 8px 4px;
 }}
+.status-cell.good {{ background: rgba(64, 216, 128, 0.10); }}
+.status-cell.warn {{ background: rgba(232, 185, 61, 0.12); }}
+.status-cell.bad  {{ background: rgba(224, 64, 80, 0.14); }}
 .status-value {{
   display: block;
   font-size: 17px;
@@ -537,6 +540,7 @@ function updateBars() {{
     else if (behind > 0.05) color = "#e8b93d";
     presFill.style.background = color;
     cTotal.className = "status-value" + (color === "var(--red)" ? " bad" : color === "#e8b93d" ? " warn" : " good");
+    cTotal.closest(".status-cell").className = "status-cell " + (color === "var(--red)" ? "bad" : color === "#e8b93d" ? "warn" : "good");
     cTotal.textContent = fmtClock(elapsed);
 
     // --- Bottom slide budget bar ---
@@ -550,11 +554,13 @@ function updateBars() {{
     botFill.style.background = scolor;
     timerEl.style.color = scolor;
     cSlideSec.className = "status-value" + (scolor === "var(--red)" ? " bad" : scolor === "#e8b93d" ? " warn" : " good");
+    cSlideSec.closest(".status-cell").className = "status-cell " + (scolor === "var(--red)" ? "bad" : scolor === "#e8b93d" ? "warn" : "good");
     cSlideSec.textContent = Math.floor(timeOnSlide) + "s";
     timerEl.textContent = Math.floor(timeOnSlide) + "s / ~" + Math.round(budget) + "s";
   }} else {{
     presFill.style.width = "0%";
     slideFill.style.width = "0%";
+    [cTotal, cSlideSec].forEach(el => el.closest(".status-cell").className = "status-cell good");
     document.getElementById("timer-fill").style.width = "0%";
     cSlideSec.textContent = "";
     cTotal.textContent = "0:00";
