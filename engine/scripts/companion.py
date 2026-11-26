@@ -64,51 +64,64 @@ html, body {{
 body {{
   padding: 20px 16px;
   padding-top: 14px;
-  padding-bottom: 130px;
+  padding-bottom: 110px;
 }}
 
-/* Top progress bar */
-.top-bar {{
+/* Top bars — stacked: presentation progress over slide budget */
+.top-bars {{
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: rgba(255,255,255,0.06);
   z-index: 200;
 }}
-.top-bar-fill {{
+.bar-row {{
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+}}
+.bar-fill {{
   height: 100%;
   width: 0%;
   background: var(--green);
   transition: width 0.2s linear, background-color 0.5s;
 }}
-.top-bar-label {{
-  position: fixed;
-  top: 8px;
-  right: 16px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--dim);
-  z-index: 200;
-}}
 
 /* Header */
 .header {{
   margin-bottom: 20px;
+  padding-top: 12px;
   padding-bottom: 16px;
   border-bottom: 2px solid rgba(240,192,64,0.2);
 }}
-.slide-num {{
-  display: inline-block;
-  background: var(--orange);
-  color: #fff;
+.status-row {{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 12px;
+}}
+.status-cell {{
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 8px 4px;
+}}
+.status-value {{
+  display: block;
+  font-size: 17px;
   font-weight: 800;
-  font-size: 13px;
-  padding: 3px 12px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  letter-spacing: 0.5px;
+  color: var(--title);
+  line-height: 1.2;
+}}
+.status-value.warn {{ color: #e8b93d; }}
+.status-value.bad {{ color: var(--red); }}
+.status-key {{
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--dim);
+  margin-top: 2px;
 }}
 .slide-title {{
   font-size: 24px;
@@ -183,7 +196,7 @@ body {{
   margin-bottom: 10px;
 }}
 
-/* Bottom bar */
+/* Bottom bar — slide budget timer */
 .bottom-bar {{
   position: fixed;
   bottom: 0;
@@ -200,7 +213,7 @@ body {{
   height: 6px;
   background: rgba(255,255,255,0.08);
   border-radius: 3px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   overflow: hidden;
 }}
 .timer-fill {{
@@ -215,33 +228,6 @@ body {{
   justify-content: space-between;
   align-items: center;
 }}
-.nav-btn {{
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
-  padding: 10px 20px;
-  color: var(--title);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}}
-.nav-btn:active {{
-  background: rgba(255,255,255,0.12);
-  transform: scale(0.97);
-}}
-.nav-btn svg {{
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: var(--title);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}}
 .slide-indicator {{
   font-size: 14px;
   font-weight: 700;
@@ -250,7 +236,6 @@ body {{
 .slide-timer {{
   font-size: 14px;
   font-weight: 700;
-  margin-left: 8px;
   color: var(--green);
 }}
 
@@ -260,7 +245,7 @@ body {{
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   width: 76px;
   height: 76px;
   border-radius: 50%;
@@ -298,7 +283,7 @@ body {{
 /* Reveal arrows flank the voice button; slide Prev/Next remain separate. */
 .step-btn {{
   position: fixed;
-  bottom: calc(111px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   width: 46px; height: 46px; border-radius: 50%;
   background: rgba(23,24,31,0.97);
   border: 1.5px solid rgba(240,192,64,0.55);
@@ -322,12 +307,27 @@ body {{
 </style>
 </head>
 <body>
-<!-- Top presentation progress bar -->
-<div class="top-bar"><div class="top-bar-fill" id="top-fill"></div></div>
-<div class="top-bar-label" id="top-label"></div>
+<!-- Top bars: presentation progress over slide budget -->
+<div class="top-bars">
+  <div class="bar-row"><div class="bar-fill" id="pres-fill"></div></div>
+  <div class="bar-row"><div class="bar-fill" id="slide-fill"></div></div>
+</div>
 
 <div class="header">
-  <div class="slide-num" id="snum">—</div>
+  <div class="status-row">
+    <div class="status-cell">
+      <span class="status-value" id="c-slide">—/—</span>
+      <span class="status-key">Slide</span>
+    </div>
+    <div class="status-cell">
+      <span class="status-value" id="c-slide-sec"></span>
+      <span class="status-key">Slide time</span>
+    </div>
+    <div class="status-cell">
+      <span class="status-value" id="c-total"></span>
+      <span class="status-key">Total</span>
+    </div>
+  </div>
   <div class="slide-title" id="stitle">Loading…</div>
 </div>
 <div id="notes-section" style="display:none">
@@ -339,10 +339,10 @@ body {{
   <div id="demos-list"></div>
 </div>
 
-<button class="step-btn prev" id="step-prev" onclick="step(-1)" aria-label="Previous reveal step" title="Previous reveal step">
+<button class="step-btn prev" id="step-prev" onclick="step(-1)" aria-label="Previous step" title="Previous step">
   <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
 </button>
-<button class="step-btn next" id="step-next" onclick="step(1)" aria-label="Next reveal step" title="Next reveal step">
+<button class="step-btn next" id="step-next" onclick="step(1)" aria-label="Next step" title="Next step">
   <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <!-- Voice FAB — hold to talk (sponge-style gold outline avatar) -->
@@ -350,20 +350,12 @@ body {{
   <img src="images/squid-mark.png" alt="squid">
 </button>
 
-<!-- Bottom bar -->
+<!-- Bottom bar — slide budget timer -->
 <div class="bottom-bar">
   <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
   <div class="nav-row">
-    <button class="nav-btn" id="btn-prev" onclick="nav(-1)">
-      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-      Prev
-    </button>
     <span class="slide-indicator" id="indicator">—</span>
     <span class="slide-timer" id="slide-timer"></span>
-    <button class="nav-btn" id="btn-next" onclick="nav(1)">
-      Next
-      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
   </div>
 </div>
 
@@ -375,12 +367,19 @@ let lastPos = -1;
 let slideSince = null;   // epoch seconds when we arrived on current slide
 let presStart = null;    // epoch seconds of first slide change
 
+function fmtClock(sec) {{
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}}
+
 function render(n, since, start) {{
   const s = SLIDES[n - 1];
   if (!s) return;
-  document.getElementById("snum").textContent = "SLIDE " + n;
   document.getElementById("stitle").textContent = s.title;
   document.getElementById("indicator").textContent = n + " / " + TOTAL_SLIDES;
+  document.getElementById("c-slide").textContent = n + " / " + TOTAL_SLIDES;
 
   slideSince = since ? since : Date.now() / 1000;
   presStart = start ? start : null;
@@ -410,7 +409,7 @@ function render(n, since, start) {{
   }}
 }}
 
-// Basic haptic feedback, matching Petal Panic's touch fallback.
+// Basic haptic feedback.
 let _vibrateWarned = false;
 function buzz(pattern) {{
   if (!navigator.vibrate) {{
@@ -423,23 +422,38 @@ function buzz(pattern) {{
   try {{ navigator.vibrate(pattern); }} catch {{}}
 }}
 
-// Reveal steps use a separate API; the deck applies native Reveal next/prev.
+// One nav verb for everything: POST /step {dir}. The server advances one
+// fragment and falls through to the next/prev slide at the edges. We then
+// poll /state until actual == target (confirmed) and reflect that on the
+// button: pending → ok (green) or fail (red). Buzz only on confirmation.
+let _navBusy = false;
 async function step(dir) {{
-  buzz(15);
+  if (_navBusy) return;
+  _navBusy = true;
+  buzz(15);  // immediate touch feedback on press
   try {{
-    const r = await fetch("/reveal", {{ method: "POST",
+    const r = await fetch("/step", {{ method: "POST",
       headers: {{ "Content-Type": "application/json" }},
       body: JSON.stringify({{dir}}) }});
-    if (!r.ok) console.error("Reveal command failed:", r.status);
-  }} catch (e) {{ console.error("Reveal command failed:", e); }}
-}}
-
-// Navigation
-async function nav(dir) {{
-  buzz(15);
-  try {{
-    await fetch(dir === 1 ? "/next" : "/prev", {{ method: "POST" }});
-  }} catch (e) {{ console.error("Slide navigation failed:", e); }}
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    // Wait for the deck to actually land (confirmed), then buzz again.
+    const deadline = Date.now() + 1500;
+    while (Date.now() < deadline) {{
+      await new Promise(res => setTimeout(res, 150));
+      const sr = await fetch("/state");
+      const d = await sr.json();
+      if (d.confirmed && d.actual && d.actual.slide === d.target.slide
+          && d.actual.frag === d.target.frag) {{
+        buzz([25, 40, 25]);
+        return;
+      }}
+    }}
+    console.warn("step not confirmed within 1.5s");
+  }} catch (e) {{
+    console.error("Step failed:", e);
+  }} finally {{
+    _navBusy = false;
+  }}
 }}
 
 // Voice — hold to talk. touchstart → /voice/start, touchend/cancel →
@@ -488,96 +502,84 @@ async function nav(dir) {{
   }}, 800);
 }})();
 
-// Bars update every 200ms
+// Bars + status cells update every 200ms.
+// Top bar 1: presentation progress (elapsed / duration), pace-colored.
+// Top bar 2: per-slide dynamic budget (time on slide vs remaining/remaining).
 function updateBars() {{
   const now = Date.now() / 1000;
-  const curSlide = lastPos;
+  const curSlide = lastPos > 0 ? lastPos : 1;
 
-  // --- Top bar: presentation progress ---
-  const topFill = document.getElementById("top-fill");
-  const topLabel = document.getElementById("top-label");
+  const presFill = document.getElementById("pres-fill");
+  const slideFill = document.getElementById("slide-fill");
+  const cSlideSec = document.getElementById("c-slide-sec");
+  const cTotal = document.getElementById("c-total");
+
   if (presStart) {{
     const elapsed = now - presStart;
-    const pct = Math.min((elapsed / DURATION_SEC) * 100, 100);
-    topFill.style.width = pct + "%";
-
-    // Smooth pace check: fraction of current slide used
     const remainingTime = Math.max(DURATION_SEC - elapsed, 1);
     const remainingSlides = Math.max(TOTAL_SLIDES - curSlide, 1);
     const budget = remainingTime / remainingSlides;
     const timeOnSlide = slideSince ? (now - slideSince) : 0;
+
+    // --- Presentation bar ---
+    const pct = Math.min((elapsed / DURATION_SEC) * 100, 100);
+    presFill.style.width = pct + "%";
+
+    // Pace check: where we are vs where the linear plan says we should be.
     const slideFraction = Math.min(timeOnSlide / budget, 1);
     const expectedProgress = (curSlide - 1 + slideFraction) / TOTAL_SLIDES;
     const actualProgress = elapsed / DURATION_SEC;
     const behind = actualProgress - expectedProgress;
 
-    if (behind > 0.15) {{
-      topFill.style.background = "var(--red)";
-    }} else if (behind > 0.05) {{
-      topFill.style.background = "#e8b93d";
-    }} else {{
-      topFill.style.background = "var(--green)";
-    }}
+    let color = "var(--green)";
+    if (behind > 0.15) color = "var(--red)";
+    else if (behind > 0.05) color = "#e8b93d";
+    presFill.style.background = color;
+    cTotal.className = "status-value" + (color === "var(--red)" ? " bad" : color === "#e8b93d" ? " warn" : "");
+    cTotal.textContent = fmtClock(elapsed);
 
-    const elapsedMin = Math.floor(elapsed / 60);
-    const elapsedSec = Math.floor(elapsed % 60);
-    const totalMin = Math.floor(DURATION_SEC / 60);
-    topLabel.textContent = `${{elapsedMin}}:${{String(elapsedSec).padStart(2,'0')}} / ${{totalMin}}:00`;
+    // --- Bottom slide budget bar ---
+    const botFill = document.getElementById("timer-fill");
+    const timerEl = document.getElementById("slide-timer");
+    const spct = Math.min((timeOnSlide / budget) * 100, 100);
+    botFill.style.width = spct + "%";
+    let scolor = "var(--green)";
+    if (timeOnSlide > budget * 0.85) scolor = "var(--red)";
+    else if (timeOnSlide > budget * 0.7) scolor = "#e8b93d";
+    botFill.style.background = scolor;
+    timerEl.style.color = scolor;
+    cSlideSec.className = "status-value" + (scolor === "var(--red)" ? " bad" : scolor === "#e8b93d" ? " warn" : "");
+    cSlideSec.textContent = Math.floor(timeOnSlide) + "s";
+    timerEl.textContent = Math.floor(timeOnSlide) + "s / ~" + Math.round(budget) + "s";
   }} else {{
-    topFill.style.width = "0%";
-    topLabel.textContent = "";
-  }}
-
-  // --- Bottom bar: per-slide dynamic budget ---
-  const botFill = document.getElementById("timer-fill");
-  const timerEl = document.getElementById("slide-timer");
-  if (presStart && slideSince) {{
-    const elapsed = now - presStart;
-    const remainingTime = Math.max(DURATION_SEC - elapsed, 1);
-    const remainingSlides = Math.max(TOTAL_SLIDES - curSlide, 1);
-    const budget = remainingTime / remainingSlides;
-    const timeOnSlide = now - slideSince;
-    const pct = Math.min((timeOnSlide / budget) * 100, 100);
-    botFill.style.width = pct + "%";
-
-    timerEl.textContent = Math.floor(timeOnSlide) + "s / " + Math.round(budget) + "s";
-
-    if (timeOnSlide > budget * 0.85) {{
-      botFill.style.background = "var(--red)";
-      timerEl.style.color = "var(--red)";
-    }} else if (timeOnSlide > budget * 0.7) {{
-      botFill.style.background = "#e8b93d";
-      timerEl.style.color = "#e8b93d";
-    }} else {{
-      botFill.style.background = "var(--green)";
-      timerEl.style.color = "var(--green)";
-    }}
-  }} else {{
-    botFill.style.width = "0%";
-    timerEl.textContent = "";
+    presFill.style.width = "0%";
+    slideFill.style.width = "0%";
+    document.getElementById("timer-fill").style.width = "0%";
+    cSlideSec.textContent = "";
+    cTotal.textContent = "0:00";
+    document.getElementById("slide-timer").textContent = "";
   }}
 }}
 setInterval(updateBars, 200);
 
 // Keyboard navigation: left/right arrows
 document.addEventListener("keydown", function(e) {{
-  if (e.key === "ArrowRight") nav(1);
-  if (e.key === "ArrowLeft") nav(-1);
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
 }});
 
-// Poll server
+// Poll server — /state is the single source of truth.
 async function poll() {{
   try {{
-    const r = await fetch("/pos");
+    const r = await fetch("/state");
     const d = await r.json();
-    if (d.slide && d.slide !== lastPos) {{
+    const a = d.actual || {{}};
+    if (a.slide && a.slide !== lastPos) {{
       const previous = lastPos;
-      lastPos = d.slide;
+      lastPos = a.slide;
       render(lastPos, d.since, d.start);
-      // Haptic confirmation only for whole-slide changes, not reveal steps.
       if (previous > 0) {{
-        console.log("companion: slide changed", previous, "→", d.slide);
-        buzz([25,40,25]);
+        console.log("companion: slide changed", previous, "→", a.slide);
       }}
     }}
   }} catch(e) {{}}

@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 """Deck HTTP server — serves the deck/ folder with no-cache headers.
 
-Nav channel (simple, no ack):
-  GET  /nav           → pending command {"slide": M} or {}
-                        (deck polls every ~200ms; if slide != current, it goes there)
-  POST /nav           → body {"slide": M}: set the target; overwrites any previous
-  POST /next          → advance one slide from current pos
-  POST /prev          → go back one slide from current pos
-  POST /pos           → body {"slide": M}: deck reports its position (user-initiated only)
-  GET  /pos           → current known position {"slide": M} or {}
+Nav API (single source of truth, converge-based):
+  GET  /state   → {target:{slide,frag}, actual:{slide,frag}, seq, confirmed}
+  POST /go      → body {slide, frag?}: set target absolutely
+  POST /step    → body {dir:±1}: advance one fragment; fall through to
+                 next/prev slide when fragments are exhausted (server knows
+                 per-slide fragment counts from talk.json)
+  POST /report  → body {slide, frag}: deck reports its real position;
+                 updates actual; sets confirmed when actual == target
 
 Voice channel (companion hold-to-talk):
   POST /voice/start   → shells out to `squid-voice-gw start` (sponge capture)
   POST /voice/stop    → shells out to `squid-voice-gw stop`
   GET  /voice/status  → gateway status passthrough
+
+Design: commands are intents, not guarantees. The deck page polls /state and
+converges on target every cycle; /report closes the loop so every client can
+see whether a move actually landed (confirmed). No ack handshake needed —
+re-checking reality every poll is what makes it resilient.
 """
-from collections import deque
 import http.server
 import json
 import os
@@ -28,77 +32,84 @@ import time
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8470
 TALK_DIR = os.environ.get("DECK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "talks", "mirego")
 DIR = os.path.join(TALK_DIR, "deck")
-TOTAL_SLIDES = int(os.environ.get("TOTAL_SLIDES", "999"))
 
-_reveal_commands = deque(maxlen=32)  # Separate from whole-slide /nav.
+
+# ── fragment counts per slide, derived from talk.json layout content.
+# Mirrors engine/lib/layouts/render.py fragment rules:
+#   title-rows  step → rows - 1   (first row is static)
+#   code-steps  step → chunks     (every chunk is a fragment)
+#   row-groups  step → groups - 1 (first group is static)
+#   columns     step → cols - 1   (first column is static)
+# Anything else → 0.
+def _frag_count(content):
+    if not isinstance(content, dict) or content.get("reveal") != "step":
+        return 0
+    for key in ("rows", "groups", "columns"):
+        v = content.get(key)
+        if isinstance(v, list) and len(v) > 1:
+            return len(v) - 1
+    v = content.get("chunks")
+    if isinstance(v, list) and v:
+        return len(v)
+    return 0
+
+
+def _load_fragments():
+    try:
+        with open(os.path.join(TALK_DIR, "talk.json")) as f:
+            talk = json.load(f)
+        return {i: _frag_count(s.get("content", {}))
+                for i, s in enumerate(talk.get("slides", []), 1)}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+FRAGMENTS = _load_fragments()
+TOTAL_SLIDES = max(FRAGMENTS.keys()) if FRAGMENTS else int(os.environ.get("TOTAL_SLIDES", "999"))
+
 _lock = threading.Lock()
-_nav_target = None   # e.g. 15 — the slide the deck should be on
-_pos = 1             # start at slide 1 by default
+_seq = 0
+_target = {"slide": 1, "frag": 0}
+_actual = {"slide": 1, "frag": 0}
+_confirmed = True
 _pos_since = time.time()
-_start = None       # epoch of first slide change (timer start), None until then
+_start = None  # epoch of first slide change (timer start), None until then
 
 
-def _set_nav(slide):
-    global _nav_target
-    with _lock:
-        _nav_target = slide
+def _state():
+    """Snapshot of the whole nav state (call under lock)."""
+    return {
+        "target": dict(_target),
+        "actual": dict(_actual),
+        "seq": _seq,
+        "confirmed": _confirmed,
+        "total": TOTAL_SLIDES,
+        "since": _pos_since,
+        "start": _start,
+    }
 
 
-def _get_nav():
-    with _lock:
-        return _nav_target
+def _bump_seq():
+    """Increment command sequence (call under _lock)."""
+    global _seq
+    _seq += 1
 
 
-def _set_pos(slide):
-    global _pos, _pos_since, _start, _nav_target
-    with _lock:
-        if _start is None and slide != 1:
-            _start = time.time()
-        _pos = slide
-        _pos_since = time.time()
-        # Clear nav target if deck arrived at it
-        if _nav_target == slide:
-            _nav_target = None
+def _mark_unconfirmed():
+    global _confirmed
+    _confirmed = False
 
 
-def _get_pos():
-    with _lock:
-        return _pos, _pos_since, _start
+def maybe_start_timer(slide):
+    """Start the presentation timer on the first move off slide 1 (call under _lock)."""
+    global _start
+    if _start is None and slide != 1:
+        _start = time.time()
 
 
-# ── voice channel ────────────────────────────────────────────────────────────
-# The deck server is the companion's only network peer; it shells out to the
-# squid-voice-gw CLI so no HTTP-to-HTTP coupling between the two daemons.
-_voice_lock = threading.Lock()
-_voice_busy = False
-
-
-def _voice_cmd(action):
-    """Run `squid-voice-gw <action>` in a worker thread (stop can block for
-    several seconds during transcription). Returns immediately."""
-    global _voice_busy
-    cli = shutil.which('squid-voice-gw') or os.path.expanduser(
-        '~/.local/bin/squid-voice-gw')
-
-    def worker():
-        global _voice_busy
-        try:
-            r = subprocess.run([cli, action], capture_output=True, text=True,
-                               timeout=30)
-            print(f"voice/{action}: {r.stdout.strip() or r.stderr.strip()}",
-                  flush=True)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            print(f"voice/{action} failed: {e}", flush=True)
-        finally:
-            with _voice_lock:
-                _voice_busy = False
-
-    with _voice_lock:
-        if action == 'start' and _voice_busy:
-            return False  # already capturing — ignore duplicate start
-        _voice_busy = True
-    threading.Thread(target=worker, daemon=True).start()
-    return True
+def set_pos_since():
+    global _pos_since
+    _pos_since = time.time()
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -128,6 +139,39 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             data = {}
         return data if isinstance(data, dict) else {}
 
+    # ── voice channel ────────────────────────────────────────────────────────
+    # The deck server is the companion's only network peer; it shells out to
+    # the squid-voice-gw CLI so no HTTP-to-HTTP coupling between the daemons.
+    _voice_lock = threading.Lock()
+    _voice_busy = False
+
+    def _voice_cmd(self, action):
+        """Run `squid-voice-gw <action>` in a worker thread (stop can block
+        for several seconds during transcription). Returns immediately."""
+        global _voice_busy
+        cli = shutil.which('squid-voice-gw') or os.path.expanduser(
+            '~/.local/bin/squid-voice-gw')
+
+        def worker():
+            global _voice_busy
+            try:
+                r = subprocess.run([cli, action], capture_output=True, text=True,
+                                   timeout=30)
+                print(f"voice/{action}: {r.stdout.strip() or r.stderr.strip()}",
+                      flush=True)
+            except (OSError, subprocess.TimeoutExpired) as e:
+                print(f"voice/{action} failed: {e}", flush=True)
+            finally:
+                with Handler._voice_lock:
+                    Handler._voice_busy = False
+
+        with Handler._voice_lock:
+            if action == 'start' and Handler._voice_busy:
+                return False  # already capturing — ignore duplicate start
+            Handler._voice_busy = True
+        threading.Thread(target=worker, daemon=True).start()
+        return True
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/voice/status":
@@ -140,34 +184,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
                 self._json({"ok": False, "error": str(e)}, 502)
             return
-        if path == "/reveal":
-            wait = "wait" in self.path.split("?", 1)[1].split("&") if "?" in self.path else False
-            deadline = time.monotonic() + (5 if wait else 0)
-            while True:
-                with _lock:
-                    while _reveal_commands and time.monotonic() - _reveal_commands[0][1] > 3:
-                        _reveal_commands.popleft()
-                    if _reveal_commands:
-                        command = {"dir": _reveal_commands.popleft()[0]}
-                    else:
-                        command = None
-                if command is not None:
-                    self._json(command)
-                    return
-                if not wait or time.monotonic() >= deadline:
-                    self._json({})
-                    return
-                time.sleep(0.05)
-            return
-        if path == "/nav":
-            target = _get_nav()
-            self._json({"slide": target} if target else {})
-            return
-        if path == "/pos":
-            pos, since, start = _get_pos()
-            result = {"slide": pos, "since": since}
-            if start:
-                result["start"] = start
+        if path == "/state":
+            with _lock:
+                result = _state()
             self._json(result)
             return
         if path == "/companion":
@@ -189,20 +208,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/voice/start", "/voice/stop"):
             action = path.rsplit("/", 1)[1]
-            ok = _voice_cmd(action)
+            ok = self._voice_cmd(action)
             self._json({"ok": ok, "action": action,
                         **({} if ok else {"error": "busy"})})
             return
-        if path == "/reveal":
-            direction = self._read_json().get("dir")
-            if type(direction) is not int or direction not in (-1, 1):
-                self._json({"ok": False, "error": "dir must be -1 or 1"}, 400)
-                return
-            with _lock:
-                _reveal_commands.append((direction, time.monotonic()))
-            self._json({"ok": True})
-            return
-        if path == "/nav":
+        if path == "/go":
             cmd = self._read_json()
             slide = cmd.get("slide")
             if not isinstance(slide, int) or slide < 1:
@@ -211,35 +221,75 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if slide > TOTAL_SLIDES:
                 self._json({"ok": False, "error": "slide out of range"}, 400)
                 return
-            _set_nav(slide)
-            self._json({"ok": True, "slide": slide})
+            frag = cmd.get("frag", 0)
+            if not isinstance(frag, int) or frag < 0:
+                frag = 0
+            max_frag = FRAGMENTS.get(slide, 0)
+            frag = min(frag, max_frag)
+            with _lock:
+                _target["slide"] = slide
+                _target["frag"] = frag
+                _bump_seq()
+                _mark_unconfirmed()
+                result = _state()
+            self._json({"ok": True, **result})
             return
-        if path == "/pos":
+        if path == "/step":
+            cmd = self._read_json()
+            direction = cmd.get("dir", 1)
+            if direction not in (1, -1):
+                self._json({"ok": False, "error": "dir must be ±1"}, 400)
+                return
+            with _lock:
+                # Step from ACTUAL (where the deck physically is), not target:
+                # actual is what the speaker sees, so fast taps always move
+                # one real step forward/back with no stale-target races.
+                slide, frag = _actual["slide"], _actual["frag"]
+                total_frags = FRAGMENTS.get(slide, 0)
+                if direction == 1:
+                    if frag < total_frags:
+                        frag += 1
+                    elif slide < TOTAL_SLIDES:
+                        slide += 1
+                        frag = 0
+                else:
+                    if frag > 0:
+                        frag -= 1
+                    elif slide > 1:
+                        slide -= 1
+                        frag = FRAGMENTS.get(slide, 0)
+                _target["slide"] = slide
+                _target["frag"] = frag
+                _bump_seq()
+                _mark_unconfirmed()
+                result = _state()
+            self._json({"ok": True, **result})
+            return
+        if path == "/report":
             body = self._read_json()
             slide = body.get("slide")
-            if isinstance(slide, int) and slide > 0:
-                _set_pos(slide)
-            self._json({"ok": True})
-            return
-        if path == "/next" or path == "/prev":
-            current, _, _ = _get_pos()
-            if current is None:
-                self._json({"ok": False, "error": "no position yet"}, 400)
+            frag = body.get("frag", 0)
+            if not isinstance(slide, int) or slide < 1:
+                self._json({"ok": False, "error": "missing valid slide"}, 400)
                 return
-            delta = 1 if path == "/next" else -1
-            target = current + delta
-            if target < 1:
-                self._json({"ok": False, "error": "already at first slide"}, 400)
-                return
-            if target > TOTAL_SLIDES:
-                self._json({"ok": False, "error": "already at last slide"}, 400)
-                return
-            _set_nav(target)
-            self._json({"ok": True, "slide": target})
+            if not isinstance(frag, int) or frag < 0:
+                frag = 0
+            with _lock:
+                maybe_start_timer(slide)
+                moved = (slide, frag) != (_actual["slide"], _actual["frag"])
+                _actual["slide"] = slide
+                _actual["frag"] = frag
+                if moved:
+                    set_pos_since()
+                global _confirmed
+                _confirmed = (slide == _target["slide"] and frag == _target["frag"])
+            self._json({"ok": True, "confirmed": _confirmed})
             return
         self.send_error(405)
 
 
 if __name__ == "__main__":
-    print(f"serving {os.path.abspath(DIR)} on port {PORT}", flush=True)
+    print(f"serving {os.path.abspath(DIR)} on port {PORT} "
+          f"({TOTAL_SLIDES} slides, frags={ {k: v for k, v in sorted(FRAGMENTS.items()) if v} })",
+          flush=True)
     http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

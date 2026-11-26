@@ -1,6 +1,6 @@
 ---
 name: live-run
-description: "Talk-day operations for a live presentation: serve/stop/status the deck server, open chromium --app exactly once at talk start, answer mid-talk questions (where am I, what demo fires), and navigate the open deck (next/prev/jump to slide or topic) via the /nav channel. The speaker dictates intent in their own words — any language — and the AI maps it to an action. Use during a talk or its rehearsal."
+description: "Talk-day operations for a live presentation: serve/stop/status the deck server, open chromium --app exactly once at talk start, answer mid-talk questions (where am I, what demo fires), and navigate the open deck (next/prev/jump to slide or topic) via the /step + /go converge API. The speaker dictates intent in their own words — any language — and the AI maps it to an action. Use during a talk or its rehearsal."
 ---
 
 ## Variables
@@ -17,7 +17,7 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 **Reset (ONLY on explicit request):** "restart the presentation", "reset the deck", "start over from slide 1" → `live.py --talk <talk> reset` — kills the server, starts it fresh, and jumps the open deck to slide 1. NEVER use reset as the default for "start <talk> deck" — that is `serve`. Reset only when the user explicitly asks to restart/restart-from-the-top a running presentation.
 
 ### 2. Mid-talk: "help me" / "where am I" / "what am I demoing?" (any language, any phrasing)
-1. `live.py --talk <talk> current-slide` — returns the current slide number (via server `/pos`).
+1. `live.py --talk <talk> current-slide` — returns the current slide number (via server `/state`).
 2. `live.py --talk <talk> slide <n>` — prints title, notes, demos with full prompts.
 3. Reply PUNCHY — max ~8 lines, glanceable in 5 seconds:
    - line 1: 📍 Slide N — Title
@@ -38,8 +38,8 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 - Absolute jumps ("slide 15", "go to 3", "first", "last") → use `goto N`. For "first"/"last" you need the total: run `current-slide` + read talk.json slide count, or just `goto 1` / `goto <total>`.
 - If the speaker changes slides manually (keyboard, click) between your commands, `next`/`prev` always work off the live server position — no stale-state bug. `goto` with a hardcoded number is the only way to land wrong.
 - NEVER ask for confirmation before navigating. The speaker's instruction IS the command. No "want me to go there?", no "shall I jump?" — just execute.
-- Mechanics: `live.py --talk <talk> goto <n> [--port P]` POSTs the slide number to the deck server's /nav endpoint; the open deck page polls it every 500ms and calls Reveal.slide() itself. No window focus, no keystrokes, no reload. If goto fails, check status first (server down?).
-- `next`/`prev` hit the server's `/next`/`/prev` endpoints which compute the target from the live position — immune to stale-state if the speaker navigated manually between commands.
+- Mechanics: `live.py --talk <talk> goto <n> [--port P]` POSTs to the deck server's `/go` endpoint; the open deck page polls `/state` every 200ms and converges on the target (slide, frag) itself. No window focus, no keystrokes, no reload. live.py then waits for `/state` to show confirmed before reporting success. If goto fails, check status first (server down?).
+- `next`/`prev` hit the server's `/step` endpoint, which advances one fragment and falls through to the next/prev slide at the edges — computed server-side from the live target, immune to stale-state if the speaker navigated manually between commands.
 
 ### 4. Demos mid-talk
 - "trigger the demo" / "do the demo" / "lance le démo" / "go" → take the current slide's first un-fired demo, prompt 1. EXECUTE it with your own tools (bash for terminal prompts, browser-use for browser prompts, open for files) — exactly like a user prompt. live.py never spawns anything.
@@ -60,8 +60,8 @@ description: "Talk-day operations for a live presentation: serve/stop/status the
 - NO CONFIRMATION FOR NAVIGATION — when the speaker says next/prev/jump/go-to, execute immediately. The only time you ask is when search returns multiple matches and you genuinely can't tell which one they meant. Never say "want me to go there?" or "shall I jump?"
 - The speaker's words are intent, not commands — any language, any phrasing; map to the closest action, ask ONE short question only when navigation target is ambiguous
 - live.py NEVER spawns terminals/browsers/windows — demo prompts are executed by the AI with its own tools, exactly like user prompts
-- Navigation goes through the /nav HTTP channel only (goto) — no xdotool key mashing, no URL typing, no window focus for nav
-- current-slide uses the server's /pos endpoint (no screenshots, no os-vision) — the deck page reports its position on every slide change
+- Navigation goes through the /go + /step HTTP channels only — no xdotool key mashing, no URL typing, no window focus for nav
+- current-slide uses the server's /state endpoint (no screenshots, no os-vision) — the deck page reports its real position (slide + fragment) continuously
 - Punchy readback: max ~6 lines, glanceable in 5 seconds; never fabricate a demo cue; if broken, one short ⚠️ line
 - Server lifecycle only via serve/stop/reset (daemonized wrapper scripts) — never run server.py directly or foreground. `serve` is idempotent (never kills a running instance); `reset` is the explicit restart and ONLY runs when the user explicitly asks for it
 - Browser launch happens ONLY through `serve` at talk start; do not open additional browser windows after rebuilds, navigation, or slide changes. Tell the user to refresh the existing presentation window if needed.

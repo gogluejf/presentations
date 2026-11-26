@@ -6,11 +6,11 @@ Usage:
   live.py --talk TALK reset [--port 8470]      restart the server from scratch AND jump the deck to slide 1
   live.py --talk TALK stop                     stop server
   live.py --talk TALK status                   running? + HTTP probe
-  live.py --talk TALK current-slide            get current slide number from /pos
+  live.py --talk TALK current-slide            get current slide number from /state
   live.py --talk TALK slide N                  print slide N: title, notes, demos+prompts
-  live.py --talk TALK goto N                   jump the open deck to slide N (via /nav)
-  live.py --talk TALK next                     advance one slide (server /next endpoint)
-  live.py --talk TALK prev                     go back one slide (server /prev endpoint)
+  live.py --talk TALK goto N                   jump the open deck to slide N (via /go)
+  live.py --talk TALK next                     advance one step: fragment, falling through to next slide (/step)
+  live.py --talk TALK prev                     go back one step: fragment, falling through to prev slide (/step)
   live.py --talk TALK search "topic words"     find slides by title/content text
   live.py --talk TALK list-demos               whole-talk demo rhythm at a glance
 """
@@ -92,20 +92,20 @@ def cmd_reset(args):
         print(result.stderr, file=sys.stderr)
         sys.exit(1)
     # give the fresh server a moment, then jump the open deck to slide 1.
-    # The page auto-reloads on reconnect and reports its position via /pos once
-    # loaded; wait for that before sending nav so the ack loop has a live reporter.
+    # The page auto-reloads on reconnect and reports its position via /report;
+    # wait for a live reporter before sending the go command.
     time.sleep(2)
     deadline = time.time() + 8
     while _current_pos(args.port) is None and time.time() < deadline:
         time.sleep(0.5)
     data = tj.load(Path("talks") / _norm_talk(talk_name))
     total = len(data["slides"])
-    cmd_id = _send_nav(args.port, {"slide": 1})
-    if _wait_ack(args.port, cmd_id, timeout=6.0):
+    result = _post(args.port, "/go", {"slide": 1})
+    if _wait_confirmed(args.port, result["target"], timeout=6.0):
         print(f"→ deck reset to slide 1/{total}")
     else:
-        # No ack — but the page may have already reloaded at slide 1 (fresh
-        # session). Verify actual position before complaining.
+        # No confirmation — but the page may have already reloaded at slide 1
+        # (fresh session). Verify actual position before complaining.
         pos = _current_pos(args.port)
         if pos == 1:
             print(f"→ deck reset to slide 1/{total}")
@@ -130,21 +130,9 @@ def cmd_status(args):
 
 
 def cmd_current_slide(args):
-    """Get the current slide number from the server's /pos endpoint."""
+    """Get the current slide number from the server's /state endpoint."""
     port = args.port or 8470
-    result = subprocess.run(
-        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/pos"],
-        capture_output=True, text=True, timeout=10
-    )
-    if result.returncode != 0:
-        print(f"Could not reach server at port {port}", file=sys.stderr)
-        sys.exit(1)
-    try:
-        data = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        print("Server returned invalid JSON from /pos", file=sys.stderr)
-        sys.exit(1)
-    slide = data.get("slide")
+    slide = _current_pos(port)
     if not slide:
         print("Server has no position yet — is the deck page open?", file=sys.stderr)
         sys.exit(1)
@@ -176,57 +164,58 @@ def cmd_slide(args):
         print("\nNo demos on this slide.")
 
 
-def _nav_get(port: int):
-    """GET /nav → pending command or {}."""
+def _post(port: int, path: str, payload: dict):
+    """POST JSON to a deck-server endpoint; returns parsed body or exits."""
     result = subprocess.run(
-        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/nav"],
-        capture_output=True, text=True, timeout=10
-    )
-    try:
-        return json.loads(result.stdout) if result.stdout.strip() else {}
-    except json.JSONDecodeError:
-        return {}
-
-
-def _send_nav(port: int, payload: dict):
-    """POST a nav command to the deck server. Returns the command id.
-    The open deck page polls /nav, jumps, then acks — the server flushes on ack,
-    so nothing is lost if a poll is missed."""
-    result = subprocess.run(
-        ["curl", "-s", "-X", "POST", f"http://localhost:{port}/nav",
+        ["curl", "-s", "--max-time", "5", "-X", "POST",
+         f"http://localhost:{port}{path}",
          "-H", "Content-Type: application/json",
          "-d", json.dumps(payload)],
-        capture_output=True, text=True, timeout=5
+        capture_output=True, text=True, timeout=10
     )
     if result.returncode != 0:
-        print(f"Nav failed: {result.stderr.strip()}", file=sys.stderr)
+        print(f"Could not reach server at port {port}", file=sys.stderr)
         sys.exit(1)
     try:
-        return json.loads(result.stdout).get("id")
+        data = json.loads(result.stdout)
     except json.JSONDecodeError:
-        return None
+        print("Server returned invalid JSON", file=sys.stderr)
+        sys.exit(1)
+    if not data.get("ok"):
+        print(data.get("error", f"{path} failed"), file=sys.stderr)
+        sys.exit(1)
+    return data
 
 
-def _wait_ack(port: int, cmd_id: int, timeout: float = 4.0):
-    """Wait until the deck page acks the command (polls /nav until empty)."""
-    if cmd_id is None:
-        return False
+def _wait_confirmed(port: int, target: dict, timeout: float = 4.0) -> bool:
+    """Poll /state until the deck's actual position matches target."""
     deadline = time.time() + timeout
     while time.time() < deadline:
         time.sleep(0.2)
-        if not _nav_get(port):
+        r = subprocess.run(
+            ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/state"],
+            capture_output=True, text=True, timeout=10
+        )
+        try:
+            st = json.loads(r.stdout)
+        except json.JSONDecodeError:
+            continue
+        a, t = st.get("actual", {}), st.get("target", {})
+        if (a.get("slide") == t.get("slide") and a.get("frag") == t.get("frag")
+                and a.get("slide") == target.get("slide")
+                and a.get("frag") == target.get("frag")):
             return True
     return False
 
 
 def _current_pos(port: int):
-    """Server-side current slide (reported by the deck page), or None."""
-    result = subprocess.run(
-        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/pos"],
+    """Deck-reported actual slide from /state, or None."""
+    r = subprocess.run(
+        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/state"],
         capture_output=True, text=True, timeout=10
     )
     try:
-        return json.loads(result.stdout).get("slide")
+        return json.loads(r.stdout).get("actual", {}).get("slide")
     except json.JSONDecodeError:
         return None
 
@@ -238,39 +227,23 @@ def cmd_goto(args):
     if not (1 <= args.n <= total):
         print(f"Slide {args.n} out of range (1..{total})", file=sys.stderr)
         sys.exit(1)
-    cmd_id = _send_nav(args.port, {"slide": args.n})
-    if _wait_ack(args.port, cmd_id):
+    data = _post(args.port, "/go", {"slide": args.n})
+    if _wait_confirmed(args.port, data["target"]):
         print(f"→ deck is on slide {args.n}")
     else:
-        print(f"→ command sent for slide {args.n}, but no ack yet — is the deck window open?", file=sys.stderr)
+        print(f"→ command sent for slide {args.n}, but no confirmation yet — is the deck window open?", file=sys.stderr)
         sys.exit(1)
 
 
 def cmd_step(args):
     """Next/prev slide using the server's /next or /prev endpoint."""
-    endpoint = args.direction  # "next" or "prev"
-    result = subprocess.run(
-        ["curl", "-s", "--max-time", "5", "-X", "POST",
-         f"http://localhost:{args.port}/{endpoint}"],
-        capture_output=True, text=True, timeout=10
-    )
-    if result.returncode != 0:
-        print(f"Could not reach server at port {args.port}", file=sys.stderr)
-        sys.exit(1)
-    try:
-        data = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        print("Server returned invalid JSON", file=sys.stderr)
-        sys.exit(1)
-    if not data.get("ok"):
-        print(data.get("error", "step failed"), file=sys.stderr)
-        sys.exit(1)
-    target = data["slide"]
-    cmd_id = _send_nav(args.port, {"slide": target})
-    if _wait_ack(args.port, cmd_id):
-        print(f"→ deck is on slide {target}")
+    direction = 1 if args.direction == "next" else -1
+    data = _post(args.port, "/step", {"dir": direction})
+    target = data["target"]
+    if _wait_confirmed(args.port, target):
+        print(f"→ deck is on slide {target['slide']} (frag {target['frag']})")
     else:
-        print(f"→ command sent for slide {target}, but no ack yet — is the deck window open?", file=sys.stderr)
+        print(f"→ step sent toward slide {target['slide']}, but no confirmation yet — is the deck window open?", file=sys.stderr)
         sys.exit(1)
 
 
@@ -348,7 +321,7 @@ def main():
     p = sub.add_parser("status")
     p.add_argument("--port", type=int, default=8470)
 
-    p = sub.add_parser("current-slide", help="get current slide number from /pos")
+    p = sub.add_parser("current-slide", help="get current slide number from /state")
     p.add_argument("--port", type=int, default=8470)
 
     p = sub.add_parser("slide", help="print one slide's title/demos/notes by number")

@@ -159,56 +159,76 @@ def _get_footer():
       hljs.highlightElement(block);
     });
   });
-  // Live-run nav channel: poll /nav every 200ms; if target != current, go there.
-  // Track last executed target to avoid re-triggering during transitions.
+  // Live-run nav channel — converge protocol.
+  // The server owns the target (slide, frag); this page re-checks reality
+  // every cycle and moves until it matches. Fragment position is read via
+  // Reveal's fragment API (visible count), never getIndices().f, which is
+  // unreliable mid-transition. A missed poll or failed transition is caught
+  // on the next tick — no command memory, no one-shot delivery.
   (function () {
-    var lastExecuted = null;
-    function reportPos() {
+    var lastReported = null;
+    function fragCount() {
+      var slides = Reveal.getSlides();
+      if (!slides || !slides.length) return 0;
+      var h = Reveal.getIndices().h;
+      var v = Reveal.getIndices().v || 0;
+      var vert = slides[h] ? slides[h].children : null;
+      var container = vert ? vert[v] : slides[h];
+      if (!container) return 0;
+      return container.querySelectorAll('.fragment').length;
+    }
+    function fragVisible() {
+      var slides = Reveal.getSlides();
+      if (!slides || !slides.length) return 0;
+      var h = Reveal.getIndices().h;
+      var v = Reveal.getIndices().v || 0;
+      var vert = slides[h] ? slides[h].children : null;
+      var container = vert ? vert[v] : slides[h];
+      if (!container) return 0;
+      return container.querySelectorAll('.fragment.visible').length;
+    }
+    function pos() {
       var i = Reveal.getIndices();
-      fetch('/pos', { method: 'POST',
+      return { slide: i.h + 1, frag: fragVisible() };
+    }
+    function report(p) {
+      var key = p.slide + ':' + p.frag;
+      if (key === lastReported) return;
+      lastReported = key;
+      fetch('/report', { method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slide: i.h + 1 })
+        body: JSON.stringify(p)
       }).catch(function () {});
     }
     setInterval(function () {
-      fetch('/nav')
+      if (!Reveal.isReady()) return;
+      var p = pos();
+      report(p);
+      fetch('/state')
         .then(function (r) { return r.json(); })
-        .then(function (cmd) {
-          if (cmd && cmd.slide != null) {
-            if (cmd.slide === lastExecuted) return;
-            var current = Reveal.getIndices().h + 1;
-            if (cmd.slide !== current) {
-              lastExecuted = cmd.slide;
-              Reveal.slide(cmd.slide - 1);
+        .then(function (st) {
+          var t = st.target || {};
+          if (t.slide == null) return;
+          if (t.slide !== p.slide) {
+            // Different slide: jump there. Fragments on the destination are
+            // revealed by the per-tick loop below once we land.
+            Reveal.slide(t.slide - 1, 0);
+          } else if ((t.frag || 0) !== p.frag) {
+            // Same slide, different fragment count. Only use the keyboard
+            // path when we are exactly one step away — jumping N fragments
+            // via repeated next/prev is what causes the bounce-back you saw.
+            if ((t.frag || 0) === p.frag + 1) {
+              Reveal.next();
+            } else if ((t.frag || 0) === p.frag - 1) {
+              Reveal.prev();
             }
+            // Larger gaps: no-op this tick. The server keeps the target, so
+            // we catch up one fragment per tick (smooth, no overshoot).
           }
         })
         .catch(function () {});
     }, 200);
-    Reveal.on('slidechanged', function () {
-      lastExecuted = null;
-      reportPos();
-    });
-    window.addEventListener('load', reportPos);
-    // Independent reveal channel: native arrow behavior, never a slide index.
-    // Sequential polling prevents overlapping requests or reordered clicks.
-    // Long-poll /reveal?wait=1 so commands are delivered immediately and no
-    // repeated requests occur while idle.
-    function pollReveal() {
-      if (!Reveal.isReady()) {
-        setTimeout(pollReveal, 50);
-        return;
-      }
-      fetch('/reveal?wait=1', { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (cmd) {
-          if (cmd.dir === 1) Reveal.next();
-          else if (cmd.dir === -1) Reveal.prev();
-        })
-        .catch(function () {})
-        .finally(function () { setTimeout(pollReveal, 50); });
-    }
-    pollReveal();
+    window.addEventListener('load', function () { report(pos()); });
   })();
 </script>
 </body>
