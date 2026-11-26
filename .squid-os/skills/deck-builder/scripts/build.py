@@ -211,10 +211,11 @@ def _get_footer():
           if (t.slide == null) return;
           if (t.slide !== p.slide) {
             // Different slide: execute the pending command — jump there.
-            // (If the speaker moved manually instead, their /report already
-            // adopted the new position as the target server-side, so by the
-            // time this response arrives t.slide === p.slide and we do nothing.)
-            Reveal.slide(t.slide - 1, 0);
+            // Always land at fragment 0: Reveal otherwise restores however
+            // many fragments were visible the last time this slide was
+            // shown, which made backward navigation look like the slide
+            // "moved back" while fragments un-revealed one by one.
+            Reveal.slide(t.slide - 1, 0, 0);
           } else if ((t.frag || 0) !== p.frag) {
             // Same slide, different fragment count. Only use the keyboard
             // path when we are exactly one step away — jumping N fragments

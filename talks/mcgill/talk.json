@@ -546,10 +546,9 @@
       },
       "title": "Build your workflow, not your subscription",
       "notes": [
-        "Stop using a coding harness like Claude \u2014 it burns tokens and limits your AI",
-        "Build your workflow as a skill \u2014 save tokens, more efficient",
-        "Size it to your need \u2014 not a one-size-fits-all subscription",
-        "One prompt, 32 tool calls, ~10k tokens \u2014 full game plan. Versus 50k+ on Claude just to say hello"
+        "Workflow as skill = save tokens",
+        "One strong skill replaces a harness",
+        "Plan: 32 calls, 10k tok vs 50k to say hello"
       ],
       "demos": [
         {
