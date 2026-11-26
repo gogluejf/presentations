@@ -437,7 +437,8 @@ async function step(dir) {{
       headers: {{ "Content-Type": "application/json" }},
       body: JSON.stringify({{dir}}) }});
     if (!r.ok) throw new Error("HTTP " + r.status);
-    // Wait for the deck to actually land (confirmed), then buzz again.
+    // No buzz here: the single ack buzz fires in poll() when the slide
+    // actually changes. Buzzing both would double-vibrate on every press.
     const deadline = Date.now() + 1500;
     while (Date.now() < deadline) {{
       await new Promise(res => setTimeout(res, 150));
@@ -445,7 +446,6 @@ async function step(dir) {{
       const d = await sr.json();
       if (d.confirmed && d.actual && d.actual.slide === d.target.slide
           && d.actual.frag === d.target.frag) {{
-        buzz([25, 40, 25]);
         return;
       }}
     }}
@@ -581,6 +581,7 @@ async function poll() {{
       render(lastPos, d.since, d.start);
       if (previous > 0) {{
         console.log("companion: slide changed", previous, "→", a.slide);
+        buzz([25, 40, 25]);  // the single ack — covers press AND manual moves
       }}
     }}
   }} catch(e) {{}}
