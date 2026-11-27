@@ -561,6 +561,10 @@
     "s6-behavior": {
       "file": "assets/images/s6-behavior.png",
       "type": "provided"
+    },
+    "qr-linkedin": {
+      "file": "assets/images/qr-linkedin.png",
+      "type": "provided"
     }
   }
 }
