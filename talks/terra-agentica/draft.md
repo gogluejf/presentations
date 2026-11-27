@@ -55,7 +55,22 @@ notes:
 visual:
 * AI-generated logo wall — opencode, claude code, deepseek, codex, cursor, pi, hermes — visually attractive, representing the overwhelming offer
 
-## Beat 5: We're customizing in the wrong place
+## Beat 5: Your harness does 2 jobs
+type: claim
+arc: problem
+notes:
+* Loop — responsible for inference execution and resilience
+* Workflow — manage the workflows and how the agent behaves
+* Today both are stuffed into one product you rent
+
+visual:
+* Manage the loop — tools, MCP, agents, skills, inference loop (s6-execution)
+* Manage the workflow — system prompts, hardcoded workflows, instructions (s6-behavior)
+
+info:
+* Reuse Mirego slide 5 (columns: 2 images + subtext)
+
+## Beat 6: We're customizing in the wrong place
 type: claim
 arc: problem
 notes:
@@ -67,7 +82,7 @@ visual:
 * Internal workflow representation — things happening inside the harness, cramped and crowded
 * Outside workflow — harness centered, clearly controlling flow of lines outside (image, code, video, network)
 
-## Beat 6: The secret cost of your harness and cloud AI
+## Beat 7: The secret cost of your harness and cloud AI
 type: claim
 arc: problem
 notes:
@@ -85,7 +100,7 @@ demo:
 
 info:
 * Visuals from Mirego presentation (system prompt comparison, TTFT chart)
-## Beat 7: I can't delegate my OS to a cloud AI
+## Beat 8: I can't delegate my OS to a cloud AI
 type: story
 arc: problem
 notes:
@@ -94,7 +109,7 @@ notes:
 * Can't YOLO with cloud AI
 * I wanted to learn — I made many discoveries
 
-## Beat 8: Less is more
+## Beat 9: Less is more
 type: claim
 arc: solution
 notes:
@@ -109,7 +124,7 @@ demo:
 info:
 * Reuse Mirego slide 34 (row-groups) with twist: open + inspect-media on second line
 
-## Beat 9: Workflows live in skills, not the harness
+## Beat 10: Workflows live in skills, not the harness
 type: claim
 arc: solution
 notes:
@@ -125,7 +140,7 @@ demo:
 * I generated a plan for a Mario Bros One clone game in HTML games. Please open it. (plan pre-generated — opening takes ~5 sec, live generation would take ~1 min)
 
 
-## Beat 10: Your Dream Harness with 3 Skills
+## Beat 11: Your Dream Harness with 3 Skills
 type: claim
 arc: solution
 notes:
@@ -137,7 +152,7 @@ info:
 * Reuse Mirego slide 36 (columns: 3 meta-skills + example agent YAML)
 * Will rename system-builder → factory-builder on the slide
 
-## Beat 11: I work without leaving the workflow
+## Beat 12: I work without leaving the workflow
 type: claim
 arc: proof
 notes:
@@ -153,7 +168,7 @@ info:
 * Will provide raw image for visual
 * squid-companion speaks via watch and iphone
 
-## Beat 12: The whole stack, running 95% local
+## Beat 13: The whole stack, running 95% local
 type: claim
 arc: proof
 notes:
@@ -171,7 +186,7 @@ info:
 * Need to look at the stack to understand organization for the flow chart
 * Keep it very basic — server: rigstack → host: squid-os (tray → harness sponge (stt) → local socket to squid | squid-os → call squid-tts to speak)
 
-## Beat 13: Your harness doesn't need to be smart. Your workflows and interfaces yes.
+## Beat 14: Your harness doesn't need to be smart. Your workflows and interfaces yes.
 type: transition
 arc: takeaway
 notes:

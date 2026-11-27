@@ -100,6 +100,40 @@
           {
             "content": {
               "type": "image",
+              "image": "s6-execution",
+              "subtext": "[tools, MCP, agents, skills, inference loop|dim]"
+            },
+            "title": "Manage the loop",
+            "align": "center"
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "s6-behavior",
+              "subtext": "[system prompts, hardcoded workflows, instructions|dim]"
+            },
+            "title": "Manage the workflow",
+            "align": "center"
+          }
+        ],
+        "reveal": "all"
+      },
+      "title": "Your harness does 2 jobs",
+      "notes": [
+        "Loop \u2014 inference execution and resilience",
+        "Workflow \u2014 make the harness a coding or personal agent",
+        "Claude ship",
+        "Stuffed into one product you rent"
+      ]
+    },
+    {
+      "id": 6,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
               "image": "s5-inside",
               "subtext": "Reinventing the world in your harness"
             },
@@ -120,13 +154,15 @@
       },
       "title": "We're customizing in the wrong place",
       "notes": [
+        "Claude mod, DeepSeek",
         "We customize inside the harness",
         "It can do anything in your OS",
         "Harness stays thin, controls the outside (dip)"
-      ]
+      ],
+      "demos": []
     },
     {
-      "id": 6,
+      "id": 7,
       "layout": "columns",
       "content": {
         "columns": [
@@ -154,10 +190,16 @@
       "title": "The secret cost of your harness and cloud AI",
       "notes": [
         "\"Hello\" in Claude costs 50k tok",
-        "TTFT is a hidden cost most people neglect",
-        "QR code: 5sec / 700 tokens here vs 90sec / 50k on Claude"
+        "TTFT is a hidden tax",
+        "QR code, 700 tok \u2014 no interest in cloud"
       ],
       "demos": [
+        {
+          "name": "Activate OS voice",
+          "prompts": [
+            "active os voice"
+          ]
+        },
         {
           "name": "QR code local vs cloud",
           "prompts": [
@@ -167,7 +209,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "layout": "title-rows",
       "content": {
         "rows": [
@@ -178,14 +220,13 @@
       },
       "title": "I can't delegate my OS to a cloud AI",
       "notes": [
-        "Lack of transparency",
         "Behavior changes all the time",
         "Can't YOLO with cloud AI",
         "I wanted to learn \u2014 I made many discoveries"
       ]
     },
     {
-      "id": 8,
+      "id": 9,
       "layout": "row-groups",
       "content": {
         "groups": [
@@ -219,8 +260,7 @@
       "title": "Less is more",
       "notes": [
         "bash, read, write, edit \u2014 enough to code",
-        "open, inspect-media \u2014 a door on your OS",
-        "Open new doors on your OS"
+        "open, inspect-media \u2014 a door on your OS"
       ],
       "demos": [
         {
@@ -238,7 +278,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 10,
       "layout": "row-groups",
       "content": {
         "groups": [
@@ -281,7 +321,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "layout": "columns",
       "content": {
         "columns": [
@@ -317,10 +357,10 @@
       ]
     },
     {
-      "id": 11,
+      "id": 12,
       "layout": "single-image",
       "content": {
-        "image": "s11-factory"
+        "image": "s12-factory"
       },
       "title": "Beyond software-factory",
       "notes": [
@@ -330,7 +370,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "layout": "title-rows",
       "content": {
         "rows": [
@@ -344,12 +384,6 @@
         "With TTS, can code during lunch"
       ],
       "demos": [
-        {
-          "name": "Activate OS voice",
-          "prompts": [
-            "active os voice"
-          ]
-        },
         {
           "name": "Open the assets image virtual gamepad",
           "prompts": [
@@ -377,10 +411,10 @@
       ]
     },
     {
-      "id": 13,
+      "id": 14,
       "layout": "single-image",
       "content": {
-        "image": "s13-stack"
+        "image": "s14-stack"
       },
       "title": "The whole stack, running 95% local",
       "notes": [
@@ -390,14 +424,14 @@
       ]
     },
     {
-      "id": 14,
+      "id": 15,
       "layout": "columns",
       "content": {
         "columns": [
           {
             "content": {
               "type": "image",
-              "image": "s14-squid-os"
+              "image": "s15-squid-os"
             },
             "title": "Squid-OS",
             "align": "center"
@@ -405,7 +439,7 @@
           {
             "content": {
               "type": "image",
-              "image": "s14-rigstack"
+              "image": "s15-rigstack"
             },
             "title": "Rig Stack",
             "align": "center"
@@ -413,7 +447,7 @@
           {
             "content": {
               "type": "image",
-              "image": "s14-linkedin"
+              "image": "s15-linkedin"
             },
             "title": "LinkedIn",
             "align": "center"
@@ -435,9 +469,8 @@
       "prompt": "",
       "type": "provided"
     },
-    "qr-linkedin": {
-      "file": "assets/images/qr-linkedin.png",
-      "prompt": "",
+    "s15-linkedin": {
+      "file": "assets/images/s13-qr-linkedin.png",
       "type": "provided"
     },
     "squid-logo": {
@@ -450,8 +483,8 @@
       "prompt": "",
       "type": "provided"
     },
-    "s3-rigstack": {
-      "file": "assets/images/s3-rigstack.png",
+    "s15-rigstack": {
+      "file": "assets/images/s13-qr-rigstack.png",
       "type": "ai-image",
       "bg": "theme",
       "prompt": "Create a presentation slide image (16:9 landscape) showing a sleek desktop gaming rig tower with a large GPU / graphics card visible through a glass side panel, glowing subtly, representing a local AI inference server.\n\nStyle: match the attached reference images exactly \u2014 same rendering style, lighting, and mood. This is part of a presentation deck with a consistent visual identity; it must look like it belongs to the same set.\n\nTheme & colors: dark plum background (#2a1f28 family), accents in gold (#f0c040) and orange (#f08912), soft cream highlights (#f4e8e0). Keep the palette tight \u2014 no other hues.\n\nComposition: the rig centered, clean and simple, generous negative space around it. The words 'RIG STACK' rendered large and clear as the focal text above or beside the rig. Keep the focal point uncluttered so slide text can sit nearby.\n\nBrand: the gold squid mark (attached) may appear as a small accent element when appropriate. Never distort it.\n\nBackground: use the dark plum theme background.\n\nContext provided by the speaker: Rig Stack is my local inference server \u2014 it serves local models on my own hardware. The visual should feel like a neat, powerful personal machine, not a data center."
@@ -498,7 +531,7 @@
       "bg": "theme",
       "prompt": "Create a presentation slide image (4:3 landscape) showing a latency and speed comparison between cloud and local AI inference \u2014 a clean architecture diagram rendered as illustration.\n\nLeft side: a slow, heavy bus-like machine labeled \"GPT 5.6 CLOUD\" with a timer badge showing \"~8s TTFT\" and a speed badge \"~70 tok/s\". The machine looks sluggish, maybe a small exhaust pipe or slow gear icon.\n\nRight side: a fast, sleek car-like machine labeled \"QWEN 3.8 LOCAL\" with a timer badge showing \"~150ms TTFT\" and a speed badge \"~200 tok/s\". The machine looks fast, streamlined, maybe a small lightning bolt.\n\nA small \"VS\" or comparison arrow between them.\n\nStyle: use the attached image as a STRICT VISUAL STYLE REFERENCE \u2014 not a content or composition reference. Clean, minimalist, semi-flat vector illustration. Restrained gold-to-orange gradients, dark plum accents, warm cream highlights (exact palette: dark plum background (gradient #231924 \u2192 #251b26, variants B #1e1420 \u2192 #231924 and C #251b26 \u2192 #2a1f28), accents in gold (#f0c040) and orange (#f08912), warm cream highlights/typography (#f4e8e0), dimmed elements (#a89aa2)). Crisp contours, thin outlines, subtle dimensional shading. Minimal glow \u2014 no bloom, no neon effects. Simple, recognizable shapes with consistent visual weight. Generous negative space, clear visual hierarchy. Modern, professional presentation aesthetic. Maintain the same visual identity, color palette and rendering style as the reference \u2014 do NOT reproduce its content.\n\nComposition: two machines side by side, left slow/heavy, right fast/sleek. Clear speed contrast. Labels in small cream caps.\n\nBackground: fully transparent PNG background with a real alpha channel \u2014 ALWAYS. The slide provides the background.\n\nText: only the labels GPT 5.6 CLOUD, QWEN 3.8 LOCAL, ~8s TTFT, ~70 tok/s, ~150ms TTFT, ~200 tok/s. Nothing else."
     },
-    "s13-stack": {
+    "s14-stack": {
       "file": "assets/images/s13-stack.png",
       "type": "ai-image",
       "bg": "alpha",
@@ -508,22 +541,26 @@
         "draft/data/s12-stack-reference-2.png"
       ]
     },
-    "s14-squid-os": {
+    "s15-squid-os": {
       "file": "assets/images/s13-qr-squid-os.png",
       "type": "provided"
     },
-    "s14-rigstack": {
-      "file": "assets/images/s13-qr-rigstack.png",
+    "s3-rigstack": {
+      "file": "assets/images/s3-rigstack.png",
       "type": "provided"
     },
-    "s14-linkedin": {
-      "file": "assets/images/s13-qr-linkedin.png",
-      "type": "provided"
-    },
-    "s11-factory": {
+    "s12-factory": {
       "file": "assets/images/s11-factory.png",
       "type": "ai-image",
       "bg": "alpha"
+    },
+    "s6-execution": {
+      "file": "assets/images/s6-execution.png",
+      "type": "provided"
+    },
+    "s6-behavior": {
+      "file": "assets/images/s6-behavior.png",
+      "type": "provided"
     }
   }
 }
