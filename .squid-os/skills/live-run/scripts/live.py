@@ -218,6 +218,36 @@ def cmd_step(args):
         sys.exit(1)
 
 
+def cmd_next_slide(args):
+    """Skip ahead one whole slide (to its frag 0), regardless of fragments."""
+    port = args.port
+    cur = _current_pos(port)
+    if not cur:
+        print("Server has no position yet — is the deck page open?", file=sys.stderr)
+        sys.exit(1)
+    r = subprocess.run(
+        ["curl", "-s", "--max-time", "5", f"http://localhost:{port}/state"],
+        capture_output=True, text=True, timeout=10
+    )
+    try:
+        st = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        print("Could not read /state", file=sys.stderr)
+        sys.exit(1)
+    total = st.get("total", 0)
+    target_slide = cur + 1
+    if target_slide > total:
+        print(f"Already on last slide ({cur}/{total})", file=sys.stderr)
+        sys.exit(1)
+    data = _post(port, "/go", {"slide": target_slide, "frag": 0})
+    t = data["target"]
+    if _wait_confirmed(port, t):
+        print(f"→ deck is on slide {t['slide']} (frag {t['frag']})")
+    else:
+        print(f"→ jump sent for slide {target_slide}, but no confirmation yet — is the deck window open?", file=sys.stderr)
+        sys.exit(1)
+
+
 def _slide_text(slide):
     """Flatten a slide's searchable text (title + content strings + demo names)."""
     parts = [slide.get("title", "")]
@@ -306,6 +336,9 @@ def main():
         p = sub.add_parser(name, help=f"step to the {name} slide (server knows current position)")
         p.add_argument("--port", type=int, default=8470)
 
+    p = sub.add_parser("next-slide", help="skip ahead one whole slide (to frag 0), skipping its fragments")
+    p.add_argument("--port", type=int, default=8470)
+
     p = sub.add_parser("search", help="find slides by title/content/demo text")
     p.add_argument("words")
 
@@ -319,7 +352,8 @@ def main():
     {"serve": cmd_serve, "reset": cmd_reset, "stop": cmd_stop, "status": cmd_status,
      "current-slide": cmd_current_slide, "slide": cmd_slide,
      "goto": cmd_goto, "search": cmd_search,
-     "list-demos": cmd_list_demos}[args.cmd](args)
+     "list-demos": cmd_list_demos,
+     "next-slide": cmd_next_slide}[args.cmd](args)
 
 
 if __name__ == "__main__":

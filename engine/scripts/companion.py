@@ -308,6 +308,30 @@ body {{
   stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }}
 .step-btn.prev {{ left: calc(50% - 104px); }}
 .step-btn.next {{ left: calc(50% + 58px); }}
+/* Slide-skip buttons (<< / >>) flank the step buttons on the outer edges. */
+.skip-btn {{
+  position: fixed;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(23,24,31,0.97);
+  border: 1.5px solid rgba(168,154,162,0.5);
+  color: var(--dim); display: flex;
+  align-items: center; justify-content: center;
+  z-index: 110; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-shadow: 0 0 0 3px rgba(168,154,162,0.08), 0 4px 14px rgba(0,0,0,0.45);
+  transition: transform 0.1s ease, box-shadow 0.18s ease, background 0.18s ease;
+}}
+.skip-btn:active {{
+  background: rgba(168,154,162,0.18);
+  transform: scale(0.95);
+  box-shadow: 0 0 0 5px rgba(168,154,162,0.2), 0 0 18px rgba(168,154,162,0.4);
+}}
+.skip-btn svg {{ width: 20px; height: 20px; fill: none;
+  stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }}
+.skip-btn.prev {{ left: calc(50% - 168px); }}
+.skip-btn.next {{ left: calc(50% + 126px); }}
 </style>
 </head>
 <body>
@@ -343,11 +367,17 @@ body {{
   <div id="demos-list"></div>
 </div>
 
+<button class="skip-btn prev" id="skip-prev" onclick="skipSlide(-1)" aria-label="Previous slide" title="Previous slide (skip fragments)">
+  <svg viewBox="0 0 24 24"><path d="M18 18l-6-6 6-6"/><path d="M12 18l-6-6 6-6"/></svg>
+</button>
 <button class="step-btn prev" id="step-prev" onclick="step(-1)" aria-label="Previous step" title="Previous step">
   <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
 </button>
 <button class="step-btn next" id="step-next" onclick="step(1)" aria-label="Next step" title="Next step">
   <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+</button>
+<button class="skip-btn next" id="skip-next" onclick="skipSlide(1)" aria-label="Next slide" title="Next slide (skip fragments)">
+  <svg viewBox="0 0 24 24"><path d="M6 18l6-6-6-6"/><path d="M12 18l6-6-6-6"/></svg>
 </button>
 <!-- Voice FAB — hold to talk (sponge-style gold outline avatar) -->
 <button class="voice-fab" id="voice-btn" aria-label="Hold to talk">
@@ -455,6 +485,41 @@ async function step(dir) {{
     console.warn("step not confirmed within 1.5s");
   }} catch (e) {{
     console.error("Step failed:", e);
+  }} finally {{
+    _navBusy = false;
+  }}
+}}
+
+// Whole-slide skip: jump to current slide ±1 at frag 0 via /go. Reads the
+// live actual position first so it's immune to manual navigation in between.
+async function skipSlide(dir) {{
+  if (_navBusy) return;
+  _navBusy = true;
+  buzz(15);
+  try {{
+    const sr = await fetch("/state");
+    const st = await sr.json();
+    const cur = (st.actual || {{}}).slide || 1;
+    const total = st.total || TOTAL_SLIDES;
+    const target = cur + dir;
+    if (target < 1 || target > total) return;  // at an edge — do nothing
+    const r = await fetch("/go", {{ method: "POST",
+      headers: {{ "Content-Type": "application/json" }},
+      body: JSON.stringify({{ slide: target, frag: 0 }}) }});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const deadline = Date.now() + 1500;
+    while (Date.now() < deadline) {{
+      await new Promise(res => setTimeout(res, 150));
+      const pr = await fetch("/state");
+      const d = await pr.json();
+      if (d.confirmed && d.actual && d.actual.slide === d.target.slide
+          && d.actual.frag === d.target.frag) {{
+        return;
+      }}
+    }}
+    console.warn("skip not confirmed within 1.5s");
+  }} catch (e) {{
+    console.error("Skip failed:", e);
   }} finally {{
     _navBusy = false;
   }}
@@ -573,10 +638,10 @@ function updateBars() {{
 }}
 setInterval(updateBars, 200);
 
-// Keyboard navigation: left/right arrows
+// Keyboard navigation: arrows = step, Shift+arrows = skip whole slide
 document.addEventListener("keydown", function(e) {{
-  if (e.key === "ArrowRight") step(1);
-  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") {{ e.shiftKey ? skipSlide(1) : step(1); }}
+  if (e.key === "ArrowLeft")  {{ e.shiftKey ? skipSlide(-1) : step(-1); }}
 }});
 
 // Poll server — /state is the single source of truth.
