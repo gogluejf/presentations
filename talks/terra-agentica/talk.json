@@ -318,6 +318,12 @@
           "prompts": [
             "I generated a plan for a Mario Bros One clone game in HTML games. Please open it."
           ]
+        },
+        {
+          "name": "Open plan JSON",
+          "prompts": [
+            "Open the json plan file for that game"
+          ]
         }
       ]
     },
