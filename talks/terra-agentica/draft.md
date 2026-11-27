@@ -67,16 +67,7 @@ visual:
 * Internal workflow representation — things happening inside the harness, cramped and crowded
 * Outside workflow — harness centered, clearly controlling flow of lines outside (image, code, video, network)
 
-## Beat 6: I can't delegate my OS to a cloud AI
-type: story
-arc: problem
-notes:
-* Lack of transparency
-* Behavior changes all the time
-* Can't YOLO with cloud AI
-* I wanted to learn — I made many discoveries
-
-## Beat 7: The secret cost of your harness and cloud AI
+## Beat 6: The secret cost of your harness and cloud AI
 type: claim
 arc: problem
 notes:
@@ -94,6 +85,15 @@ demo:
 
 info:
 * Visuals from Mirego presentation (system prompt comparison, TTFT chart)
+## Beat 7: I can't delegate my OS to a cloud AI
+type: story
+arc: problem
+notes:
+* Lack of transparency
+* Behavior changes all the time
+* Can't YOLO with cloud AI
+* I wanted to learn — I made many discoveries
+
 ## Beat 8: Less is more
 type: claim
 arc: solution

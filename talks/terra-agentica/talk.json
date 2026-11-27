@@ -127,24 +127,6 @@
     },
     {
       "id": 6,
-      "layout": "title-rows",
-      "content": {
-        "rows": [
-          "I can't delegate my OS to a cloud AI",
-          "[... so I built a local AI OS harness|gold]"
-        ],
-        "reveal": "step"
-      },
-      "title": "I can't delegate my OS to a cloud AI",
-      "notes": [
-        "Lack of transparency",
-        "Behavior changes all the time",
-        "Can't YOLO with cloud AI",
-        "I wanted to learn \u2014 I made many discoveries"
-      ]
-    },
-    {
-      "id": 7,
       "layout": "columns",
       "content": {
         "columns": [
@@ -182,6 +164,24 @@
             "Generate a QR code for squid-os git repo"
           ]
         }
+      ]
+    },
+    {
+      "id": 7,
+      "layout": "title-rows",
+      "content": {
+        "rows": [
+          "I can't delegate my OS to a cloud AI",
+          "[... so I built a local AI OS harness|gold]"
+        ],
+        "reveal": "step"
+      },
+      "title": "I can't delegate my OS to a cloud AI",
+      "notes": [
+        "Lack of transparency",
+        "Behavior changes all the time",
+        "Can't YOLO with cloud AI",
+        "I wanted to learn \u2014 I made many discoveries"
       ]
     },
     {
