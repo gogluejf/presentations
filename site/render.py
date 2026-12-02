@@ -723,7 +723,7 @@ def render_technoel_community(data, comm):
 <header class="site-header">
   <div class="wrap">
     <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
-    <nav class="site-nav"><a href="index.html">← All communities</a></nav>
+    
   </div>
 </header>
 
