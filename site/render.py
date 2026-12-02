@@ -672,7 +672,13 @@ def render_technoel_index(data):
     <div class="comm-intro">{desc_paras}</div>
   </div>
   <div class="events-label up">Communities</div>
-  <div class="events events-last">{cards}</div>
+  <div class="events">{cards}</div>
+
+  <div class="banners-label" style="margin-top:56px">Shared creative — all communities</div>
+  <div class="banners" style="margin-bottom:72px">
+    <a class="banner wide" href="assets/All_communities_banner_en.png"><img src="{data_uri('events/technoel/All_communities_banner_en.png')}" alt="English"><div class="cap">English · Meetup format · click to view</div></a>
+    <a class="banner wide" href="assets/All_communities_banner_fr.png"><img src="{data_uri('events/technoel/All_communities_banner_fr.png')}" alt="Français"><div class="cap">Français · Meetup format · click to view</div></a>
+  </div>
 </div>
 
 <footer class="site-footer">
