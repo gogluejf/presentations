@@ -89,6 +89,7 @@ TECHNOEL_BANNER_PREFIX = {
     "ai-ml-montreal": "AI_ML_Montreal_banner",
     "ai-practitioners": "AI_Practitioners_banner",
     "gen-ai-montreal": "Gen_AI_Montreal_banner",
+    "ai-tinkerers": "AI_Tinkerers_banner",
     "girls-geek": "Girl_Geek_banner",
     "ai-salon": "AI_Salon_banner",
     "terra-agentika": "Terra_Agentica_banner",
@@ -677,13 +678,13 @@ def render_technoel_community(data, comm):
       <blockquote class="caption">
         <span class="cap-lang">English</span>
         {caption_en}
-        <p class="caption-note">Seats are limited. Visit <a href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a> to reserve your spot.</p>
+        <p class="caption-note">Seats are limited.<br>Visit <a href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a> to reserve your spot.</p>
         <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
       </blockquote>
       <blockquote class="caption">
         <span class="cap-lang">Français</span>
         {caption_fr}
-        <p class="caption-note">Places limitées. Visitez <a href="{esc(tickets_fr)}" target="_blank" rel="noopener">{esc(tickets_fr)}</a> pour réserver votre place.</p>
+        <p class="caption-note">Places limitées.<br>Visitez <a href="{esc(tickets_fr)}" target="_blank" rel="noopener">{esc(tickets_fr)}</a> pour réserver votre place.</p>
         <p class="caption-sign">— {name} est fier de faire partie de cette soirée. 🎄</p>
       </blockquote>
     </div>
