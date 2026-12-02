@@ -658,6 +658,9 @@ def render_technoel_community(data, comm):
   <section class="promo-section" id="share">
     <h2>Share on social</h2>
     <p class="promo-lead">Post the creative on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. Each banner is <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so it drops straight into a feed. Click any banner to download the full-resolution file.</p>
+    <ul class="promo-list">
+      <li><strong>Suggestion:</strong> post on your community page and on your <strong>personal LinkedIn</strong> — two posts, twice the reach.</li>
+    </ul>
     {_banner_block(prefix)}
   </section>
 
