@@ -290,6 +290,17 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 .comm-head h1 { max-width: 20ch; }
 .comm-intro { margin-top: 20px; font-size: 1.12rem; line-height: 1.7; color: var(--text-dim); max-width: 56ch; }
 .comm-intro strong { color: var(--text); }
+.promo-section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
+.promo-section h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 18px; letter-spacing: -0.3px; }
+.promo-lead { font-size: 1.05rem; line-height: 1.7; color: var(--text-dim); max-width: 60ch; margin-bottom: 24px; }
+.promo-lead strong { color: var(--text); }
+.caption {
+  background: var(--surface); border-left: 3px solid var(--orange);
+  border-radius: 0 12px 12px 0; padding: 24px 28px; max-width: 640px;
+}
+.caption p { font-size: 1.08rem; line-height: 1.7; color: var(--text); margin-bottom: 14px; }
+.caption p:last-child { margin-bottom: 0; }
+.caption .caption-sign { font-family: var(--mono); font-size: 0.85rem; color: var(--orange-soft); margin-top: 18px; }
 .banners { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .banners.single { grid-template-columns: 1fr; }
 .banner { display: block; text-decoration: none; }
@@ -556,9 +567,10 @@ def render_technoel_community(data, comm):
     # first name of the contact for a personal greeting
     contact = comm.get("contact", "")
     first_name = esc(contact.split()[0]) if contact else "there"
-    desc = esc(data.get("description", ""))
     tickets_en = ev.get("tickets_en", "")
     tickets_fr = ev.get("tickets_fr", "")
+    caption_paras = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption", []))
+    audience = esc(data.get("audience", ""))
     # community + partner network links (Luma / Meetup) if provided
     net_links = ""
     if comm.get("luma_url"):
@@ -581,19 +593,33 @@ def render_technoel_community(data, comm):
     <div class="kicker">Tech Noël · Partner kit</div>
     <h1>Hey {first_name}!</h1>
     <div class="comm-intro">
-      <p><strong>{name}</strong> is part of Tech Noël this year — thank you for bringing your community along. Below is everything you need to promote the night on your own channels.</p>
-      <p>Grab the creative and share it on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. The banners are <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so they drop straight into a feed.</p>
-      <p>Suggested caption: <em>"{desc}"</em></p>
-      <p>Tech Noël is for everyone building around AI in Montréal — <strong>builders, founders, investors, students, and the whole AI community</strong>. The more voices we get, the bigger the night.</p>
+      <p><strong>{name}</strong> is joining Tech Noël this year — thank you for bringing your community along. Here's everything you need to promote the night on your own channels.</p>
     </div>
   </div>
-  <div class="events-label up">Creative kit</div>
-  {_banner_block(prefix)}
-  <div class="cta-row">
-    <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Tickets — English →</a>
-    <a class="btn btn-primary" href="{esc(tickets_fr)}" target="_blank" rel="noopener">Billets — Français →</a>
-    {net_links}
-  </div>
+
+  <section class="promo-section">
+    <h2>Share on social</h2>
+    <p class="promo-lead">Post the creative on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. Each banner is <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so it drops straight into a feed. Click any banner to download the full-resolution file.</p>
+    {_banner_block(prefix)}
+  </section>
+
+  <section class="promo-section">
+    <h2>Suggested caption</h2>
+    <blockquote class="caption">
+      {caption_paras}
+      <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
+    </blockquote>
+  </section>
+
+  <section class="promo-section">
+    <h2>Who should come</h2>
+    <p class="promo-lead">Tech Noël is for everyone building around AI in Montréal — <strong>{audience}</strong>. The more voices we get, the bigger the night.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Tickets — English →</a>
+      <a class="btn btn-primary" href="{esc(tickets_fr)}" target="_blank" rel="noopener">Billets — Français →</a>
+      {net_links}
+    </div>
+  </section>
 </div>
 
 <footer class="site-footer">

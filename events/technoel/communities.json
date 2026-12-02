@@ -8,7 +8,11 @@
     "tickets_en": "https://www.zeffy.com/en-CA/ticketing/technoel--2027",
     "tickets_fr": "https://www.zeffy.com/fr-CA/ticketing/technoel--2027"
   },
-  "description": "Tech Noël brings together Montréal's tech ecosystem for one night to celebrate the year among founders, investors, builders, and friends — over a drink and in good spirits. This year, all profits are donated to Centraide, supporting organizations helping people in situations of poverty and exclusion across Greater Montréal.",
+  "caption": [
+    "Tech Noël brings together Montréal's tech ecosystem for one night to celebrate the year among founders, investors, builders, and friends — over a drink and in good spirits.",
+    "This year, all profits are donated to Centraide, supporting organizations helping people in situations of poverty and exclusion across Greater Montréal."
+  ],
+  "audience": "builders, founders, investors, students, and the whole AI community",
   "communities": [
     {
       "slug": "ai-collective",
