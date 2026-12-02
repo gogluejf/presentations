@@ -166,9 +166,9 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 .card {
   background: var(--surface); border: 1px solid var(--line-soft);
   border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform 0.25s, border-color 0.25s;
+  transition: transform 0.25s, border-color 0.25s; color: inherit; text-decoration: none;
 }
-.card:hover { transform: translateY(-4px); border-color: var(--line); }
+.card:hover { transform: translateY(-4px); border-color: var(--line); text-decoration: none; color: inherit; }
 .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; margin-top: 20px; }
 .card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card h3 { color: var(--gold); font-size: 1.15rem; }
@@ -235,9 +235,14 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 /* event page */
 .ev-head { padding: 72px 0 40px; }
 .ev-head h1 { max-width: 24ch; }
-.ev-meta { margin-top: 30px; display: grid; gap: 12px; max-width: 540px; }
-.ev-meta .row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; font-size: 1rem; }
-.ev-meta .k { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-soft); padding-top: 4px; }
+.ev-meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.ev-meta .chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.9rem; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line-soft);
+  padding: 8px 16px; border-radius: 999px;
+}
+.ev-meta .chip .icon { font-size: 1rem; opacity: 0.8; }
 .ev-desc { padding: 36px 0 72px; }
 .ev-desc .prose p { font-size: 1.12rem; line-height: 1.7; }
 .cta-row { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
@@ -305,17 +310,21 @@ def render_home(profile, projects, events):
     roles = "".join(f"<span>{esc(r)}</span>" for r in profile.get("role_lines", []))
     proj_cards = ""
     for p in projects:
-        repo = f'<a class="repo" href="{esc(p["repo"])}">{esc(p["repo"].replace("https://github.com/", "github.com/"))}</a>' if p.get("repo") else ""
+        repo_url = p.get("repo", "")
+        repo_label = f'<span class="repo">{esc(repo_url.replace("https://github.com/", "github.com/"))}</span>' if repo_url else ""
         proj_img = data_uri(p["image"])
-        proj_cards += f"""<div class="card">
-  <img src="{proj_img}" alt="{esc(p["name"])}">
+        card_inner = f"""  <img src="{proj_img}" alt="{esc(p["name"])}">
   <div class="body">
     <h3>{esc(p["name"])}</h3>
     <div class="tag">{esc(p.get("tagline",""))}</div>
     <p>{esc(p.get("description",""))}</p>
-    {repo}
+    {repo_label}
   </div>
-</div>"""
+"""
+        if repo_url:
+            proj_cards += f'<a class="card" href="{esc(repo_url)}" target="_blank" rel="noopener">\n{card_inner}</a>\n'
+        else:
+            proj_cards += f'<div class="card">\n{card_inner}</div>\n'
     bio_paras = "".join(f"<p>{esc(para.strip())}</p>" for para in profile.get("bio_long", "").split("\n\n") if para.strip())
     logo_data = data_uri("profile/assets/squid-logo.png")
     avatar_data = data_uri("profile/assets/jf-avatar-crop.png")
@@ -378,10 +387,13 @@ def render_home(profile, projects, events):
 # ── event page ──────────────────────────────────────────────────────────────
 
 def render_event(e, profile):
-    meta_rows = ""
-    for k, v in [("Date", fmt_date(e["date"])), ("Place", e["place"]), ("Host", e["host"])]:
-        if v:
-            meta_rows += f'<div class="row"><div class="k">{k}</div><div>{esc(v)}</div></div>'
+    chips = ""
+    if e["date"]:
+        chips += f'<span class="chip"><span class="icon">📅</span>{esc(fmt_date(e["date"]))}</span>'
+    if e["place"]:
+        chips += f'<span class="chip"><span class="icon">📍</span>{esc(e["place"])}</span>'
+    if e["host"]:
+        chips += f'<span class="chip"><span class="icon">🎤</span>{esc(e["host"])}</span>'
     if e["upcoming"]:
         cta = f'<a class="btn btn-primary" href="{esc(e["url"])}" target="_blank" rel="noopener">Reserve a seat →</a>' if e["url"] else ""
     else:
@@ -407,7 +419,7 @@ def render_event(e, profile):
   <div class="ev-head">
     <div class="kicker">{esc(badge)} · {esc(e["name"] or "Talk")}</div>
     <h1>{esc(e["title"])}</h1>
-    <div class="ev-meta">{meta_rows}</div>
+    <div class="ev-meta">{chips}</div>
   </div>
   <div class="ev-desc">
     <div class="prose"><p>{esc(e["message"])}</p></div>
