@@ -502,10 +502,12 @@ def render_event(e, profile):
         cta = f'<a class="btn btn-primary" href="{esc(e["url"])}" target="_blank" rel="noopener">Reserve a seat →</a>' if e["url"] else ""
     else:
         buttons = []
-        if e["has_pdf"]:
-            buttons.append(f'<a class="btn btn-primary" href="../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
         if e["url"]:
             buttons.append(f'<a class="btn btn-ghost" href="{esc(e["url"])}" target="_blank" rel="noopener">Event page ↗</a>')
+        if e["has_deck"]:
+            buttons.append(f'<a class="btn btn-ghost" href="../talks/{e["id"]}/deck/" target="_blank" rel="noopener">View in browser ↗</a>')
+        if e["has_pdf"]:
+            buttons.append(f'<a class="btn btn-primary" href="../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
         cta = " ".join(buttons)
     badge = "Upcoming" if e["upcoming"] else "Past"
     logo_data = data_uri("profile/assets/squid-logo.png")
@@ -774,11 +776,12 @@ def main():
         p = OUT / "events" / f"{e['id']}.html"
         p.write_text(render_event(e, profile))
         print(f"wrote {p.relative_to(ROOT)}")
-        # copy the talk PDF into out/ so the event page's relative link resolves
-        if e["has_pdf"]:
-            pdf_out = OUT / "talks" / e["id"] / "deck"
-            pdf_out.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(e["pdf_path"], pdf_out / e["pdf_name"])
+        # copy the whole deck (html + css + images) into out/ so the event page's
+        # relative links resolve for both "View in browser" and "Download PDF"
+        if e["has_deck"] or e["has_pdf"]:
+            deck_src = ROOT / "talks" / e["id"] / "deck"
+            deck_out = OUT / "talks" / e["id"] / "deck"
+            shutil.copytree(deck_src, deck_out, dirs_exist_ok=True)
 
     # ── TEMP: TechNoël community promo pages ────────────────────────────────
     technoel = load_technoel()
