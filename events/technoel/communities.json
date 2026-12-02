@@ -4,13 +4,63 @@
     "title": "Tech Noël",
     "tagline": "Montréal Tech Holiday Celebration",
     "date": "2026-12-17",
-    "venue": "Crew Café, 360 Rue Saint-Jacques, Montréal, QC H2Y 1P5",
+    "venue_name": "Crew Café",
+    "venue_address": "360 Rue Saint-Jacques, Montréal, QC H2Y 1P5",
+    "capacity": 250,
+    "price_regular": "$30",
+    "price_student": "$15",
     "tickets_en": "https://www.zeffy.com/en-CA/ticketing/technoel--2027",
     "tickets_fr": "https://www.zeffy.com/fr-CA/ticketing/technoel--2027"
   },
-  "caption": [
-    "Tech Noël brings together Montréal's tech ecosystem for one night to celebrate the year among founders, investors, builders, and friends — over a drink and in good spirits.",
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "description": [
+    "🎄 TechNoël is back! 🎄",
+    "Every year, the techno ecosystem in Montreal comes together to celebrate the end of the year as it should be: among founders, investors, builders, and friends, over a drink and in good spirits.",
+    "This year, we raise our glass for a good cause: all profits from the evening will be donated to Centraide, which supports hundreds of organizations helping people in situations of poverty and exclusion in Greater Montreal.",
+    "Your ticket is both a festive evening with the community and a real helping hand to those in need during the holiday season. ✨"
+  ],
+  "caption_en": [
+    "Join us to celebrate the end of the year and the achievements of Montréal's tech communities in 2026. Tech Noël brings together the city's tech ecosystem for one night among founders, investors, builders, and friends — over a drink and in good spirits.",
     "This year, all profits are donated to Centraide, supporting organizations helping people in situations of poverty and exclusion across Greater Montréal."
+  ],
+  "caption_fr": [
+    "Rejoignez-nous pour célébrer la fin de l'année et les réalisations des communautés technologiques montréalaises en 2026. TechNoël réunit l'écosystème technologique de la ville pour une soirée entre fondateurs, investisseurs, bâtisseurs et amis — autour d'un verre et dans une belle ambiance.",
+    "Cette année, tous les profits sont reversés à Centraide, qui soutient des organisations aidant les personnes vivant dans la pauvreté et l'exclusion dans le grand Montréal."
   ],
   "audience": "builders, founders, investors, students, and the whole AI community",
   "communities": [
@@ -45,7 +95,7 @@
     {
       "slug": "girls-geek",
       "name": "Girls Geek",
-      "contact": "Coëlle Irvine",
+      "contact": "Joëlle Irvine",
       "luma_url": "",
       "meetup_url": ""
     },

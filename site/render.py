@@ -75,6 +75,7 @@ def load_events():
             "has_deck": deck.exists(),
             "has_pdf": pdf.exists(),
             "pdf_name": f"{talk_dir.name}.pdf" if pdf.exists() else "",
+            "pdf_path": str(pdf) if pdf.exists() else "",
         })
     events.sort(key=lambda e: e["date"] or "9999", reverse=True)
     return events
@@ -209,6 +210,7 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 .events-label.up { color: var(--orange-soft); }
 .events-label.past { color: var(--text-dim); }
 .events { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.events-last { padding-bottom: 72px; }
 .event {
   display: block; background: var(--surface);
   border: 1px solid var(--line-soft); border-radius: 16px;
@@ -288,15 +290,51 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 }
 .comm-head { padding: 96px 0 40px; }
 .comm-head h1 { max-width: 20ch; }
-.comm-intro { margin-top: 20px; font-size: 1.12rem; line-height: 1.7; color: var(--text-dim); max-width: 56ch; }
+.comm-intro { margin-top: 20px; font-size: 1.12rem; line-height: 1.7; color: var(--text-dim); }
 .comm-intro strong { color: var(--text); }
+.comm-intro .intro-sign { font-family: var(--mono); font-size: 0.85rem; color: var(--orange-soft); margin-top: 14px; }
 .promo-section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
+.promo-section:last-of-type { padding-bottom: 72px; }
 .promo-section h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 18px; letter-spacing: -0.3px; }
 .promo-lead { font-size: 1.05rem; line-height: 1.7; color: var(--text-dim); max-width: 60ch; margin-bottom: 24px; }
 .promo-lead strong { color: var(--text); }
+.promo-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; max-width: 640px; }
+.promo-list li { position: relative; padding-left: 30px; font-size: 1.02rem; line-height: 1.65; color: var(--text-dim); }
+.promo-list li::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--orange-soft); font-weight: 700; }
+.promo-list li strong { color: var(--text); }
+.starter-kit {
+  margin-top: 28px; background: var(--surface); border: 1px solid var(--line-soft);
+  border-radius: 14px; padding: 20px 24px; max-width: 560px;
+}
+.starter-kit .sk-label {
+  display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--orange-soft); margin-bottom: 12px;
+}
+.starter-kit ol { list-style: none; counter-reset: sk; display: grid; gap: 10px; margin: 0; padding: 0; }
+.starter-kit ol li { counter-increment: sk; font-size: 1rem; }
+.starter-kit ol li a { color: var(--text); text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
+.starter-kit ol li a::before {
+  content: counter(sk, decimal-leading-zero); font-family: var(--mono); font-size: 0.78rem;
+  color: var(--gold-dim); font-weight: 700;
+}
+.starter-kit ol li a:hover { color: var(--gold); }
+.venue-card {
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px;
+  padding: 8px 24px; max-width: 560px; margin-bottom: 24px;
+}
+.venue-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.venue-row:last-child { border-bottom: none; }
+.venue-row .v-k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); padding-top: 3px; }
+.venue-row span:last-child { font-size: 1rem; color: var(--text); text-align: right; }
+.caption-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: none; }
+@media (max-width: 760px) { .caption-grid { grid-template-columns: 1fr; } }
 .caption {
   background: var(--surface); border-left: 3px solid var(--orange);
-  border-radius: 0 12px 12px 0; padding: 24px 28px; max-width: 640px;
+  border-radius: 0 12px 12px 0; padding: 24px 28px; max-width: none;
+}
+.caption .cap-lang {
+  display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--orange-soft); margin-bottom: 12px;
 }
 .caption p { font-size: 1.08rem; line-height: 1.7; color: var(--text); margin-bottom: 14px; }
 .caption p:last-child { margin-bottom: 0; }
@@ -524,6 +562,7 @@ def _banner_block(prefix):
 def render_technoel_index(data):
     ev = data.get("event", {})
     comms = data.get("communities", [])
+    desc_paras = "".join(f"<p>{esc(p)}</p>" for p in data.get("description", []))
     logo_data = data_uri("profile/assets/squid-logo.png")
     mark_data = data_uri("profile/assets/squid-mark.png")
     cards = ""
@@ -533,7 +572,7 @@ def render_technoel_index(data):
   <div class="where">Marketing material</div>
 </a>"""
     body = f"""
-<div class="temp-flag">Temporary page — not public yet</div>
+
 <header class="site-header">
   <div class="wrap">
     <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
@@ -544,10 +583,11 @@ def render_technoel_index(data):
 <div class="wrap">
   <div class="ev-head">
     <div class="kicker">Tech Noël · Community partners</div>
-    <h1>{esc(ev.get('title','Tech Noël'))}</h1>
+    <h1>TechNoël</h1>
+    <div class="comm-intro">{desc_paras}</div>
   </div>
   <div class="events-label up">Communities</div>
-  <div class="events">{cards}</div>
+  <div class="events events-last">{cards}</div>
 </div>
 
 <footer class="site-footer">
@@ -569,8 +609,15 @@ def render_technoel_community(data, comm):
     first_name = esc(contact.split()[0]) if contact else "there"
     tickets_en = ev.get("tickets_en", "")
     tickets_fr = ev.get("tickets_fr", "")
-    caption_paras = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption", []))
+    caption_en = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption_en", []))
+    caption_fr = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption_fr", []))
     audience = esc(data.get("audience", ""))
+    venue_name = esc(ev.get("venue_name", ""))
+    venue_addr = esc(ev.get("venue_address", ""))
+    capacity = ev.get("capacity", "")
+    price_reg = esc(ev.get("price_regular", ""))
+    price_stu = esc(ev.get("price_student", ""))
+    date_fmt = esc(fmt_date(ev.get("date", "")))
     # community + partner network links (Luma / Meetup) if provided
     net_links = ""
     if comm.get("luma_url"):
@@ -579,8 +626,9 @@ def render_technoel_community(data, comm):
         net_links += f'<a class="btn btn-ghost" href="{esc(comm["meetup_url"])}" target="_blank" rel="noopener">Your Meetup ↗</a>'
     logo_data = data_uri("profile/assets/squid-logo.png")
     mark_data = data_uri("profile/assets/squid-mark.png")
+    linkedin_url = load_profile().get("linkedin", "#")
     body = f"""
-<div class="temp-flag">Temporary page — not public yet</div>
+
 <header class="site-header">
   <div class="wrap">
     <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
@@ -594,30 +642,78 @@ def render_technoel_community(data, comm):
     <h1>Hey {first_name}!</h1>
     <div class="comm-intro">
       <p><strong>{name}</strong> is joining Tech Noël this year — thank you for bringing your community along. Here's everything you need to promote the night on your own channels.</p>
+      <p class="intro-sign">— JF</p>
+    </div>
+    <div class="starter-kit">
+      <span class="sk-label">Starter kit</span>
+      <ol>
+        <li><a href="#share">Share on social</a></li>
+        <li><a href="#caption">Suggested social caption</a></li>
+        <li><a href="#luma">Create the event on your Luma / Meetup</a></li>
+        <li><a href="#tickets">Tickets &amp; venue info</a></li>
+      </ol>
     </div>
   </div>
 
-  <section class="promo-section">
+  <section class="promo-section" id="share">
     <h2>Share on social</h2>
     <p class="promo-lead">Post the creative on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. Each banner is <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so it drops straight into a feed. Click any banner to download the full-resolution file.</p>
     {_banner_block(prefix)}
   </section>
 
-  <section class="promo-section">
-    <h2>Suggested caption</h2>
-    <blockquote class="caption">
-      {caption_paras}
-      <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
-    </blockquote>
+  <section class="promo-section" id="caption">
+    <h2>Suggested social caption</h2>
+    <div class="caption-grid">
+      <blockquote class="caption">
+        <span class="cap-lang">English</span>
+        {caption_en}
+        <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
+      </blockquote>
+      <blockquote class="caption">
+        <span class="cap-lang">Français</span>
+        {caption_fr}
+        <p class="caption-sign">— {name} est fier de faire partie de cette soirée. 🎄</p>
+      </blockquote>
+    </div>
   </section>
 
-  <section class="promo-section">
-    <h2>Who should come</h2>
-    <p class="promo-lead">Tech Noël is for everyone building around AI in Montréal — <strong>{audience}</strong>. The more voices we get, the bigger the night.</p>
+  <section class="promo-section" id="luma">
+    <h2>Create the event on your Luma / Meetup</h2>
+    <p class="promo-lead">List Tech Noël on your own <strong>Luma</strong> or <strong>Meetup</strong> page so your members can find it where they already look. A few things to include:</p>
+    <ul class="promo-list">
+      <li><strong>Use the banner</strong> from above as the event image — it's sized for social and reads well in a feed.</li>
+      <li><strong>Link the official ticket page</strong> in your description. Getting people to grab a ticket matters most — every dollar goes to the Centraide donation.</li>
+      <li><strong>Mention it's limited to {capacity} seats</strong> — space at {venue_name} is capped, so early sign-ups fill up fast.</li>
+      <li><strong>Copy the suggested caption</strong> from above so the message stays consistent across all partners.</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Official tickets →</a>
+      {net_links}
+    </div>
+  </section>
+
+  <section class="promo-section" id="tickets">
+    <h2>Tickets &amp; venue info</h2>
+    <p class="promo-lead">All proceeds go to the Centraide donation, and seating is capped at <strong>{capacity} guests</strong> — encourage your community to grab a spot early.</p>
+    <div class="venue-card">
+      <div class="venue-row"><span class="v-k">Date</span><span>{date_fmt}</span></div>
+      <div class="venue-row"><span class="v-k">Venue</span><span>{venue_name}</span></div>
+      <div class="venue-row"><span class="v-k">Address</span><span>{venue_addr}</span></div>
+      <div class="venue-row"><span class="v-k">Capacity</span><span>{capacity} guests</span></div>
+      <div class="venue-row"><span class="v-k">Regular</span><span>{price_reg}</span></div>
+      <div class="venue-row"><span class="v-k">Student</span><span>{price_stu}</span></div>
+    </div>
     <div class="cta-row">
       <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Tickets — English →</a>
       <a class="btn btn-primary" href="{esc(tickets_fr)}" target="_blank" rel="noopener">Billets — Français →</a>
-      {net_links}
+    </div>
+  </section>
+
+  <section class="promo-section" id="volunteer">
+    <h2>Volunteer</h2>
+    <p class="promo-lead">We're also looking for volunteers to help on the night of the event. If any member of your community is willing to lend a hand, ask them to reach out to me directly on LinkedIn.</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="{esc(linkedin_url)}" target="_blank" rel="noopener">Contact me on LinkedIn →</a>
     </div>
   </section>
 </div>
@@ -665,6 +761,11 @@ def main():
         p = OUT / "events" / f"{e['id']}.html"
         p.write_text(render_event(e, profile))
         print(f"wrote {p.relative_to(ROOT)}")
+        # copy the talk PDF into out/ so the event page's relative link resolves
+        if e["has_pdf"]:
+            pdf_out = OUT / "talks" / e["id"] / "deck"
+            pdf_out.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(e["pdf_path"], pdf_out / e["pdf_name"])
 
     # ── TEMP: TechNoël community promo pages ────────────────────────────────
     technoel = load_technoel()
