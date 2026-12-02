@@ -169,7 +169,7 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
   transition: transform 0.25s, border-color 0.25s;
 }
 .card:hover { transform: translateY(-4px); border-color: var(--line); }
-.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; margin-top: 20px; }
 .card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card h3 { color: var(--gold); font-size: 1.15rem; }
 .card .tag { font-size: 0.88rem; color: var(--orange-soft); font-weight: 600; }
