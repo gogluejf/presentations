@@ -13,6 +13,7 @@ import base64
 import datetime as dt
 import html
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -77,6 +78,29 @@ def load_events():
         })
     events.sort(key=lambda e: e["date"] or "9999", reverse=True)
     return events
+
+
+# ── TEMP: TechNoël community promo pages ────────────────────────────────────
+# Isolated on purpose — delete this whole block when the promo is live/done.
+# Banner prefix per community slug (files live in events/technoel/).
+TECHNOEL_BANNER_PREFIX = {
+    "ai-collective": "AI_Collective_banner",
+    "ai-ml-montreal": "AI_ML_Montreal_banner",
+    "ai-practitioners": "AI_Practitioners_banner",
+    "gen-ai-montreal": "Gen_AI_Montreal_banner",
+    "girls-geek": "Girl_Geek_banner",
+    "ai-salon": "AI_Salon_banner",
+    "terra-agentika": "Terra_Agentica_banner",
+}
+TECHNOEL_DIR = ROOT / "events" / "technoel"
+
+
+def load_technoel():
+    p = TECHNOEL_DIR / "communities.json"
+    if not p.exists():
+        return None
+    return json.loads(p.read_text())
+# ── END TEMP ────────────────────────────────────────────────────────────────
 
 
 # ── css ─────────────────────────────────────────────────────────────────────
@@ -254,6 +278,29 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .site-footer img { height: 26px; opacity: 0.8; }
 .site-footer span { color: var(--text-dim); font-size: 0.85rem; }
+
+/* ── TEMP: TechNoël community promo ─────────────────────────────────────── */
+.temp-flag {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+  background: var(--orange); color: var(--bg-deeper);
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+  text-align: center; padding: 6px 12px; font-weight: 700;
+}
+.comm-head { padding: 96px 0 40px; }
+.comm-head h1 { max-width: 20ch; }
+.comm-intro { margin-top: 20px; font-size: 1.12rem; line-height: 1.7; color: var(--text-dim); max-width: 56ch; }
+.comm-intro strong { color: var(--text); }
+.banners { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.banners.single { grid-template-columns: 1fr; }
+.banner { display: block; text-decoration: none; }
+.banner img { width: 100%; max-width: 560px; aspect-ratio: 1/1; object-fit: cover; display: block; margin: 0 auto; border-radius: 12px; border: 1px solid var(--line-soft); transition: transform 0.2s, border-color 0.2s; }
+.banner:hover img { transform: scale(1.015); border-color: var(--line); }
+.banner .cap {
+  margin-top: 10px; font-family: var(--mono); font-size: 0.72rem;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim);
+}
+@media (max-width: 760px) { .banners { grid-template-columns: 1fr; } }
+/* ── END TEMP ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 28px; }
@@ -437,6 +484,129 @@ def render_event(e, profile):
     return page(f'{e["name"] or e["title"]} — Squid-OS on the Road', body)
 
 
+# ── TEMP: TechNoël community promo pages ───────────────────────────────────
+def _banner_block(prefix):
+    """Return HTML for a community's 2 personalized banners + the 2 generic ones."""
+    blocks = []
+    items = []
+    for lang, cap in [("en", "English"), ("fr", "Français")]:
+        f = f"{prefix}_{lang}.png"
+        if (TECHNOEL_DIR / f).exists():
+            items.append((f, cap))
+    for lang, cap in [("en", "Event — English"), ("fr", "Événement — Français")]:
+        f = f"All_communities_banner_{lang}.png"
+        if (TECHNOEL_DIR / f).exists():
+            items.append((f, cap))
+    for f, cap in items:
+        rel = str((TECHNOEL_DIR / f).relative_to(ROOT))
+        # serve the real file (not inlined) so it can be downloaded at full res
+        out_rel = f"assets/{f}"
+        blocks.append(
+            f'<a class="banner" href="{out_rel}" download>'
+            f'<img src="{data_uri(rel)}" alt="{esc(cap)}">'
+            f'<div class="cap">{esc(cap)} · 1254×1254 · click to download</div></a>'
+        )
+    single = ' single' if len(blocks) <= 1 else ''
+    return f'<div class="banners{single}">{"".join(blocks)}</div>'
+
+
+def render_technoel_index(data):
+    ev = data.get("event", {})
+    comms = data.get("communities", [])
+    logo_data = data_uri("profile/assets/squid-logo.png")
+    mark_data = data_uri("profile/assets/squid-mark.png")
+    cards = ""
+    for c in comms:
+        cards += f"""<a class="event" href="{c['slug']}.html">
+  <div class="top"><h3>{esc(c['name'])}</h3><span class="date">{esc(c.get('contact',''))}</span></div>
+  <div class="where">Marketing material</div>
+</a>"""
+    body = f"""
+<div class="temp-flag">Temporary page — not public yet</div>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <nav class="site-nav"><a href="../index.html">← Home</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="ev-head">
+    <div class="kicker">Tech Noël · Community partners</div>
+    <h1>{esc(ev.get('title','Tech Noël'))}</h1>
+  </div>
+  <div class="events-label up">Communities</div>
+  <div class="events">{cards}</div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Squid-OS on the Road</span>
+    <img src="{mark_data}" alt="">
+  </div>
+</footer>
+"""
+    return page("Tech Noël — Communities", body)
+
+
+def render_technoel_community(data, comm):
+    ev = data.get("event", {})
+    prefix = TECHNOEL_BANNER_PREFIX.get(comm["slug"], "")
+    name = esc(comm["name"])
+    # first name of the contact for a personal greeting
+    contact = comm.get("contact", "")
+    first_name = esc(contact.split()[0]) if contact else "there"
+    desc = esc(data.get("description", ""))
+    tickets_en = ev.get("tickets_en", "")
+    tickets_fr = ev.get("tickets_fr", "")
+    # community + partner network links (Luma / Meetup) if provided
+    net_links = ""
+    if comm.get("luma_url"):
+        net_links += f'<a class="btn btn-ghost" href="{esc(comm["luma_url"])}" target="_blank" rel="noopener">Your Luma ↗</a> '
+    if comm.get("meetup_url"):
+        net_links += f'<a class="btn btn-ghost" href="{esc(comm["meetup_url"])}" target="_blank" rel="noopener">Your Meetup ↗</a>'
+    logo_data = data_uri("profile/assets/squid-logo.png")
+    mark_data = data_uri("profile/assets/squid-mark.png")
+    body = f"""
+<div class="temp-flag">Temporary page — not public yet</div>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <nav class="site-nav"><a href="index.html">← All communities</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="comm-head">
+    <div class="kicker">Tech Noël · Partner kit</div>
+    <h1>Hey {first_name}!</h1>
+    <div class="comm-intro">
+      <p><strong>{name}</strong> is part of Tech Noël this year — thank you for bringing your community along. Below is everything you need to promote the night on your own channels.</p>
+      <p>Grab the creative and share it on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. The banners are <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so they drop straight into a feed.</p>
+      <p>Suggested caption: <em>"{desc}"</em></p>
+      <p>Tech Noël is for everyone building around AI in Montréal — <strong>builders, founders, investors, students, and the whole AI community</strong>. The more voices we get, the bigger the night.</p>
+    </div>
+  </div>
+  <div class="events-label up">Creative kit</div>
+  {_banner_block(prefix)}
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Tickets — English →</a>
+    <a class="btn btn-primary" href="{esc(tickets_fr)}" target="_blank" rel="noopener">Billets — Français →</a>
+    {net_links}
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Squid-OS on the Road</span>
+    <img src="{mark_data}" alt="">
+  </div>
+</footer>
+"""
+    return page(f'Tech Noël — {comm["name"]}', body)
+# ── END TEMP ────────────────────────────────────────────────────────────────
+
+
 # ── main ────────────────────────────────────────────────────────────────────
 
 def main():
@@ -469,6 +639,24 @@ def main():
         p = OUT / "events" / f"{e['id']}.html"
         p.write_text(render_event(e, profile))
         print(f"wrote {p.relative_to(ROOT)}")
+
+    # ── TEMP: TechNoël community promo pages ────────────────────────────────
+    technoel = load_technoel()
+    if technoel:
+        tdir = OUT / "technoel"
+        tdir.mkdir(exist_ok=True)
+        # copy banner assets so the download links resolve at full res
+        assets_dir = tdir / "assets"
+        assets_dir.mkdir(exist_ok=True)
+        for png in TECHNOEL_DIR.glob("*.png"):
+            shutil.copy2(png, assets_dir / png.name)
+        (tdir / "index.html").write_text(render_technoel_index(technoel))
+        print(f"wrote {tdir/'index.html'}")
+        for c in technoel.get("communities", []):
+            cp = tdir / f"{c['slug']}.html"
+            cp.write_text(render_technoel_community(technoel, c))
+            print(f"wrote {cp.relative_to(ROOT)}")
+    # ── END TEMP ────────────────────────────────────────────────────────────
 
 
 if __name__ == "__main__":

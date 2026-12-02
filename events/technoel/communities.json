@@ -1,0 +1,63 @@
+{
+  "event": {
+    "id": "technoel",
+    "title": "Tech Noël",
+    "tagline": "Montréal Tech Holiday Celebration",
+    "date": "2026-12-17",
+    "venue": "Crew Café, 360 Rue Saint-Jacques, Montréal, QC H2Y 1P5",
+    "tickets_en": "https://www.zeffy.com/en-CA/ticketing/technoel--2027",
+    "tickets_fr": "https://www.zeffy.com/fr-CA/ticketing/technoel--2027"
+  },
+  "description": "Tech Noël brings together Montréal's tech ecosystem for one night to celebrate the year among founders, investors, builders, and friends — over a drink and in good spirits. This year, all profits are donated to Centraide, supporting organizations helping people in situations of poverty and exclusion across Greater Montréal.",
+  "communities": [
+    {
+      "slug": "ai-collective",
+      "name": "AI Collective",
+      "contact": "Gauraang Malik",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "ai-ml-montreal",
+      "name": "AI/ML Montréal",
+      "contact": "Jules Lambert",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "ai-practitioners",
+      "name": "AI Practitioners",
+      "contact": "Abdoul Aziz Gaye",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "gen-ai-montreal",
+      "name": "Gen AI Montréal",
+      "contact": "Farid Bellamache",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "girls-geek",
+      "name": "Girls Geek",
+      "contact": "Coëlle Irvine",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "ai-salon",
+      "name": "AI Salon",
+      "contact": "Sylvain Carl / Nicholas Nadeau",
+      "luma_url": "",
+      "meetup_url": ""
+    },
+    {
+      "slug": "terra-agentika",
+      "name": "Terra Agentika",
+      "contact": "Francis Lacoste",
+      "luma_url": "",
+      "meetup_url": ""
+    }
+  ]
+}
