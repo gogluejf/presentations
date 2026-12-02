@@ -139,6 +139,8 @@ CSS = """
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* keep anchored sections clear of the sticky header when scrolling to them */
+section[id], .promo-section { scroll-margin-top: 90px; }
 body {
   background: var(--bg); color: var(--text);
   font-family: var(--font); font-size: 17px; line-height: 1.65;
