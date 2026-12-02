@@ -576,7 +576,7 @@ def render_event(e, profile):
         if e["url"]:
             buttons.append(f'<a class="btn btn-ghost" href="{esc(e["url"])}" target="_blank" rel="noopener">Event page ↗</a>')
         if e["has_deck"]:
-            buttons.append(f'<a class="btn btn-ghost" href="../talks/{e["id"]}/deck/" target="_blank" rel="noopener">View in browser ↗</a>')
+            buttons.append(f'<a class="btn btn-ghost" href="../talks/{e["id"]}/deck/index.html" target="_blank" rel="noopener">View in browser ↗</a>')
         if e["has_pdf"]:
             buttons.append(f'<a class="btn btn-primary" href="../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
         cta = " ".join(buttons)
