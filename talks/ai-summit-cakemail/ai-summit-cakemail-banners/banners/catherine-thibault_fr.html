@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>Catherine Thibault — Sommet IA Cakemail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum-deep: #24002A;
+    --plum: #69006E;
+    --orange: #FF7B14;
+    --lilac: #F5ECF6;
+    --lilac-ink: #C9A9CE;
+    --ink: #2A0030;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1a; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: var(--display); -webkit-font-smoothing: antialiased; }
+  .card {
+    width: 1200px; height: 1200px;
+    background: var(--plum-deep); color: var(--lilac);
+    position: relative; overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 90% 70% at 75% 0%, rgba(105, 0, 110, .6), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 0% 100%, rgba(255, 123, 20, .14), transparent 60%);
+    pointer-events: none;
+  }
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 48px 64px 0; }
+  .kicker {
+    position: absolute; top: 48px; right: 64px;
+    font-family: "IBM Plex Mono", monospace; font-weight: 500;
+    font-size: 20px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--orange); line-height: 1.9;
+    text-align: right; white-space: nowrap;
+  }
+  h1 {
+    font-size: 84px; font-weight: 800; font-stretch: 75%;
+    line-height: .9; letter-spacing: -.02em; color: var(--lilac);
+    white-space: nowrap;
+  }
+  h1 small {
+    display: block; margin-top: .4em;
+    font-size: 34px; font-weight: 400; font-stretch: 100%; letter-spacing: 0;
+    line-height: 1.2; color: var(--lilac-ink);
+  }
+  .when {
+    margin-top: 40px;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 38px;
+    border-left: 3px solid var(--orange);
+    padding-left: 26px;
+  }
+  .when .date { font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--orange); }
+  .when .time, .when .where { font-size: 25px; color: var(--lilac-ink); }
+  /* ---------- Speaker ---------- */
+  .talk {
+    position: relative;
+    margin: 40px 0 0;
+    background: var(--lilac); color: var(--ink);
+    padding: 56px 72px;
+    display: grid; grid-template-columns: 210px 1fr; gap: 48px; align-items: center;
+  }
+  .photo {
+    width: 210px; height: 210px; aspect-ratio: 1; object-fit: cover;
+    border-radius: 50%; background: rgba(42, 0, 48, .08);
+    box-shadow: 0 0 0 5px var(--orange);
+  }
+  .talk .name { font-size: 38px; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+  .talk .role { margin-top: 8px; font-size: 21px; color: var(--plum); font-weight: 500; }
+  .talk .title {
+    margin-top: 18px; padding-left: 16px; border-left: 4px solid var(--orange);
+    font-size: 36px; font-weight: 650; line-height: 1.15; letter-spacing: -.005em;
+  }
+  .talk .desc { margin-top: 16px; font-size: 30px; line-height: 1.5; max-width: 46ch; color: rgba(42, 0, 48, .8); }
+  /* ---------- CTA ---------- */
+  .cta {
+    position: relative;
+    background: var(--orange); color: var(--plum-deep);
+    padding: 28px 64px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .cta .addr { font-family: "IBM Plex Mono", monospace; font-size: 34px; font-weight: 500; line-height: 1.4; }
+  .cta .btn {
+    background: var(--plum-deep); color: #fff; white-space: nowrap;
+    padding: 24px 40px; font-size: 24px;
+    border-radius: 14px; text-decoration: none;
+    font-family: var(--display); font-weight: 700; letter-spacing: .01em;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hero">
+    <p class="kicker">Cakemail<br>Yapla<br>Montréal</p>
+    <h1>Sommet IA Cakemail<small>Le premier, présenté avec Yapla.</small></h1>
+    <div class="when">
+      <span class="date">Vendredi, le 11 décembre 2026</span>
+      <span class="time">13 h à 16 h</span>
+      <span class="where">Yapla, 6415 rue des Écores #2, Montréal</span>
+    </div>
+  </div>
+  <div class="talk">
+    <img class="photo" src="file:///home/goglue/Documents/presentations/talks/ai-summit/assets/speakers/catherine.jpg" alt="Catherine Thibault">
+    <div>
+      <p class="name">Catherine Thibault</p>
+      <p class="role">Yapla, SaaS et transformation numérique</p>
+      <p class="title">Power user, pas dev : où j’en suis avec l’IA</p>
+      <p class="desc">J’ai intégré l’IA à mon travail pour croître sur deux marchés au Canada : acquérir, activer, limiter le churn. Aujourd’hui, une équipe d’agents mesure mes résultats, produit mes tâches les plus chronophages et prépare mes décisions. Elle ne me remplace pas : elle décuple mon impact.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <span class="addr">ai-summit.cakemail.com</span>
+    <a class="btn" href="https://ai-summit.cakemail.com/">Réservez votre place</a>
+  </div>
+</div>
+</body>
+</html>

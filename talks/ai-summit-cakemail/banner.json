@@ -1,0 +1,115 @@
+{
+  "event": {
+    "title_en": "Cakemail AI Summit",
+    "title_fr": "Sommet IA Cakemail",
+    "tagline_en": "The first one, hosted with Yapla.",
+    "tagline_fr": "Le premier, présenté avec Yapla.",
+    "date_en": "Friday, December 11, 2026",
+    "date_fr": "Vendredi, le 11 décembre 2026",
+    "time_en": "1 p.m. to 4 p.m.",
+    "time_fr": "13 h à 16 h",
+    "where_en": "Yapla, 6415 Rue des Écores #2, Montréal",
+    "where_fr": "Yapla, 6415 rue des Écores #2, Montréal",
+    "cta_en": "Reserve a seat",
+    "cta_fr": "Réservez votre place",
+    "url": "ai-summit.cakemail.com"
+  },
+  "speakers": [
+    {
+      "id": "catherine-thibault",
+      "photo": "assets/speakers/catherine.jpg",
+      "en": {
+        "name": "Catherine Thibault",
+        "role": "Yapla, SaaS and digital transformation",
+        "title": "Power user, pas dev : où j’en suis avec l’IA",
+        "description": "I’ve built AI into my work to grow across two markets in Canada: acquiring, activating and keeping churn down. Today a team of agents measures my results, produces my most time-consuming tasks and prepares my decisions. It doesn’t replace me; it multiplies my impact."
+      },
+      "fr": {
+        "name": "Catherine Thibault",
+        "role": "Yapla, SaaS et transformation numérique",
+        "title": "Power user, pas dev : où j’en suis avec l’IA",
+        "description": "J’ai intégré l’IA à mon travail pour croître sur deux marchés au Canada : acquérir, activer, limiter le churn. Aujourd’hui, une équipe d’agents mesure mes résultats, produit mes tâches les plus chronophages et prépare mes décisions. Elle ne me remplace pas : elle décuple mon impact."
+      }
+    },
+    {
+      "id": "pascal-jarry",
+      "photo": "assets/speakers/pascal.jpg",
+      "en": {
+        "name": "Pascal Jarry",
+        "role": "CEO and CTO, Yapla",
+        "title": "Talk title coming soon",
+        "description": ""
+      },
+      "fr": {
+        "name": "Pascal Jarry",
+        "role": "PDG et CTO, Yapla",
+        "title": "Titre de la conférence à venir",
+        "description": ""
+      }
+    },
+    {
+      "id": "jean-francois-rene",
+      "photo": "assets/speakers/jean-francois.jpg",
+      "en": {
+        "name": "Jean-François René",
+        "role": "Tech advisor, builder and CTO",
+        "title": "Your Harness Doesn’t Need to Be Smart",
+        "description": "Everyone customizes inside their AI harness, but the harness is the wrong place. I took a different approach: building my own minimal harness that orchestrates my OS environment and rethinking how I seamlessly interact with AI agents without ever leaving my workflows. Local models, real speed, minimal token consumption. Invisible by design. 95% of what I build today runs on my own hardware."
+      },
+      "fr": {
+        "name": "Jean-François René",
+        "role": "Conseiller techno, bâtisseur et CTO",
+        "title": "Your Harness Doesn’t Need to Be Smart",
+        "description": "Tout le monde personnalise l’intérieur de son harnais d’IA, mais le harnais n’est pas le bon endroit. J’ai pris une autre approche : bâtir mon propre harnais minimal, qui orchestre mon environnement système, et repenser ma façon d’interagir avec les agents IA sans jamais quitter mes flux de travail. Modèles locaux, vraie vitesse, consommation de jetons minimale. Invisible par conception. 95 % de ce que je bâtis aujourd’hui tourne sur mon propre matériel."
+      }
+    },
+    {
+      "id": "guillaume-roy",
+      "photo": "assets/speakers/guillaume.jpg",
+      "en": {
+        "name": "Guillaume Roy",
+        "role": "CTO and VP Engineering, pragmatic AI",
+        "title": "Schrödinger’s Factory: Running Black Box Agents",
+        "description": "Your agent went off the rails, the tokens were wasted, and you had no choice but to hit the big red button. The instinct, and the industry’s default answer, is to add constraints: more guardrails, more limitations, and more human oversight. Yet that might just accelerate a vicious loop. What if the solution lies in the opposite direction: giving the agent more agency, not less?"
+      },
+      "fr": {
+        "name": "Guillaume Roy",
+        "role": "CTO et VP Ingénierie, IA pragmatique",
+        "title": "Schrödinger’s Factory: Running Black Box Agents",
+        "description": "Votre agent a déraillé, des jetons ont été gaspillés et vous avez dû appuyer sur le gros bouton rouge. Le réflexe, qui est aussi la réponse par défaut de l’industrie, consiste à resserrer les contraintes. On ajoute des garde-fous, on impose plus de limites et on renforce la supervision humaine. Pourtant, cette réaction pourrait alimenter un cercle vicieux. Et si la solution était dans la direction opposée : donner plus d’agence à l’agent, et non moins?"
+      }
+    },
+    {
+      "id": "francois-lane",
+      "photo": "assets/speakers/francois.jpg",
+      "en": {
+        "name": "François Lane",
+        "role": "CEO, Cakemail",
+        "title": "Des collègues sans corps : quand les agents IA rejoignent l’équipe",
+        "description": "At Cakemail, we’re starting to bring AI agents onto the team. They have a name, a mission and a place in Slack. We’ll share our first steps with these bodiless colleagues and the questions their arrival raises. What can we entrust them with? How much autonomy should they get? And who is accountable for them?"
+      },
+      "fr": {
+        "name": "François Lane",
+        "role": "PDG, Cakemail",
+        "title": "Des collègues sans corps : quand les agents IA rejoignent l’équipe",
+        "description": "Chez Cakemail, on commence à intégrer des agents IA à l’équipe. Ils ont un nom, une mission et une place dans Slack. On partagera nos premiers pas avec ces collègues sans corps et les questions que leur arrivée soulève. Que peut-on leur confier? Quelle autonomie leur donner? Et qui en assume la responsabilité?"
+      }
+    },
+    {
+      "id": "jonathan-belisle",
+      "photo": "assets/speakers/jonathan.jpg",
+      "en": {
+        "name": "Jonathan Belisle",
+        "role": "Agentic Transformation Coach, Paracosm",
+        "title": "Faire face au chaos sans perdre le vivant",
+        "description": "AI brings as much anxiety as promise. Jonathan shares a method for turning that chaos into a learning loop (sensing, relating, reasoning, learning) and for building agents governed by intention, without losing the human side of the work."
+      },
+      "fr": {
+        "name": "Jonathan Belisle",
+        "role": "Coach en transformation agentique, Paracosm",
+        "title": "Faire face au chaos sans perdre le vivant",
+        "description": "L’IA arrive avec autant d’anxiété que de promesses. Jonathan propose une méthode pour faire de ce chaos une boucle d’apprentissage (sentir, relier, raisonner, apprendre) et bâtir des agents gouvernés par l’intention, sans perdre le vivant."
+      }
+    }
+  ]
+}
