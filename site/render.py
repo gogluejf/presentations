@@ -351,8 +351,44 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
 .caption .caption-sign { font-family: var(--mono); font-size: 0.85rem; color: var(--orange-soft); margin-top: 18px; }
 .banners { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .banners.single { grid-template-columns: 1fr; }
-.banner { display: block; text-decoration: none; }
+.banners-label {
+  margin-top: 36px; font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--orange-soft);
+}
+.banner { display: block; text-decoration: none; cursor: zoom-in; }
 .banner img { width: 100%; max-width: 560px; aspect-ratio: 1/1; object-fit: cover; display: block; margin: 0 auto; border-radius: 12px; border: 1px solid var(--line-soft); transition: transform 0.2s, border-color 0.2s; }
+/* Meetup-format banners: full width, natural ratio (no crop) */
+.banner.wide img { max-width: none; aspect-ratio: 1672/941; object-fit: contain; }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200; display: none;
+  background: rgba(10, 6, 10, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 32px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%; max-height: 100%; border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6); cursor: default;
+}
+.lightbox .lb-close {
+  position: absolute; top: 18px; right: 22px; width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lightbox .lb-close:hover { border-color: var(--gold); color: var(--gold); }
+.lightbox .lb-bar {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 12px; align-items: center;
+}
+.lightbox .lb-bar a {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text); background: var(--surface); border: 1px solid var(--line);
+  padding: 10px 18px; border-radius: 999px; text-decoration: none;
+}
+.lightbox .lb-bar a:hover { border-color: var(--gold); color: var(--gold); }
 .banner:hover img { transform: scale(1.015); border-color: var(--line); }
 .banner .cap {
   margin-top: 10px; font-family: var(--mono); font-size: 0.72rem;
@@ -383,7 +419,40 @@ HEAD = """<!doctype html>
 
 
 def page(title, body):
-    return HEAD.format(title=esc(title), css=CSS) + body + "\n</body>\n</html>\n"
+    lightbox = """
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <img src="" alt="">
+  <div class="lb-bar"><a href="#" download>Download ↓</a></div>
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var img = lb.querySelector('img');
+  var dl = lb.querySelector('.lb-bar a');
+  function open(src) {
+    img.src = src; dl.href = src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    img.src = '';
+  }
+  document.querySelectorAll('a.banner').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(a.href);
+    });
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+"""
+    return HEAD.format(title=esc(title), css=CSS) + body + lightbox + "\n</body>\n</html>\n"
 
 
 # ── home ────────────────────────────────────────────────────────────────────
@@ -546,27 +615,31 @@ def render_event(e, profile):
 
 
 # ── TEMP: TechNoël community promo pages ───────────────────────────────────
-def _banner_block(prefix):
-    """Return HTML for a community's 2 personalized banners + the 2 generic ones."""
+def _banner_block(prefix, kind="social"):
+    """Return HTML for a community's banners of a given kind.
+
+    kind="social"  -> {prefix}_{lang}.png (1254x1254 social creative)
+    kind="meetup"  -> {prefix}_meetup_{lang}.png (Meetup-format event page banner)
+    """
     blocks = []
     items = []
-    for lang, cap in [("en", "English"), ("fr", "Français")]:
-        f = f"{prefix}_{lang}.png"
+    if kind == "social":
+        files = [f"{prefix}_{lang}.png" for lang in ("en", "fr")]
+        size_cap = "1254×1254"
+    else:
+        files = [f"{prefix}_meetup_{lang}.png" for lang in ("en", "fr")]
+        size_cap = "Meetup format"
+    for f in files:
         if (TECHNOEL_DIR / f).exists():
-            items.append((f, cap))
-    for lang, cap in [("en", "Event — English"), ("fr", "Événement — Français")]:
-        f = f"All_communities_banner_{lang}.png"
-        if (TECHNOEL_DIR / f).exists():
-            items.append((f, cap))
-    for f, cap in items:
-        rel = str((TECHNOEL_DIR / f).relative_to(ROOT))
-        # serve the real file (not inlined) so it can be downloaded at full res
-        out_rel = f"assets/{f}"
-        blocks.append(
-            f'<a class="banner" href="{out_rel}" download>'
-            f'<img src="{data_uri(rel)}" alt="{esc(cap)}">'
-            f'<div class="cap">{esc(cap)} · 1254×1254 · click to download</div></a>'
-        )
+            rel = str((TECHNOEL_DIR / f).relative_to(ROOT))
+            out_rel = f"assets/{f}"
+            cap = "English" if f.endswith("_en.png") else "Français"
+            wide = ' wide' if kind == "meetup" else ''
+            blocks.append(
+                f'<a class="banner{wide}" href="{out_rel}">'
+                f'<img src="{data_uri(rel)}" alt="{esc(cap)}">'
+                f'<div class="cap">{esc(cap)} · {size_cap} · click to view</div></a>'
+            )
     single = ' single' if len(blocks) <= 1 else ''
     return f'<div class="banners{single}">{"".join(blocks)}</div>'
 
@@ -673,7 +746,10 @@ def render_technoel_community(data, comm):
     <ul class="promo-list">
       <li><strong>Suggestion:</strong> post on your community page and on your <strong>personal LinkedIn</strong>. Two posts, twice the reach.</li>
     </ul>
-    {_banner_block(prefix)}
+    <div class="banners-label">Social networks</div>
+    {_banner_block(prefix, "social")}
+    <div class="banners-label">Event page (Meetup format)</div>
+    {_banner_block(prefix, "meetup")}
   </section>
 
   <section class="promo-section" id="caption">
