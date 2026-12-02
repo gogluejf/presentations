@@ -336,6 +336,13 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
   display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px;
   text-transform: uppercase; color: var(--orange-soft); margin-bottom: 12px;
 }
+.caption a, .promo-list a.inline-link { color: var(--gold); text-decoration: underline; }
+.caption a:hover, .promo-list a.inline-link:hover { color: var(--orange-soft); }
+.caption-note {
+  margin-top: 16px; padding: 12px 14px; background: rgba(255, 183, 3, 0.08);
+  border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+  font-size: 0.95rem; line-height: 1.6; color: var(--text);
+}
 .caption p { font-size: 1.08rem; line-height: 1.7; color: var(--text); margin-bottom: 14px; }
 .caption p:last-child { margin-bottom: 0; }
 .caption .caption-sign { font-family: var(--mono); font-size: 0.85rem; color: var(--orange-soft); margin-top: 18px; }
@@ -609,8 +616,8 @@ def render_technoel_community(data, comm):
     first_name = esc(contact.split()[0]) if contact else "there"
     tickets_en = ev.get("tickets_en", "")
     tickets_fr = ev.get("tickets_fr", "")
-    caption_en = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption_en", []))
-    caption_fr = "".join(f"<p>{esc(p)}</p>" for p in data.get("caption_fr", []))
+    caption_en = "".join(f"<p>{esc(p.format(community=name))}</p>" for p in data.get("caption_en", []))
+    caption_fr = "".join(f"<p>{esc(p.format(community=name))}</p>" for p in data.get("caption_fr", []))
     audience = esc(data.get("audience", ""))
     venue_name = esc(ev.get("venue_name", ""))
     venue_addr = esc(ev.get("venue_address", ""))
@@ -659,7 +666,7 @@ def render_technoel_community(data, comm):
     <h2>Share on social</h2>
     <p class="promo-lead">Post the creative on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. Each banner is <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so it drops straight into a feed. Click any banner to download the full-resolution file.</p>
     <ul class="promo-list">
-      <li><strong>Suggestion:</strong> post on your community page and on your <strong>personal LinkedIn</strong> — two posts, twice the reach.</li>
+      <li><strong>Suggestion:</strong> post on your community page and on your <strong>personal LinkedIn</strong>. Two posts, twice the reach.</li>
     </ul>
     {_banner_block(prefix)}
   </section>
@@ -670,11 +677,13 @@ def render_technoel_community(data, comm):
       <blockquote class="caption">
         <span class="cap-lang">English</span>
         {caption_en}
+        <p class="caption-note">Seats are limited. Visit <a href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a> to reserve your spot.</p>
         <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
       </blockquote>
       <blockquote class="caption">
         <span class="cap-lang">Français</span>
         {caption_fr}
+        <p class="caption-note">Places limitées. Visitez <a href="{esc(tickets_fr)}" target="_blank" rel="noopener">{esc(tickets_fr)}</a> pour réserver votre place.</p>
         <p class="caption-sign">— {name} est fier de faire partie de cette soirée. 🎄</p>
       </blockquote>
     </div>
@@ -685,7 +694,7 @@ def render_technoel_community(data, comm):
     <p class="promo-lead">List Tech Noël on your own <strong>Luma</strong> or <strong>Meetup</strong> page so your members can find it where they already look. A few things to include:</p>
     <ul class="promo-list">
       <li><strong>Use the banner</strong> from above as the event image — it's sized for social and reads well in a feed.</li>
-      <li><strong>Link the official ticket page</strong> in your description. Getting people to grab a ticket matters most — every dollar goes to the Centraide donation.</li>
+      <li><strong>Link the official ticket page</strong> in your description: <a class="inline-link" href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a>. People must <strong>buy a ticket</strong> to reserve their spot. Subscribing to the Meetup/Luma event alone does not count. Every dollar goes to the Centraide donation.</li>
       <li><strong>Mention it's limited to {capacity} seats</strong> — space at {venue_name} is capped, so early sign-ups fill up fast.</li>
       <li><strong>Copy the suggested caption</strong> from above so the message stays consistent across all partners.</li>
     </ul>
