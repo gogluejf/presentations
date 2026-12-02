@@ -573,5 +573,16 @@
       "file": "assets/images/qr-linkedin.png",
       "type": "provided"
     }
+  },
+  "meta": {
+    "marketing": {
+      "message": "Everyone customizes inside their AI harness, but the harness is the wrong place. See a minimal harness that orchestrates the OS itself — local models, real speed, invisible by design. 95% of what I build today runs on my own hardware.",
+      "event": {
+        "name": "Terra Agentika",
+        "date": "2026-11-27",
+        "place": "1265 Rue Berri, Montréal, QC",
+        "url": "https://luma.com/fmgwo04a"
+      }
+    }
   }
 }

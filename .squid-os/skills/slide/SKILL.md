@@ -22,7 +22,14 @@ slide.py layouts                        # no --talk needed
 
 Common flags (all layouts): `--title "..."`, `--ai-notes "..."`.
 
-**Chrome assets** — `slide.py init` instantiates the engine chrome set (`engine/template-deck/images/`) into every new talk: `squid-mark` (footer), `squid-logo` (cover default), `jf-avatar-crop` (bio avatar default), `qr-linkedin` (bio QR default). Cover/bio use them automatically — pass `--image`/`--qr` only to override.
+**Central profile assets** — `slide.py init` copies the whole `profile/assets/` set into every new talk: `squid-mark` (footer), `squid-logo` (cover default), `jf-avatar-crop` (bio avatar default), `qr-linkedin` (bio QR default), plus the project art (`squid-os`, `rig-stack`, `run-n-gun`). `profile/assets/` is the single source of truth for brand imagery — `engine/template-deck/images/` is retired as a source. Pass `--image`/`--qr` only to override.
+
+**Standard opener (slides 1-3)** — `init` creates the three-slide opener directly from the central profile, so speaker identity is NEVER stored in talk.json:
+- **Slide 1 (cover):** the talk title + `squid-logo`. Optional `--subtext` for the dim line (e.g. `[Local AI|gold] · Event 2026`).
+- **Slide 2 (bio):** name, role lines, headline, avatar + LinkedIn QR — all read live from `profile/profile.json`.
+- **Slide 3 (columns, "What I'm building now"):** one column per project from `profile/projects.json` (image + subtext); the images are already in the talk because the whole profile asset set was copied at init.
+
+Edit these like any other slide after init (title, notes, subtext) — but don't retype the bio; if the profile changes, edit the profile and re-init a NEW talk.
 
 | Layout | Flags |
 |--------|-------|

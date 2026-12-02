@@ -1,0 +1,128 @@
+{
+  "title": "Your Harness Doesn't Need to Be Smart",
+  "slides": [
+    {
+      "id": 1,
+      "layout": "cover",
+      "content": {
+        "title": "Your Harness Doesn't Need to Be Smart",
+        "image": "squid-logo",
+        "subtext": "[Local AI|gold] · Cakemail AI Summit 2026"
+      },
+      "title": "Your Harness Doesn't Need to Be Smart",
+      "notes": [
+        "Title + name on screen",
+        "No speech, let it land for 5 seconds"
+      ]
+    },
+    {
+      "id": 2,
+      "layout": "bio",
+      "content": {
+        "name": "JF René",
+        "items": [
+          "Tech Advisor",
+          "Former CTO",
+          "Builder",
+          "Entrepreneur",
+          "OSS Enthusiast",
+          "UX OCD"
+        ],
+        "image": "jf-avatar-crop",
+        "qr": "qr-linkedin"
+      },
+      "title": "I'm an ex-CTO, a builder and I'm obsessed with UX",
+      "notes": [
+        "Ex-CTO",
+        "Builder and serial entrepreneur",
+        "ADHD and obsessed with UX"
+      ]
+    },
+    {
+      "id": 3,
+      "layout": "columns",
+      "content": {
+        "columns": [
+          {
+            "content": {
+              "type": "image",
+              "image": "rig-stack",
+              "subtext": "I built an inference server to empower my OS with local AI"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "squid-os",
+              "subtext": "The harness, how I control my OS"
+            }
+          },
+          {
+            "content": {
+              "type": "image",
+              "image": "run-n-gun",
+              "subtext": "A game I'm building to prove it works"
+            }
+          }
+        ],
+        "width": "80%"
+      },
+      "title": "What I'm building now",
+      "notes": [
+        "I am deep in AI local",
+        "Rig Stack — Local inference server",
+        "Squid-OS — The harness that controls your OS",
+        "Run N Gun — A game to prove it works"
+      ]
+    }
+  ],
+  "assets": {
+    "jf-avatar-crop": {
+      "file": "assets/images/jf-avatar-crop.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "qr-linkedin": {
+      "file": "assets/images/qr-linkedin.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "rig-stack": {
+      "file": "assets/images/rig-stack.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "run-n-gun": {
+      "file": "assets/images/run-n-gun.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-logo": {
+      "file": "assets/images/squid-logo.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-mark": {
+      "file": "assets/images/squid-mark.png",
+      "prompt": "",
+      "type": "provided"
+    },
+    "squid-os": {
+      "file": "assets/images/squid-os.png",
+      "prompt": "",
+      "type": "provided"
+    }
+  },
+  "meta": {
+    "marketing": {
+      "message": "Everyone customizes inside their AI harness, but the harness is the wrong place. I took a different approach: building my own minimal harness that orchestrates my OS environment — local models, real speed, minimal token consumption. Invisible by design. 95% of what I build today runs on my own hardware.",
+      "event": {
+        "name": "Cakemail AI Summit",
+        "date": "2026-12-11",
+        "place": "Yapla, 6415 Rue des Écores #2, Montréal",
+        "host": "Cakemail × Yapla",
+        "url": "https://ai-summit.cakemail.com/"
+      }
+    }
+  }
+}

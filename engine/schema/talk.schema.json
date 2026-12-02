@@ -19,33 +19,10 @@
     },
     "meta": {
       "type": "object",
-      "description": "Deck-level metadata (bio, logo, final slide).",
+      "description": "Talk-level metadata from the draft (audience, goal, core message, demo strategy, marketing block).",
       "properties": {
         "logo": {
           "type": "string"
-        },
-        "bio": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string"
-            },
-            "items": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "image": {
-              "type": "string"
-            },
-            "qr": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "name"
-          ]
         },
         "final": {
           "type": "object",
@@ -57,6 +34,56 @@
               "type": "string"
             }
           }
+        },
+        "audience": {
+          "type": "string",
+          "description": "Who the talk is for (from draft meta)."
+        },
+        "goal": {
+          "type": "string",
+          "description": "What they should feel/think/do after (from draft meta)."
+        },
+        "core_message": {
+          "type": "string",
+          "description": "The one-sentence spine (from draft meta)."
+        },
+        "demo_strategy": {
+          "type": "string",
+          "description": "Which claims need live proof (from draft meta)."
+        },
+        "marketing": {
+          "type": "object",
+          "description": "External-facing marketing block consumed by the mini website event page and banners.",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "2-3 sentence hook, audience POV."
+            },
+            "event": {
+              "type": "object",
+              "description": "Event context, if the talk belongs to an event.",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "place": {
+                  "type": "string"
+                },
+                "host": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "message"
+          ]
         }
       }
     },
@@ -69,7 +96,7 @@
     },
     "assets": {
       "type": "object",
-      "description": "Asset registry: ID → {file, type, prompt, bg}. Single source of truth for all images. ID convention: <first-slide-id>-<name> (named after the FIRST slide using it; assets may be reused by later slides).",
+      "description": "Asset registry: ID \u2192 {file, type, prompt, bg}. Single source of truth for all images. ID convention: <first-slide-id>-<name> (named after the FIRST slide using it; assets may be reused by later slides).",
       "additionalProperties": {
         "type": "object",
         "required": [
@@ -90,7 +117,7 @@
               "ai-image",
               "provided"
             ],
-            "description": "How this asset is produced: qr (@skill:qr-code) · svg (hand-built, design system) · screenshot (HTML widget captured) · ai-image (AI generation via image_gen.py) · provided (user-supplied file, e.g. photos/avatars)"
+            "description": "How this asset is produced: qr (@skill:qr-code) \u00b7 svg (hand-built, design system) \u00b7 screenshot (HTML widget captured) \u00b7 ai-image (AI generation via image_gen.py) \u00b7 provided (user-supplied file, e.g. photos/avatars)"
           },
           "prompt": {
             "type": "string",
@@ -101,7 +128,7 @@
               "alpha",
               "theme"
             ],
-            "description": "Background handling: alpha = transparent PNG (no gradient needed) · theme = design-system background color baked in"
+            "description": "Background handling: alpha = transparent PNG (no gradient needed) \u00b7 theme = design-system background color baked in"
           },
           "refs": {
             "type": "array",

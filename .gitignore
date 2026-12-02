@@ -3,3 +3,8 @@ talks/*/deck/
 *.pyc
 talks/*/draft.html
 talks/*/draft/data/
+
+# generated output (disposable — regenerate with the renderers)
+site/out/
+talks/*/deck/
+*.zip

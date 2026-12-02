@@ -81,9 +81,9 @@ def cmd_set_meta(args):
         lines = body.split("\n")
         replaced = False
         # Match the field label case-insensitively (template may use "Audience:" vs "audience:")
-        field_label = field.replace("_", " ")  # core_message → core message
+        field_label = field.replace("_", " ")
         for i, line in enumerate(lines):
-            m = re.match(r"^(\- \*\*)(.{0,30}?)(:\*\*) (.*)$", line)
+            m = re.match(r"^(\- \*\*)(.{0,40}?)(:\*\*) (.*)$", line)
             if m and m.group(2).strip().lower() == field_label.lower():
                 lines[i] = f"- **{m.group(2).strip()}:** {args.value}"
                 replaced = True
@@ -274,11 +274,9 @@ def cmd_validate(args):
     # Check meta fields present (case-insensitive label match)
     for field in META_FIELDS:
         field_label = field.replace("_", " ")
-        if not re.search(rf"^\- \*\*.{{0,30}}?\*\* [^ ]", text, re.MULTILINE):
-            pass  # fallback below
         found = False
         for line in text.split("\n"):
-            m = re.match(r"^(\- \*\*)(.{0,30}?)(:\*\*) (.+)$", line)
+            m = re.match(r"^(\- \*\*)(.{0,40}?)(:\*\*) (.+)$", line)
             if m and m.group(2).strip().lower() == field_label.lower() and m.group(4).strip():
                 found = True
                 break

@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""Squid-OS on the Road — static site renderer.
+
+Reads profile/ + talks/*/talk.json and writes a disposable static site to out/.
+Never hand-edit out/ — change the source data, re-run this script.
+
+Usage:
+    python3 site/render.py            # full render
+    python3 site/render.py --check    # report what would render, write nothing
+"""
+import argparse
+import base64
+import datetime as dt
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(__file__).resolve().parent / "out"
+TODAY = dt.date.today().isoformat()
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def data_uri(rel_path: str) -> str:
+    """Inline a repo asset as a base64 data URI — the site is fully self-contained, no server, works from file:// anywhere."""
+    p = ROOT / rel_path
+    if not p.exists():
+        print(f"warning: asset missing: {rel_path}", file=sys.stderr)
+        return ""
+    b64 = base64.b64encode(p.read_bytes()).decode()
+    mime = "image/png" if p.suffix == ".png" else "image/jpeg"
+    return f"data:{mime};base64,{b64}"
+
+
+# ── data ────────────────────────────────────────────────────────────────────
+
+def load_profile():
+    p = ROOT / "profile" / "profile.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def load_projects():
+    p = ROOT / "profile" / "projects.json"
+    return json.loads(p.read_text()).get("projects", []) if p.exists() else []
+
+
+def load_events():
+    events = []
+    for tj_path in sorted((ROOT / "talks").glob("*/talk.json")):
+        talk_dir = tj_path.parent
+        data = json.loads(tj_path.read_text())
+        m = (data.get("meta") or {}).get("marketing") or {}
+        msg = m.get("message", "").strip()
+        ev = m.get("event") or {}
+        date = ev.get("date", "")
+        if not msg and not date:
+            continue  # no marketing block → not an event page yet
+        deck = talk_dir / "deck" / "index.html"
+        pdf = talk_dir / "deck" / f"{talk_dir.name}.pdf"
+        events.append({
+            "id": talk_dir.name,
+            "title": data.get("title", talk_dir.name),
+            "message": msg,
+            "name": ev.get("name", ""),
+            "date": date,
+            "place": ev.get("place", ""),
+            "host": ev.get("host", ""),
+            "url": ev.get("url", ""),
+            "upcoming": bool(date) and date >= TODAY,
+            "has_deck": deck.exists(),
+            "has_pdf": pdf.exists(),
+            "pdf_name": f"{talk_dir.name}.pdf" if pdf.exists() else "",
+        })
+    events.sort(key=lambda e: e["date"] or "9999", reverse=True)
+    return events
+
+
+# ── css ─────────────────────────────────────────────────────────────────────
+
+CSS = """
+/* event cards: one per row, horizontal, big date on the right */
+.event { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: center; }
+.event > * { grid-column: 1; }
+.event .date { grid-column: 2; grid-row: 1 / span 4; font-size: 1.5rem; letter-spacing: 1px; }
+@media (max-width: 760px) {
+  .event { grid-template-columns: 1fr; }
+  .event .date { grid-column: 1; grid-row: auto; order: -1; }
+}
+
+/* ── Squid-OS design system (locked from squid-os/website + deck design-system.md) ── */
+:root {
+  --bg: #352830;
+  --bg-deep: #241a20;
+  --bg-deeper: #1a1018;
+  --surface: #2a1f28;
+  --card: #3e2f38;
+  --gold: #f0c040;
+  --gold-dim: #b8922a;
+  --orange: #f08912;
+  --orange-soft: #f5a623;
+  --text: #f4e8e0;
+  --text-dim: #a89aa2;
+  --line: rgba(240, 192, 64, 0.14);
+  --line-soft: rgba(240, 192, 64, 0.08);
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 17px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--orange-soft); }
+.wrap { width: min(1000px, calc(100vw - 48px)); margin: 0 auto; }
+
+/* header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(42, 31, 40, 0.82);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; }
+.brand img { height: 34px; width: auto; }
+.site-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.site-nav a { color: var(--text-dim); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+.site-nav a:hover { color: var(--gold); text-decoration: none; }
+
+/* hero */
+.hero { padding: 84px 0 64px; display: grid; grid-template-columns: 150px 1fr; gap: 44px; align-items: center; }
+.avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--orange), var(--shadow); }
+.kicker {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--orange-soft); margin-bottom: 12px;
+}
+h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; color: var(--text); }
+.headline { margin-top: 12px; font-size: 1.08rem; color: var(--text-dim); max-width: 48ch; }
+.roles { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.roles span {
+  font-family: var(--mono); font-size: 0.8rem;
+  padding: 7px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+
+/* sections */
+.section { padding: 72px 0; }
+.section.alt { background: var(--bg-deep); }
+.section h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--gold); margin-bottom: 18px; letter-spacing: -0.5px; }
+.lead { font-size: 1.08rem; color: var(--text-dim); max-width: 560px; margin-bottom: 18px; }
+.prose { max-width: 640px; }
+.prose p { color: var(--text-dim); font-size: 1.02rem; margin-bottom: 16px; }
+.prose p strong { color: var(--text); }
+
+/* projects */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line-soft);
+  border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--line); }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+.card .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { color: var(--gold); font-size: 1.15rem; }
+.card .tag { font-size: 0.88rem; color: var(--orange-soft); font-weight: 600; }
+.card p { font-size: 0.92rem; color: var(--text-dim); flex: 1; }
+.card a.repo { font-family: var(--mono); font-size: 0.8rem; }
+
+/* events */
+.events-label {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin: 34px 0 16px;
+}
+.events-label.up { color: var(--orange-soft); }
+.events-label.past { color: var(--text-dim); }
+.events { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.event {
+  display: block; background: var(--surface);
+  border: 1px solid var(--line-soft); border-radius: 16px;
+  padding: 22px 24px; transition: transform 0.25s, border-color 0.25s;
+}
+.event:hover { transform: translateY(-4px); border-color: var(--line); text-decoration: none; }
+.event .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.event h3 { font-size: 1.05rem; color: var(--text); }
+.event .date {
+  font-family: var(--mono); font-size: 1rem; font-weight: 700;
+  color: var(--gold); white-space: nowrap; letter-spacing: 0.5px;
+}
+.site-nav a.li img { height: 22px; width: 22px; border-radius: 6px; display: block; transition: transform 0.2s; }
+.site-nav a.li:hover img { transform: scale(1.1); }
+.site-footer .li-sm { height: 16px; width: 16px; vertical-align: -3px; border-radius: 4px; opacity: 0.85; }
+.site-footer a:hover .li-sm { opacity: 1; }
+.event .ev-name {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--orange-soft); margin-bottom: 8px;
+}
+.event .where { margin-top: 6px; font-size: 0.88rem; color: var(--text-dim); }
+.event .msg { margin-top: 12px; font-size: 0.9rem; color: var(--text-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.badge {
+  display: inline-block; margin-top: 14px;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 999px;
+}
+.badge.up { background: linear-gradient(135deg, var(--gold), var(--orange)); color: var(--bg-deeper); font-weight: 700; }
+.badge.past { border: 1px solid var(--line); color: var(--text-dim); }
+.empty { color: var(--text-dim); font-size: 0.95rem; }
+
+/* buttons */
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: var(--radius);
+  font-size: 0.92rem; font-weight: 700; letter-spacing: 0.4px; cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+  color: var(--bg-deeper); box-shadow: 0 4px 18px rgba(240, 137, 18, 0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(240, 137, 18, 0.4); color: var(--bg-deeper); text-decoration: none; }
+.btn-ghost { border-color: var(--gold-dim); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: var(--gold); background: rgba(240, 192, 64, 0.08); color: var(--text); text-decoration: none; }
+
+/* event page */
+.ev-head { padding: 72px 0 40px; }
+.ev-head h1 { max-width: 24ch; }
+.ev-meta { margin-top: 30px; display: grid; gap: 12px; max-width: 540px; }
+.ev-meta .row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; font-size: 1rem; }
+.ev-meta .k { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-soft); padding-top: 4px; }
+.ev-desc { padding: 36px 0 72px; }
+.ev-desc .prose p { font-size: 1.12rem; line-height: 1.7; }
+.cta-row { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+.back { display: inline-block; margin-bottom: 30px; font-size: 0.88rem; color: var(--text-dim); }
+.back:hover { color: var(--gold); text-decoration: none; }
+
+/* footer */
+.site-footer { background: var(--bg-deeper); border-top: 1px solid var(--line-soft); padding: 44px 0 30px; }
+.site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.site-footer img { height: 26px; opacity: 0.8; }
+.site-footer span { color: var(--text-dim); font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .cards, .events { grid-template-columns: 1fr; }
+}
+"""
+
+HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>{css}</style>
+</head>
+<body>
+"""
+
+
+def page(title, body):
+    return HEAD.format(title=esc(title), css=CSS) + body + "\n</body>\n</html>\n"
+
+
+# ── home ────────────────────────────────────────────────────────────────────
+
+def fmt_date(iso):
+    if not iso:
+        return ""
+    try:
+        return dt.date.fromisoformat(iso).strftime("%b %d, %Y")
+    except ValueError:
+        return iso
+
+
+def event_card(e):
+    badge = '<span class="badge up">Upcoming</span>' if e["upcoming"] else '<span class="badge past">Past</span>'
+    where = " · ".join(x for x in [e["place"], e["host"]] if x)
+    ev_name = f'<div class="ev-name">{esc(e["name"])}</div>' if e["name"] else ""
+    return f"""<a class="event" href="events/{e["id"]}.html">
+  {ev_name}
+  <div class="top"><h3>{esc(e["title"])}</h3><span class="date">{esc(fmt_date(e["date"]))}</span></div>
+  <div class="where">{esc(where)}</div>
+  <div class="msg">{esc(e["message"])}</div>
+  {badge}
+</a>"""
+
+
+def render_home(profile, projects, events):
+    upcoming = [e for e in events if e["upcoming"]]
+    past = [e for e in events if not e["upcoming"]]
+    roles = "".join(f"<span>{esc(r)}</span>" for r in profile.get("role_lines", []))
+    proj_cards = ""
+    for p in projects:
+        repo = f'<a class="repo" href="{esc(p["repo"])}">{esc(p["repo"].replace("https://github.com/", "github.com/"))}</a>' if p.get("repo") else ""
+        proj_img = data_uri(p["image"])
+        proj_cards += f"""<div class="card">
+  <img src="{proj_img}" alt="{esc(p["name"])}">
+  <div class="body">
+    <h3>{esc(p["name"])}</h3>
+    <div class="tag">{esc(p.get("tagline",""))}</div>
+    <p>{esc(p.get("description",""))}</p>
+    {repo}
+  </div>
+</div>"""
+    bio_paras = "".join(f"<p>{esc(para.strip())}</p>" for para in profile.get("bio_long", "").split("\n\n") if para.strip())
+    logo_data = data_uri("profile/assets/squid-logo.png")
+    avatar_data = data_uri("profile/assets/jf-avatar-crop.png")
+    mark_data = data_uri("profile/assets/squid-mark.png")
+    li_data = data_uri("profile/assets/linkedin.png")
+    body = f"""
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <nav class="site-nav"><a href="#building">Building</a><a href="#road">On the road</a><a class="li" href="{esc(profile.get("linkedin","#"))}" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="{li_data}" alt="LinkedIn"></a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <img class="avatar" src="{avatar_data}" alt="{esc(profile.get("name",""))}">
+    <div>
+      <div class="kicker">Squid-OS on the Road</div>
+      <h1>{esc(profile.get("name",""))}</h1>
+      <div class="headline">{esc(profile.get("headline",""))}</div>
+      <div class="roles">{roles}</div>
+    </div>
+  </div>
+</div>
+
+<section class="section alt" id="story">
+  <div class="wrap">
+    <h2>The turn</h2>
+    <div class="prose">{bio_paras}</div>
+  </div>
+</section>
+
+<section class="section" id="building">
+  <div class="wrap">
+    <h2>Current projects</h2>
+    <div class="cards">{proj_cards}</div>
+  </div>
+</section>
+
+<section class="section alt" id="road">
+  <div class="wrap">
+    <h2>On the road</h2>
+    <div class="events-label up">Upcoming</div>
+    <div class="events">{''.join(event_card(e) for e in upcoming) if upcoming else '<div class="empty">Nothing scheduled yet.</div>'}</div>
+    <div class="events-label past">Past</div>
+    <div class="events">{''.join(event_card(e) for e in past) if past else '<div class="empty">No past events yet.</div>'}</div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>{esc(profile.get("name",""))} · {esc(profile.get("location",""))} · <a href="{esc(profile.get("linkedin","#"))}" target="_blank" rel="noopener"><img class="li-sm" src="{li_data}" alt="LinkedIn"></a></span>
+    <img src="{mark_data}" alt="">
+  </div>
+</footer>
+"""
+    return page("Squid-OS on the Road — " + profile.get("name", "JF René"), body)
+
+
+# ── event page ──────────────────────────────────────────────────────────────
+
+def render_event(e, profile):
+    meta_rows = ""
+    for k, v in [("Date", fmt_date(e["date"])), ("Place", e["place"]), ("Host", e["host"])]:
+        if v:
+            meta_rows += f'<div class="row"><div class="k">{k}</div><div>{esc(v)}</div></div>'
+    if e["upcoming"]:
+        cta = f'<a class="btn btn-primary" href="{esc(e["url"])}" target="_blank" rel="noopener">Reserve a seat →</a>' if e["url"] else ""
+    else:
+        buttons = []
+        if e["has_pdf"]:
+            buttons.append(f'<a class="btn btn-primary" href="../../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
+        if e["url"]:
+            buttons.append(f'<a class="btn btn-ghost" href="{esc(e["url"])}" target="_blank" rel="noopener">Event page ↗</a>')
+        cta = " ".join(buttons)
+    badge = "Upcoming" if e["upcoming"] else "Past"
+    logo_data = data_uri("profile/assets/squid-logo.png")
+    mark_data = data_uri("profile/assets/squid-mark.png")
+    li_data = data_uri("profile/assets/linkedin.png")
+    body = f"""
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <nav class="site-nav"><a href="../index.html">← All events</a><a class="li" href="{esc(profile.get("linkedin","#"))}" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="{li_data}" alt="LinkedIn"></a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="ev-head">
+    <div class="kicker">{esc(badge)} · {esc(e["name"] or "Talk")}</div>
+    <h1>{esc(e["title"])}</h1>
+    <div class="ev-meta">{meta_rows}</div>
+  </div>
+  <div class="ev-desc">
+    <div class="prose"><p>{esc(e["message"])}</p></div>
+    <div class="cta-row">{cta}</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Squid-OS on the Road</span>
+    <img src="{mark_data}" alt="">
+  </div>
+</footer>
+"""
+    return page(f'{e["name"] or e["title"]} — Squid-OS on the Road', body)
+
+
+# ── main ────────────────────────────────────────────────────────────────────
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="report only, write nothing")
+    args = ap.parse_args()
+
+    profile = load_profile()
+    projects = load_projects()
+    events = load_events()
+
+    print(f"profile: {profile.get('name','?')} · {len(projects)} projects · {len(events)} events")
+    for e in events:
+        flag = "UPCOMING" if e["upcoming"] else "past    "
+        extras = []
+        if e["has_pdf"]:
+            extras.append("pdf")
+        if e["url"]:
+            extras.append("url")
+        print(f"  [{flag}] {e['date'] or '????-??-??'}  {e['id']:22s} {' '.join(extras)}")
+
+    if args.check:
+        return
+
+    OUT.mkdir(exist_ok=True)
+    (OUT / "events").mkdir(exist_ok=True)
+    (OUT / "index.html").write_text(render_home(profile, projects, events))
+    print(f"wrote {OUT/'index.html'}")
+    for e in events:
+        p = OUT / "events" / f"{e['id']}.html"
+        p.write_text(render_event(e, profile))
+        print(f"wrote {p.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

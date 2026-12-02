@@ -182,13 +182,22 @@ def _content_cover(a):
     return c
 
 
+def _profile():
+    """Central profile — the single source of truth for speaker identity."""
+    path = ENGINE_DIR.parent / "profile" / "profile.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def _content_bio(a):
-    c = {"name": a.name or ""}
+    # Bio comes LIVE from the central profile — never stored per talk
+    prof = _profile()
+    c = {"name": a.name or prof.get("short_name") or prof.get("name", "")}
     if not c["name"]:
-        raise ValueError("bio: --name is required")
-    if getattr(a, "item", None):
-        c["items"] = a.item
-    # avatar + QR come from engine chrome by default; override if needed
+        raise ValueError("bio: --name is required (or add name to profile/profile.json)")
+    items = a.item or prof.get("role_lines") or []
+    if items:
+        c["items"] = items
+    # avatar + QR come from the central profile assets by default; override if needed
     c["image"] = a.image or "jf-avatar-crop"
     c["qr"] = a.qr or "qr-linkedin"
     return c
@@ -333,19 +342,57 @@ def cmd_init(args):
         print(f"Refusing to init: {talk_path} already exists", file=sys.stderr)
         sys.exit(1)
     data = tj.new_talk(args.title, duration=args.duration)
-    # Instantiate engine chrome assets (footer mark, cover logo, bio avatar)
+    # Instantiate chrome assets from the CENTRAL profile (single source of truth)
     import shutil
-    tpl_images = ENGINE_DIR / "template-deck" / "images"
+    profile_assets = ENGINE_DIR.parent / "profile" / "assets"
     img_dir = Path(args.talk) / "assets" / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     data["assets"] = {}
-    for f in sorted(tpl_images.iterdir()) if tpl_images.exists() else []:
-        if not f.is_file():
+    for f in sorted(profile_assets.iterdir()) if profile_assets.exists() else []:
+        if not f.is_file() or f.suffix.lower() not in (".png", ".jpg", ".jpeg", ".svg"):
             continue
         shutil.copy2(f, img_dir / f.name)
         aid = f.stem
         data["assets"][aid] = {"file": f"assets/images/{f.name}", "prompt": "", "type": "provided"}
         print(f"  + {aid} ({f.name})")
+
+    # ── Standard opener: slides 1-3 built from the central profile ──
+    prof = _profile()
+    projects = []
+    proj_path = ENGINE_DIR.parent / "profile" / "projects.json"
+    if proj_path.exists():
+        projects = json.loads(proj_path.read_text()).get("projects", [])
+
+    # Slide 1 — cover
+    cover = {"title": args.title, "image": "squid-logo"}
+    if args.subtext:
+        cover["subtext"] = args.subtext
+    data["slides"].append({"id": 1, "layout": "cover", "content": cover,
+                           "title": args.title,
+                           "notes": ["Title + name on screen", "No speech, let it land for 5 seconds"]})
+    print("  slide 1: cover")
+
+    # Slide 2 — bio (from profile.json)
+    bio = _content_bio(argparse.Namespace(name=None, item=None, image=None, qr=None))
+    data["slides"].append({"id": 2, "layout": "bio", "content": bio,
+                           "title": prof.get("headline", "About me"),
+                           "notes": ["Ex-CTO", "Builder and serial entrepreneur", "ADHD and obsessed with UX"]})
+    print("  slide 2: bio (from profile.json)")
+
+    # Slide 3 — what I'm building (columns from projects.json)
+    # Project images were already copied from profile/assets above — just reference them.
+    if projects:
+        cols = []
+        for p in projects[:3]:
+            img_id = p.get("slide_image", "").split("/")[-1].rsplit(".", 1)[0]
+            cols.append({"content": {"type": "image", "image": img_id,
+                                     "subtext": p.get("subtext", p.get("tagline", ""))}})
+        data["slides"].append({"id": 3, "layout": "columns",
+                               "content": {"columns": cols, "width": "80%"},
+                               "title": "What I'm building now",
+                               "notes": ["I am deep in AI local"] + [f"{p['name']} — {p.get('tagline','')}" for p in projects[:3]]})
+        print("  slide 3: what I'm building (from projects.json)")
+
     tj.save(args.talk, data)
     print(f"Initialized {talk_path} ({args.title!r})")
 
@@ -577,6 +624,7 @@ def _build_base_parser():
     p = sub.add_parser("init", help="Create a new empty talk.json")
     p.add_argument("--title", required=True)
     p.add_argument("--duration", type=int, help="Total talk duration in minutes")
+    p.add_argument("--subtext", default=None, help="Cover subtext line, e.g. [Local AI|gold] + event name/year")
 
     p = sub.add_parser("layouts", help="Show the layout reference table")
 

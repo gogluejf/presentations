@@ -67,6 +67,8 @@ Keep the tag set small. If a beat doesn't fit these five, it's `story` or `claim
 - **Core message:** If they remember ONE thing, what is it? (one sentence)
 - **Demo strategy:** Which claims need live proof? What breaks if we skip a demo?
 
+(External-facing marketing copy is NOT drafted here — @skill:marketing owns it and writes `talk.json meta.marketing`.)
+
 **Story Arc — the 5 beats are a GUIDE, not a strict structure:**
 Merge, split, reorder, delete beats as the story demands. The arc is what you CHECK against ("does this talk have a hook? does the problem escalate? is there proof?"), not a mold to pour into.
 
@@ -167,6 +169,7 @@ Locking is a **conversation**, not a deterministic script. The AI does the conve
    - `assets.py set-prompt --id sN-img1 --prompt ...` per visual line
    - `demos.py add-demo --slide N --name ...` for demo lines — then shape the verbatim prompts TOGETHER with the user (the draft's demo line is only the rough intent; prompt text is born here, never in the draft)
 5. AI confirms what was created + what to refine next
+6. **Meta → talk.json:** once meta is complete, the AI copies it into `talk.json` under `meta`: `audience`, `goal`, `core_message`, `demo_strategy`. Speaker identity (bio) is NOT copied — slides 1-3 are already built by init straight from `profile/profile.json` + `profile/projects.json`; there is no bio data in talk.json to drift. Marketing copy is NOT copied either — @skill:marketing owns `meta.marketing` and writes it via its own CLI. The draft stays the scratch space; talk.json carries the talk-level meta forward.
 
 **Rules for the proposal:**
 - Propose ONE layout with a one-line reason tied to the beat's *meaning* (not bullet count): "claim with two opposing sides → columns", "section break → title-rows", "single proof image → single-image"
@@ -213,6 +216,7 @@ There is no `lock` subcommand — this section IS the procedure. The AI has all 
 - **Goal:** <feel/think/do — pick ONE primary>
 - **Core message:** <one sentence>
 - **Demo strategy:** <which claims need live proof>
+- **Marketing message:** <2-3 sentences, audience POV — for the event page / social post / banner>
 
 ### Story Arc
 | Beat | Slides | Purpose |

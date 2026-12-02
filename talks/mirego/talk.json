@@ -1,5 +1,5 @@
 {
-  "title": "Squid-OS Mirego Presentation",
+  "title": "Local AI Changes Everything",
   "slides": [
     {
       "id": 1,
@@ -1407,6 +1407,18 @@
       "file": "assets/images/qr-rig-stack.png",
       "prompt": "",
       "type": "provided"
+    }
+  },
+  "meta": {
+    "marketing": {
+      "message": "Running a capable AI model locally used to mean major compromises. That is changing quickly — come see what becomes possible when the AI actually lives on your computer, and how the line between local and cloud starts to disappear.",
+      "event": {
+        "name": "Generative AI Montreal Meetup",
+        "date": "2026-09-08",
+        "place": "Bending Spoons, Montréal",
+        "host": "Generative AI Montreal Meetup",
+        "url": "https://www.meetup.com/generative-ai-montreal/events/316129457/"
+      }
     }
   }
 }

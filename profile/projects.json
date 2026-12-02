@@ -1,0 +1,34 @@
+{
+  "projects": [
+    {
+      "id": "rig-stack",
+      "name": "Rig Stack",
+      "tagline": "Local inference server",
+      "description": "A local inference server that serves dense local models on my own hardware \u2014 ~100ms TTFT, ~200 tok/s. The engine under everything: no cloud, no token tax, no waiting.",
+      "image": "profile/assets/rig-stack.png",
+      "repo": "https://github.com/gogluejf/rig-stack",
+      "slide_image": "profile/assets/rig-stack.png",
+      "subtext": "I built an inference server to empower my OS with local AI"
+    },
+    {
+      "id": "squid-os",
+      "name": "Squid-OS",
+      "tagline": "The harness that controls your OS",
+      "description": "A minimal AI harness that orchestrates the operating system instead of wrapping a chat window: local models, real speed, invisible by design. It sees the desktop, drives the keyboard and mouse, and works without ever leaving your workflow.",
+      "image": "profile/assets/squid-os.png",
+      "repo": "https://github.com/gogluejf/squid-os",
+      "slide_image": "profile/assets/squid-os.png",
+      "subtext": "The harness, how I control my OS"
+    },
+    {
+      "id": "run-n-gun",
+      "name": "Run N Gun",
+      "tagline": "A game to prove it works",
+      "description": "A top-down arcade shooter I'm building to prove local AI in the loop: a local model controls the character at real game speed. If the agent can keep up with the bullets, it can keep up with anything.",
+      "image": "profile/assets/run-n-gun.png",
+      "repo": null,
+      "slide_image": "profile/assets/run-n-gun.png",
+      "subtext": "A game I'm building to prove it works"
+    }
+  ]
+}
