@@ -508,7 +508,7 @@ def render_home(profile, projects, events):
     body = f"""
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <a class="brand" href="index.html"><img src="{logo_data}" alt="Squid-OS"></a>
     <nav class="site-nav"><a href="#building">Building</a><a href="#road">On the road</a><a class="li" href="{esc(profile.get("linkedin","#"))}" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="{li_data}" alt="LinkedIn"></a></nav>
   </div>
 </header>
@@ -587,7 +587,7 @@ def render_event(e, profile):
     body = f"""
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <a class="brand" href="../index.html"><img src="{logo_data}" alt="Squid-OS"></a>
     <nav class="site-nav"><a href="../index.html">← All events</a><a class="li" href="{esc(profile.get("linkedin","#"))}" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="{li_data}" alt="LinkedIn"></a></nav>
   </div>
 </header>
@@ -660,7 +660,7 @@ def render_technoel_index(data):
 
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <a class="brand" href="../index.html"><img src="{logo_data}" alt="Squid-OS"></a>
     <nav class="site-nav"><a href="../index.html">← Home</a></nav>
   </div>
 </header>
@@ -722,7 +722,204 @@ def render_technoel_community(data, comm):
 
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><img src="{logo_data}" alt="Squid-OS"></div>
+    <a class="brand" href="../index.html"><img src="{logo_data}" alt="Squid-OS"></a>
+    
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="comm-head">
+    <div class="kicker">Tech Noël · Partner kit</div>
+    <h1>Hey {first_name}!</h1>
+    <div class="comm-intro">
+      <p>Thank you for having <strong>{name}</strong> join the Tech Noël event.<br>Here's everything you need to promote the night on your own channels.</p>
+      <p class="intro-sign">— JF</p>
+    </div>
+    <div class="starter-kit">
+      <span class="sk-label">Starter kit</span>
+      <ol>
+        <li><a href="#share">Share on social</a></li>
+        <li><a href="#caption">Suggested social caption</a></li>
+        <li><a href="#luma">Create the event on your Luma / Meetup</a></li>
+        <li><a href="#tickets">Tickets &amp; venue info</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="promo-section" id="share">
+    <h2>Share on social</h2>
+    <p class="promo-lead">Post the creative on <strong>LinkedIn, Instagram, Facebook</strong>, and anywhere else your community gathers. Each banner is <strong>1254 × 1254 px</strong> — the standard LinkedIn post size, so it drops straight into a feed. Click any banner to download the full-resolution file.</p>
+    <ul class="promo-list">
+      <li><strong>Suggestion:</strong> post on your community page and on your <strong>personal LinkedIn</strong>. Two posts, twice the reach.</li>
+    </ul>
+    <div class="banners-label">Social networks</div>
+    {_banner_block(prefix, "social")}
+    <div class="banners-label">Event page (Meetup format)</div>
+    {_banner_block(prefix, "meetup")}
+  </section>
+
+  <section class="promo-section" id="caption">
+    <h2>Suggested social caption</h2>
+    <div class="caption-grid">
+      <blockquote class="caption">
+        <span class="cap-lang">English</span>
+        {caption_en}
+        <p class="caption-note">Seats are limited.<br>Visit <a href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a> to reserve your spot.</p>
+        <p class="caption-sign">— {name} is proud to be part of the night. 🎄</p>
+      </blockquote>
+      <blockquote class="caption">
+        <span class="cap-lang">Français</span>
+        {caption_fr}
+        <p class="caption-note">Places limitées.<br>Visitez <a href="{esc(tickets_fr)}" target="_blank" rel="noopener">{esc(tickets_fr)}</a> pour réserver votre place.</p>
+        <p class="caption-sign">— {name} est fier de faire partie de cette soirée. 🎄</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="promo-section" id="luma">
+    <h2>Create the event on your Luma / Meetup</h2>
+    <p class="promo-lead">List Tech Noël on your own <strong>Luma</strong> or <strong>Meetup</strong> page so your members can find it where they already look. A few things to include:</p>
+    <ul class="promo-list">
+      <li><strong>Use the banner</strong> from above as the event image — it's sized for social and reads well in a feed.</li>
+      <li><strong>Link the official ticket page</strong> in your description: <a class="inline-link" href="{esc(tickets_en)}" target="_blank" rel="noopener">{esc(tickets_en)}</a>. People must <strong>buy a ticket</strong> to reserve their spot. Subscribing to the Meetup/Luma event alone does not count. Every dollar goes to the Centraide donation.</li>
+      <li><strong>Mention it's limited to {capacity} seats</strong> — space at {venue_name} is capped, so early sign-ups fill up fast.</li>
+      <li><strong>Copy the suggested caption</strong> from above so the message stays consistent across all partners.</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Official tickets →</a>
+      {net_links}
+    </div>
+  </section>
+
+  <section class="promo-section" id="tickets">
+    <h2>Tickets &amp; venue info</h2>
+    <p class="promo-lead">All proceeds go to the Centraide donation, and seating is capped at <strong>{capacity} guests</strong> — encourage your community to grab a spot early.</p>
+    <div class="venue-card">
+      <div class="venue-row"><span class="v-k">Date</span><span>{date_fmt}</span></div>
+      <div class="venue-row"><span class="v-k">Venue</span><span>{venue_name}</span></div>
+      <div class="venue-row"><span class="v-k">Address</span><span>{venue_addr}</span></div>
+      <div class="venue-row"><span class="v-k">Capacity</span><span>{capacity} guests</span></div>
+      <div class="venue-row"><span class="v-k">Regular</span><span>{price_reg}</span></div>
+      <div class="venue-row"><span class="v-k">Student</span><span>{price_stu}</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{esc(tickets_en)}" target="_blank" rel="noopener">Tickets — English →</a>
+      <a class="btn btn-primary" href="{esc(tickets_fr)}" target="_blank" rel="noopener">Billets — Français →</a>
+    </div>
+  </section>
+
+  <section class="promo-section" id="volunteer">
+    <h2>Volunteer</h2>
+    <p class="promo-lead">We're also looking for volunteers to help on the night of the event. If any member of your community is willing to lend a hand, ask them to reach out to me directly on LinkedIn.</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="{esc(linkedin_url)}" target="_blank" rel="noopener">Contact me on LinkedIn →</a>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Squid-OS on the Road</span>
+    <img src="{mark_data}" alt="">
+  </div>
+</footer>
+"""
+    return page(f'Tech Noël — {comm["name"]}', body)
+# ── END TEMP ────────────────────────────────────────────────────────────────
+
+
+# ── main ────────────────────────────────────────────────────────────────────
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="report only, write nothing")
+    args = ap.parse_args()
+
+    profile = load_profile()
+    projects = load_projects()
+    events = load_events()
+
+    print(f"profile: {profile.get('name','?')} · {len(projects)} projects · {len(events)} events")
+    for e in events:
+        flag = "UPCOMING" if e["upcoming"] else "past    "
+        extras = []
+        if e["has_pdf"]:
+            extras.append("pdf")
+        if e["url"]:
+            extras.append("url")
+        print(f"  [{flag}] {e['date'] or '????-??-??'}  {e['id']:22s} {' '.join(extras)}")
+
+    if args.check:
+        return
+
+    OUT.mkdir(exist_ok=True)
+    (OUT / "events").mkdir(exist_ok=True)
+    (OUT / "index.html").write_text(render_home(profile, projects, events))
+    print(f"wrote {OUT/'index.html'}")
+    for e in events:
+        p = OUT / "events" / f"{e['id']}.html"
+        p.write_text(render_event(e, profile))
+        print(f"wrote {p.relative_to(ROOT)}")
+        # copy the whole deck (html + css + images) into out/ so the event page's
+        # relative links resolve for both "View in browser" and "Download PDF"
+        if e["has_deck"] or e["has_pdf"]:
+            deck_src = ROOT / "talks" / e["id"] / "deck"
+            deck_out = OUT / "talks" / e["id"] / "deck"
+            shutil.copytree(deck_src, deck_out, dirs_exist_ok=True)
+
+    # ── TEMP: TechNoël community promo pages ────────────────────────────────
+    technoel = load_technoel()
+    if technoel:
+        tdir = OUT / "technoel"
+        tdir.mkdir(exist_ok=True)
+        # copy banner assets so the download links resolve at full res
+        assets_dir = tdir / "assets"
+        assets_dir.mkdir(exist_ok=True)
+        for png in TECHNOEL_DIR.glob("*.png"):
+            shutil.copy2(png, assets_dir / png.name)
+        (tdir / "index.html").write_text(render_technoel_index(technoel))
+        print(f"wrote {tdir/'index.html'}")
+        for c in technoel.get("communities", []):
+            cp = tdir / f"{c['slug']}.html"
+            cp.write_text(render_technoel_community(technoel, c))
+            print(f"wrote {cp.relative_to(ROOT)}")
+    # ── END TEMP ────────────────────────────────────────────────────────────
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+def render_technoel_community(data, comm):
+    ev = data.get("event", {})
+    prefix = TECHNOEL_BANNER_PREFIX.get(comm["slug"], "")
+    name = esc(comm["name"])
+    # first name of the contact for a personal greeting
+    contact = comm.get("contact", "")
+    first_name = esc(contact.split()[0]) if contact else "there"
+    tickets_en = ev.get("tickets_en", "")
+    tickets_fr = ev.get("tickets_fr", "")
+    caption_en = "".join(f"<p>{esc(p.format(community=name))}</p>" for p in data.get("caption_en", []))
+    caption_fr = "".join(f"<p>{esc(p.format(community=name))}</p>" for p in data.get("caption_fr", []))
+    audience = esc(data.get("audience", ""))
+    venue_name = esc(ev.get("venue_name", ""))
+    venue_addr = esc(ev.get("venue_address", ""))
+    capacity = ev.get("capacity", "")
+    price_reg = esc(ev.get("price_regular", ""))
+    price_stu = esc(ev.get("price_student", ""))
+    date_fmt = esc(fmt_date(ev.get("date", "")))
+    # community + partner network links (Luma / Meetup) if provided
+    net_links = ""
+    if comm.get("luma_url"):
+        net_links += f'<a class="btn btn-ghost" href="{esc(comm["luma_url"])}" target="_blank" rel="noopener">Your Luma ↗</a> '
+    if comm.get("meetup_url"):
+        net_links += f'<a class="btn btn-ghost" href="{esc(comm["meetup_url"])}" target="_blank" rel="noopener">Your Meetup ↗</a>'
+    logo_data = data_uri("profile/assets/squid-logo.png")
+    mark_data = data_uri("profile/assets/squid-mark.png")
+    linkedin_url = load_profile().get("linkedin", "#")
+    body = f"""
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="{logo_data}" alt="Squid-OS"></a>
     
   </div>
 </header>
