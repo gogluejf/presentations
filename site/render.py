@@ -651,7 +651,7 @@ def render_technoel_community(data, comm):
     <div class="kicker">Tech Noël · Partner kit</div>
     <h1>Hey {first_name}!</h1>
     <div class="comm-intro">
-      <p>Thank you for having <strong>{name}</strong> join the Tech Noël event. Here's everything you need to promote the night on your own channels.</p>
+      <p>Thank you for having <strong>{name}</strong> join the Tech Noël event.<br>Here's everything you need to promote the night on your own channels.</p>
       <p class="intro-sign">— JF</p>
     </div>
     <div class="starter-kit">
