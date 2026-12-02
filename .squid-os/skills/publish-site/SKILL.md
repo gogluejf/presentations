@@ -5,7 +5,7 @@ allowed-tools: bash read_file edit_file
 ---
 
 ## Overview
-One-shot publish workflow for the presentations site: checks every talk has its deck PDF (exports missing ones), runs the renderer, commits source changes, copies site/out into the ~/tmp/squid-site publish repo, pushes to gogluejf/squid-os-on-the-road over SSH, then polls the Actions deploy and the live URLs until green. Encodes the hard-won constraints: one push per ~10 min (GitHub Pages throttle), SSH for git (token only for API), and real link-resolution verification.
+One-shot publish workflow for the presentations site: checks every talk has its deck PDF (exports missing ones), runs the renderer, commits source changes, copies site/out into the ~/src/squid-os-on-the-road publish repo, pushes to gogluejf/squid-os-on-the-road over SSH, then polls the Actions deploy and the live URLs until green. Encodes the hard-won constraints: one push per ~10 min (GitHub Pages throttle), SSH for git (token only for API), and real link-resolution verification.
 
 ## Variables
 - `<skill-folder>` — directory containing this SKILL.md
@@ -16,7 +16,7 @@ One-shot publish workflow for the presentations site: checks every talk has its 
 
 - Source repo: `<working-dir>` (git, branch master). Holds site/render.py, talks/, events/, profile/.
 - Build output: `<working-dir>/site/out/` — disposable, gitignored in the source repo. Regenerate with `python3 site/render.py`.
-- Publish repo: `~/tmp/squid-site` — standalone git repo containing ONLY the rendered site (home page at root). Remote: `git@github.com:gogluejf/squid-os-on-the-road.git`, branch main.
+- Publish repo: `~/src/squid-os-on-the-road` — standalone git repo containing ONLY the rendered site (home page at root). Remote: `git@github.com:gogluejf/squid-os-on-the-road.git`, branch main.
 - Live URL: https://gogluejf.github.io/squid-os-on-the-road/
 - Deploy: GitHub Actions workflow (.github/workflows/deploy-pages.yml in the publish repo) runs on every push to main. No manual deploy step exists.
 
@@ -45,7 +45,7 @@ Never commit without explicit user instruction in the current message. If nothin
 
 ## Step 4 — Sync + push the publish repo
 
-    cd ~/tmp/squid-site
+    cd ~/src/squid-os-on-the-road
     cp -r <working-dir>/site/out/. .
     git add -A
     git -c user.name="gogluejf" -c user.email="gogluejf@users.noreply.github.com" commit -m "sync site: <what changed>"
@@ -71,7 +71,7 @@ Check status with quick, non-blocking calls (never sleep > 15s in one command):
 - One push per ~10 minutes. If the user needs two publishes close together, do the first, confirm its deploy succeeded, then do the second.
 - Git over SSH only; token (pass-vault github/token) for API calls only, scoped to a single command (TOKEN="$(...)" curl ...).
 - Verify by RESOLVING links against real files on disk (page dir + relative href → exists?), never by grepping the href string alone.
-- Never rm tracked files in ~/tmp/squid-site; cp -r overwrites are enough.
+- Never rm tracked files in ~/src/squid-os-on-the-road; cp -r overwrites are enough.
 - No blocking sleeps longer than 15 seconds in a single command — check status with instant calls instead.
 - Commit only on explicit user instruction; push only when the user says publish/push/upload.
 
@@ -89,7 +89,7 @@ Check status with quick, non-blocking calls (never sleep > 15s in one command):
 
 ## Examples
 **User:** "commit and push" after editing a talk page.
-**Skill:** PDFs all present → render → commit source (explicit ask) → cp site/out into ~/tmp/squid-site → commit + push over SSH → poll Actions (instant calls) → deploy success → grep live URL for the changed string → report.
+**Skill:** PDFs all present → render → commit source (explicit ask) → cp site/out into ~/src/squid-os-on-the-road → commit + push over SSH → poll Actions (instant calls) → deploy success → grep live URL for the changed string → report.
 
 **User:** "the site isn't updated".
 **Skill:** checks actions/runs — latest run failed at deploy-pages with head_sha = last push, previous success was 4 min ago → throttle. Waits past the window (tells user), reruns via API token, verifies live content, reports.
