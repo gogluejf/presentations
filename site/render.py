@@ -287,7 +287,7 @@ def fmt_date(iso):
 
 
 def event_card(e):
-    badge = '<span class="badge up">Upcoming</span>' if e["upcoming"] else '<span class="badge past">Past</span>'
+    badge = '<span class="badge up">Upcoming</span>' if e["upcoming"] else ""
     where = " · ".join(x for x in [e["place"], e["host"]] if x)
     ev_name = f'<div class="ev-name">{esc(e["name"])}</div>' if e["name"] else ""
     return f"""<a class="event" href="events/{e["id"]}.html">
