@@ -503,7 +503,7 @@ def render_event(e, profile):
     else:
         buttons = []
         if e["has_pdf"]:
-            buttons.append(f'<a class="btn btn-primary" href="../../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
+            buttons.append(f'<a class="btn btn-primary" href="../talks/{e["id"]}/deck/{esc(e["pdf_name"])}">Download PDF ↓</a>')
         if e["url"]:
             buttons.append(f'<a class="btn btn-ghost" href="{esc(e["url"])}" target="_blank" rel="noopener">Event page ↗</a>')
         cta = " ".join(buttons)
