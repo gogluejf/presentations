@@ -236,6 +236,14 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
   color: var(--orange-soft); margin-bottom: 8px;
 }
 .event .where { margin-top: 6px; font-size: 0.88rem; color: var(--text-dim); }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 11px; border-radius: 999px; line-height: 1;
+}
+.status-badge svg { flex-shrink: 0; }
+.status-badge.confirmed { color: #5fd38a; background: rgba(95,211,138,0.12); border: 1px solid rgba(95,211,138,0.35); }
+.status-badge.waiting { color: var(--gold); background: rgba(212,168,67,0.14); border: 1px solid rgba(212,168,67,0.4); }
 .event .msg { margin-top: 12px; font-size: 0.9rem; color: var(--text-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .badge {
   display: inline-block; margin-top: 14px;
@@ -652,8 +660,22 @@ def render_technoel_index(data):
     mark_data = data_uri("profile/assets/squid-mark.png")
     cards = ""
     for c in comms:
+        waiting = c.get("status") == "waiting"
+        if waiting:
+            badge = (
+                '<span class="status-badge waiting" title="Waiting for response">'
+                '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+                'Waiting for response</span>'
+            )
+        else:
+            badge = (
+                '<span class="status-badge confirmed" title="Confirmed">'
+                '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+                'Confirmed</span>'
+            )
         cards += f"""<a class="event" href="{c['slug']}.html">
   <div class="top"><h3>{esc(c['name'])}</h3><span class="date">{esc(c.get('contact',''))}</span></div>
+  {badge}
   <div class="where">Marketing material</div>
 </a>"""
     body = f"""
@@ -672,7 +694,7 @@ def render_technoel_index(data):
     <div class="comm-intro">{desc_paras}</div>
   </div>
   <div class="events-label up">Communities</div>
-  <div class="events">{cards}</div>
+  <div class="events" style="margin-bottom:72px">{cards}</div>
 </div>
 
 <footer class="site-footer">
