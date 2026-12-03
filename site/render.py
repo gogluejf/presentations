@@ -403,6 +403,12 @@ h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.15;
   letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim);
 }
 @media (max-width: 760px) { .banners { grid-template-columns: 1fr; } }
+.other-communities { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.other-communities li { font-size: 0.9rem; }
+.other-communities a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--line); transition: color 0.2s, border-color 0.2s; }
+.other-communities a:hover { color: var(--gold); border-color: var(--gold); }
+.other-communities .other-contact { color: var(--text-dim); font-size: 0.82rem; }
+.other-heading { margin-top: 40px; }
 /* ── END TEMP ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 760px) {
@@ -734,6 +740,19 @@ def render_technoel_community(data, comm):
     logo_data = data_uri("profile/assets/squid-logo.png")
     mark_data = data_uri("profile/assets/squid-mark.png")
     linkedin_url = load_profile().get("linkedin", "#")
+    # other participating communities (everyone except this one, and only confirmed) for the link block
+    others = [c for c in data.get("communities", []) if c["slug"] != comm["slug"] and c.get("status") != "waiting"]
+    other_items = "".join(
+        f'<li><a href="{esc(c["slug"])}.html">{esc(c["name"])}</a>'
+        + (f' <span class="other-contact">· {esc(c["contact"])}</span>' if c.get("contact") else "")
+        + '</li>'
+        for c in others
+    )
+    other_block = f"""
+    <h2 class="other-heading">Also participating</h2>
+    <p class="promo-lead">Tag or link the other communities joining the night so your post reaches their members too.</p>
+    <ul class="other-communities">{other_items}</ul>
+    """
     body = f"""
 
 <header class="site-header">
@@ -772,6 +791,7 @@ def render_technoel_community(data, comm):
     {_banner_block(prefix, "social")}
     <div class="banners-label">Event page (Meetup format)</div>
     {_banner_block(prefix, "meetup")}
+    {other_block}
   </section>
 
   <section class="promo-section" id="caption">
